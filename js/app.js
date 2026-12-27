@@ -502,20 +502,32 @@ function showToast(message) {
   }, 2400);
 }
 
+function syncModalScrollLock() {
+  const hasOpenModal = document.querySelector('.modal-backdrop:not(.hidden)') !== null;
+  document.documentElement.classList.toggle('is-modal-open', hasOpenModal);
+}
+
 function openModal(id) {
   const modal = document.getElementById(id);
-  if (modal) modal.classList.remove('hidden');
+  if (modal) {
+    modal.classList.remove('hidden');
+    syncModalScrollLock();
+  }
 }
 
 function closeModal(id) {
   const modal = document.getElementById(id);
-  if (modal) modal.classList.add('hidden');
+  if (modal) {
+    modal.classList.add('hidden');
+    syncModalScrollLock();
+  }
 }
 
 function closeAllModals() {
   document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((modal) => {
     modal.classList.add('hidden');
   });
+  syncModalScrollLock();
 }
 
 /* ---------- Instanciación de módulos ---------- */

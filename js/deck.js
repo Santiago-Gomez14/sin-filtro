@@ -501,7 +501,7 @@ export function createDeckController({
     };
 
     state.customCards.push(newCard);
-    saveState();
+    const saved = saveState();
 
     event.target.reset();
     closeModal('modal-add');
@@ -515,7 +515,11 @@ export function createDeckController({
 
     onChromeUpdate();
     updateProgress();
-    showToast(`¡Carta sumada al mazo! (${getAllCards().length} totales) ✨`);
+    if (saved) {
+      showToast(`¡Carta guardada en tu dispositivo! (${getAllCards().length} totales) ✨`);
+    } else {
+      showToast('Carta agregada solo en esta sesión (almacenamiento local lleno)');
+    }
   }
 
   /**
@@ -541,14 +545,17 @@ export function createDeckController({
   }
 
   /**
-   * Gestos swipe unificados con Pointer Events (móvil táctil + mouse drag).
+   * Gestos swipe con detección direccional estricta:
+   * - Si |dy| > |dx| dentro de los primeros 10px, cancela el drag al instante para
+   *   dejar libre el scroll vertical nativo del navegador.
+   * - Solo inicia el arrastre horizontal cuando |dx| > |dy| y |dx| > 10px.
    */
   function initSwipeGestures() {
     let pointerId = null;
     let startX = 0;
     let startY = 0;
     let dx = 0;
-    let lockedHorizontal = false;
+    let gestureState = 'idle'; // 'idle' | 'pending' | 'horizontal' | 'vertical'
 
     const resetSwipeVisuals = () => {
       els.swipePass.style.opacity = '0';
@@ -558,56 +565,91 @@ export function createDeckController({
       els.card.style.opacity = '1';
     };
 
-    els.card.addEventListener('pointerdown', (event) => {
-      if (isTransitioning || !state.currentCardId) return;
-      if (event.button !== 0 && event.pointerType === 'mouse') return;
-      if (event.target.closest('button, input, select, textarea, a')) return;
-
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
+    const cancelGesture = () => {
+      pointerId = null;
       dx = 0;
-      lockedHorizontal = false;
-      els.card.style.transition = 'none';
-    });
+      gestureState = 'idle';
+      els.swipePass.style.opacity = '0';
+      els.swipeNext.style.opacity = '0';
+    };
 
-    els.card.addEventListener('pointermove', (event) => {
-      if (pointerId === null || event.pointerId !== pointerId) return;
+    els.card.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (isTransitioning || !state.currentCardId) return;
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        if (event.target.closest('button, input, select, textarea, a')) return;
 
-      const mx = event.clientX - startX;
-      const my = event.clientY - startY;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
+        dx = 0;
+        gestureState = 'pending';
+      },
+      { passive: true }
+    );
 
-      if (!lockedHorizontal) {
-        if (Math.abs(my) > Math.abs(mx) && Math.abs(mx) < 18) return;
-        if (Math.abs(mx) < 10) return;
-        lockedHorizontal = true;
-        if (typeof els.card.setPointerCapture === 'function') {
-          try {
-            els.card.setPointerCapture(pointerId);
-          } catch {
-            // Ignorar si el puntero ya no está activo
+    els.card.addEventListener(
+      'pointermove',
+      (event) => {
+        if (pointerId === null || event.pointerId !== pointerId) return;
+        if (gestureState === 'vertical' || gestureState === 'idle') return;
+
+        const mx = event.clientX - startX;
+        const my = event.clientY - startY;
+        const absX = Math.abs(mx);
+        const absY = Math.abs(my);
+
+        if (gestureState === 'pending') {
+          // Prioridad al scroll vertical nativo si el gesto apunta arriba/abajo en los primeros 10px
+          if (absY > absX && absY >= 4) {
+            gestureState = 'vertical';
+            pointerId = null;
+            return;
+          }
+          if (absX <= 10 || absX <= absY) return;
+
+          gestureState = 'horizontal';
+          els.card.style.transition = 'none';
+          if (typeof els.card.setPointerCapture === 'function') {
+            try {
+              els.card.setPointerCapture(pointerId);
+            } catch {
+              // Ignorar si el puntero ya no está activo
+            }
           }
         }
-      }
 
-      dx = mx;
-      els.card.style.transform = `translateX(${dx}px) rotate(${dx * 0.038}deg)`;
-      els.swipePass.style.opacity = dx < -40 ? String(Math.min(1, Math.abs(dx) / 110)) : '0';
-      els.swipeNext.style.opacity = dx > 40 ? String(Math.min(1, dx / 110)) : '0';
-    });
+        dx = mx;
+        els.card.style.transform = `translateX(${dx}px) rotate(${dx * 0.038}deg)`;
+        els.swipePass.style.opacity = dx < -40 ? String(Math.min(1, Math.abs(dx) / 110)) : '0';
+        els.swipeNext.style.opacity = dx > 40 ? String(Math.min(1, dx / 110)) : '0';
+      },
+      { passive: true }
+    );
+
+    // Solo bloquea el scroll táctil una vez confirmado el arrastre horizontal (> 10px y |dx| > |dy|)
+    els.card.addEventListener(
+      'touchmove',
+      (event) => {
+        if (gestureState === 'horizontal' && event.cancelable) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
 
     const finishSwipe = (event) => {
       if (pointerId === null || event.pointerId !== pointerId) return;
-      pointerId = null;
+      const wasHorizontal = gestureState === 'horizontal';
+      const finalDx = dx;
+      cancelGesture();
 
-      els.swipePass.style.opacity = '0';
-      els.swipeNext.style.opacity = '0';
-
-      if (!lockedHorizontal) return;
+      if (!wasHorizontal) return;
 
       els.card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
 
-      if (dx < -90) {
+      if (finalDx < -90) {
         isTransitioning = true;
         els.card.style.transform = 'translateX(-120%) rotate(-10deg)';
         els.card.style.opacity = '0';
@@ -615,7 +657,7 @@ export function createDeckController({
           isTransitioning = false;
           handlePass();
         }, 150);
-      } else if (dx > 90) {
+      } else if (finalDx > 90) {
         isTransitioning = true;
         els.card.style.transform = 'translateX(120%) rotate(10deg)';
         els.card.style.opacity = '0';
@@ -628,13 +670,17 @@ export function createDeckController({
       }
     };
 
-    els.card.addEventListener('pointerup', finishSwipe);
-    els.card.addEventListener('pointercancel', (event) => {
-      if (pointerId === null || event.pointerId !== pointerId) return;
-      pointerId = null;
-      lockedHorizontal = false;
-      resetSwipeVisuals();
-    });
+    els.card.addEventListener('pointerup', finishSwipe, { passive: true });
+    els.card.addEventListener(
+      'pointercancel',
+      (event) => {
+        if (pointerId === null || event.pointerId !== pointerId) return;
+        const wasHorizontal = gestureState === 'horizontal';
+        cancelGesture();
+        if (wasHorizontal) resetSwipeVisuals();
+      },
+      { passive: true }
+    );
   }
 
   function bindEvents() {
