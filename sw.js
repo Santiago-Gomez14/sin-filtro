@@ -5,7 +5,7 @@
    - Rutas 100% relativas (./) para dominio raíz y subruta GitHub Pages.
    ========================================================================== */
 
-const CACHE_VERSION = 'sin-filtro-v3.1.0';
+const CACHE_VERSION = 'sin-filtro-v3.2.0';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -15,6 +15,7 @@ const APP_SHELL_ASSETS = [
   './css/tokens.css',
   './css/base.css',
   './css/components.css',
+  './js/analytics.js',
   './js/app.js',
   './js/deck.js',
   './js/players.js',
@@ -67,6 +68,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Excluir rutas internas de Vercel (Web Analytics / Speed Insights) del Service Worker
+  if (url.pathname.startsWith('/_vercel/')) return;
 
   // Navegación HTML / shortcuts (?modo=...) -> Cache-First del shell HTML
   // Evita interceptar navegaciones directas a archivos no-HTML (manifest.json, sw.js, cartas.json)
