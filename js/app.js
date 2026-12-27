@@ -1,0 +1,1195 @@
+/**
+ * @file app.js
+ * Entry point de Sin Filtro PWA (v4.0 · 300 cartas):
+ * - Carga resiliente y validada de ./data/cartas.json
+ * - Estado global, protección anti-Prototype Pollution y persistencia segura en localStorage
+ * - Screen Wake Lock API, vibración háptica opcional e importador seguro de mazos .json
+ * - Borrado total de datos locales del usuario con confirmación
+ * - Registro del Service Worker, prompt de instalación y aviso de nueva versión
+ */
+
+import { createTimerController } from './timer.js';
+import { createPreviaController } from './previa.js';
+import { createPlayersController, INITIAL_SHIELDS } from './players.js';
+import { createStoryController } from './story.js';
+import { createDeckController } from './deck.js';
+
+const STORAGE_KEY = 'sin_filtro_v3_state';
+const CARDS_URL = './data/cartas.json';
+const DEFAULT_PRENDA = 'hace una prenda elegida por la mesa';
+
+const LIMITS = {
+  PLAYER_NAME: 30,
+  MAX_PLAYERS: 50,
+  CARD_TEXT: 280,
+  CARD_TAG: 40,
+  PREVIA_RULE: 120,
+  CUSTOM_PRENDA: 80,
+  MAX_CUSTOM_CARDS: 200,
+  MAX_IMPORT_BYTES: 500 * 1024,
+  MAX_IMPORT_CARDS: 200,
+  MAX_STORAGE_BYTES: 512000,
+  MAX_TIMER_SECONDS: 120
+};
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+
+export const MODES = {
+  parejas: {
+    id: 'parejas',
+    name: 'Parejas',
+    emoji: '🔥',
+    accentHex: '#F43F5E',
+    accentHex2: '#EC4899',
+    levelLabels: {
+      '1': 'Nivel 1 · Coqueteo',
+      '2': 'Nivel 2 · Deseos',
+      '3': 'Nivel 3 · Sin filtro'
+    }
+  },
+  amigos: {
+    id: 'amigos',
+    name: 'Amigos',
+    emoji: '⚡',
+    accentHex: '#8B5CF6',
+    accentHex2: '#06B6D4',
+    levelLabels: {
+      '1': 'Nivel 1 · Rompehielo',
+      '2': 'Nivel 2 · Confesiones',
+      '3': 'Nivel 3 · Sin caretas'
+    }
+  },
+  conociendo: {
+    id: 'conociendo',
+    name: 'Recién Conociéndose',
+    emoji: '✨',
+    accentHex: '#F59E0B',
+    accentHex2: '#FB7185',
+    levelLabels: {
+      '1': 'Nivel 1 · Chispa inicial',
+      '2': 'Nivel 2 · Conexión',
+      '3': 'Nivel 3 · Coqueteo'
+    }
+  }
+};
+
+const VALID_MODES = Object.keys(MODES);
+const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
+const VALID_INTENSITIES = new Set(['suave', 'picante', 'prenda']);
+
+/** Estado global de la aplicación */
+const state = {
+  baseCards: [],
+  mode: 'amigos',
+  filter: 'progressive',
+  seenByMode: { parejas: [], amigos: [], conociendo: [] },
+  favorites: [],
+  customCards: [],
+  players: [],
+  shieldsByPlayer: Object.create(null),
+  turnMode: 'bag',
+  previa: {
+    enabled: false,
+    intensity: 'suave',
+    customPrenda: DEFAULT_PRENDA
+  },
+  settings: {
+    wakeLock: true,
+    haptics: true
+  },
+  // Estado en memoria de la partida actual
+  queue: [],
+  currentCardId: null,
+  history: [],
+  playerBag: [],
+  seqIndex: 0,
+  activePlayers: []
+};
+
+/**
+ * Parsea JSON de forma segura filtrando claves peligrosas para evitar Prototype Pollution.
+ */
+function safeJsonParse(raw, maxLength = LIMITS.MAX_STORAGE_BYTES) {
+  if (typeof raw !== 'string' || raw.length === 0 || raw.length > maxLength) {
+    return null;
+  }
+  return JSON.parse(raw, (key, value) => {
+    if (FORBIDDEN_KEYS.has(key)) return undefined;
+    return value;
+  });
+}
+
+/**
+ * Sanea cadenas de entrada eliminando caracteres de control y aplicando límite estricto.
+ */
+function sanitizeText(value, maxLength) {
+  if (typeof value !== 'string') return '';
+  return value.replace(CONTROL_CHARS_RE, '').trim().slice(0, maxLength);
+}
+
+/**
+ * Sanitiza un array de strings con límites estrictos por elemento y cantidad máxima.
+ */
+function sanitizeStringArray(value, { maxItemLength = 40, maxItems = 500, uniqueCI = false } = {}) {
+  if (!Array.isArray(value)) return [];
+  const result = [];
+  const seen = new Set();
+
+  for (const item of value) {
+    if (result.length >= maxItems) break;
+    const clean = sanitizeText(item, maxItemLength);
+    if (!clean || FORBIDDEN_KEYS.has(clean)) continue;
+
+    if (uniqueCI) {
+      const lower = clean.toLowerCase();
+      if (seen.has(lower)) continue;
+      seen.add(lower);
+    }
+
+    result.push(clean);
+  }
+  return result;
+}
+
+/**
+ * Valida y reconstruye una carta desde cero con allowlist estricta de campos y tipos.
+ */
+function sanitizeCard(rawCard, { isCustom = false, strictTimer = false, fallbackId = null } = {}) {
+  if (!rawCard || typeof rawCard !== 'object' || Array.isArray(rawCard)) {
+    return null;
+  }
+
+  const rawId = Object.hasOwn(rawCard, 'id') ? sanitizeText(rawCard.id, 32) : '';
+  const id = rawId || fallbackId || '';
+  const mode =
+    Object.hasOwn(rawCard, 'mode') && typeof rawCard.mode === 'string'
+      ? rawCard.mode.trim().toLowerCase()
+      : '';
+  const rawLevel = Object.hasOwn(rawCard, 'level') ? rawCard.level : null;
+  const level =
+    typeof rawLevel === 'string' || typeof rawLevel === 'number'
+      ? String(rawLevel).trim().toLowerCase()
+      : '';
+  const text = Object.hasOwn(rawCard, 'text') ? sanitizeText(rawCard.text, LIMITS.CARD_TEXT) : '';
+
+  if (!id || !text || !VALID_MODES.includes(mode) || !VALID_LEVELS.has(level)) {
+    return null;
+  }
+
+  const rawTag = Object.hasOwn(rawCard, 'tag') ? rawCard.tag : null;
+  if (rawTag !== null && rawTag !== undefined && typeof rawTag !== 'string') {
+    return null;
+  }
+  const tag = rawTag ? sanitizeText(rawTag, LIMITS.CARD_TAG).toUpperCase() || null : null;
+
+  const rawPrevia = Object.hasOwn(rawCard, 'previaRule') ? rawCard.previaRule : null;
+  if (rawPrevia !== null && rawPrevia !== undefined && typeof rawPrevia !== 'string') {
+    return null;
+  }
+  const previaRule = rawPrevia ? sanitizeText(rawPrevia, LIMITS.PREVIA_RULE) || null : null;
+
+  let timer = null;
+  if (Object.hasOwn(rawCard, 'timer') && rawCard.timer !== null && rawCard.timer !== undefined && rawCard.timer !== '') {
+    const numTimer = Number(rawCard.timer);
+    if (!Number.isInteger(numTimer) || numTimer < 0 || numTimer > LIMITS.MAX_TIMER_SECONDS) {
+      if (strictTimer) return null;
+      timer = null;
+    } else {
+      timer = numTimer === 0 ? null : numTimer;
+    }
+  }
+
+  const cleanCard = {
+    id,
+    mode,
+    level,
+    tag,
+    text,
+    timer,
+    requiresTwoPlayers: Boolean(Object.hasOwn(rawCard, 'requiresTwoPlayers') && rawCard.requiresTwoPlayers),
+    previaRule
+  };
+
+  if (isCustom) {
+    cleanCard.isCustom = true;
+  }
+
+  return cleanCard;
+}
+
+function sanitizeCardList(list, { isCustom = false, maxItems = 500 } = {}) {
+  if (!Array.isArray(list)) return [];
+  const result = [];
+  const seenIds = new Set();
+
+  for (const item of list) {
+    if (result.length >= maxItems) break;
+    const clean = sanitizeCard(item, { isCustom });
+    if (!clean || seenIds.has(clean.id)) continue;
+    seenIds.add(clean.id);
+    result.push(clean);
+  }
+  return result;
+}
+
+function sanitizeShieldsMap(rawMap, validPlayers) {
+  const map = Object.create(null);
+  validPlayers.forEach((playerName) => {
+    if (FORBIDDEN_KEYS.has(playerName)) return;
+    let shields = INITIAL_SHIELDS;
+    if (rawMap && typeof rawMap === 'object' && Object.hasOwn(rawMap, playerName)) {
+      const candidate = Number(rawMap[playerName]);
+      if (Number.isInteger(candidate) && candidate >= 0 && candidate <= INITIAL_SHIELDS) {
+        shields = candidate;
+      }
+    }
+    map[playerName] = shields;
+  });
+  return map;
+}
+
+function resetUserStateToDefaults() {
+  state.mode = 'amigos';
+  state.filter = 'progressive';
+  state.seenByMode = { parejas: [], amigos: [], conociendo: [] };
+  state.favorites = [];
+  state.customCards = [];
+  state.players = [];
+  state.shieldsByPlayer = Object.create(null);
+  state.turnMode = 'bag';
+  state.previa = {
+    enabled: false,
+    intensity: 'suave',
+    customPrenda: DEFAULT_PRENDA
+  };
+  state.settings = {
+    wakeLock: true,
+    haptics: true
+  };
+  state.queue = [];
+  state.currentCardId = null;
+  state.history = [];
+  state.playerBag = [];
+  state.seqIndex = 0;
+  state.activePlayers = [];
+}
+
+/** Persistencia resiliente en localStorage con validación de esquema y control de cuota */
+const Storage = {
+  load() {
+    resetUserStateToDefaults();
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      const parsed = safeJsonParse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Estructura de estado inválida');
+      }
+
+      if (Object.hasOwn(parsed, 'seenByMode') && parsed.seenByMode && typeof parsed.seenByMode === 'object') {
+        VALID_MODES.forEach((modeKey) => {
+          if (Object.hasOwn(parsed.seenByMode, modeKey)) {
+            state.seenByMode[modeKey] = sanitizeStringArray(parsed.seenByMode[modeKey], {
+              maxItemLength: 32,
+              maxItems: 600,
+              uniqueCI: true
+            });
+          }
+        });
+      }
+
+      if (Object.hasOwn(parsed, 'favorites')) {
+        state.favorites = sanitizeStringArray(parsed.favorites, {
+          maxItemLength: 32,
+          maxItems: 600,
+          uniqueCI: true
+        });
+      }
+
+      if (Object.hasOwn(parsed, 'customCards')) {
+        state.customCards = sanitizeCardList(parsed.customCards, {
+          isCustom: true,
+          maxItems: LIMITS.MAX_CUSTOM_CARDS
+        });
+      }
+
+      if (Object.hasOwn(parsed, 'players')) {
+        state.players = sanitizeStringArray(parsed.players, {
+          maxItemLength: LIMITS.PLAYER_NAME,
+          maxItems: LIMITS.MAX_PLAYERS,
+          uniqueCI: true
+        });
+      }
+
+      const rawShields = Object.hasOwn(parsed, 'shieldsByPlayer') ? parsed.shieldsByPlayer : null;
+      state.shieldsByPlayer = sanitizeShieldsMap(rawShields, state.players);
+
+      if (Object.hasOwn(parsed, 'turnMode') && (parsed.turnMode === 'bag' || parsed.turnMode === 'sequential')) {
+        state.turnMode = parsed.turnMode;
+      }
+
+      if (Object.hasOwn(parsed, 'previa') && parsed.previa && typeof parsed.previa === 'object') {
+        state.previa.enabled = Boolean(Object.hasOwn(parsed.previa, 'enabled') && parsed.previa.enabled);
+        if (Object.hasOwn(parsed.previa, 'intensity') && VALID_INTENSITIES.has(parsed.previa.intensity)) {
+          state.previa.intensity = parsed.previa.intensity;
+        }
+        if (Object.hasOwn(parsed.previa, 'customPrenda')) {
+          const cleanPrenda = sanitizeText(parsed.previa.customPrenda, LIMITS.CUSTOM_PRENDA);
+          if (cleanPrenda) state.previa.customPrenda = cleanPrenda;
+        }
+      }
+
+      if (Object.hasOwn(parsed, 'settings') && parsed.settings && typeof parsed.settings === 'object') {
+        if (Object.hasOwn(parsed.settings, 'wakeLock') && typeof parsed.settings.wakeLock === 'boolean') {
+          state.settings.wakeLock = parsed.settings.wakeLock;
+        }
+        if (Object.hasOwn(parsed.settings, 'haptics') && typeof parsed.settings.haptics === 'boolean') {
+          state.settings.haptics = parsed.settings.haptics;
+        }
+      }
+
+      if (Object.hasOwn(parsed, 'lastMode') && typeof parsed.lastMode === 'string' && Object.hasOwn(MODES, parsed.lastMode)) {
+        state.mode = parsed.lastMode;
+      }
+    } catch (err) {
+      console.warn('localStorage corrupto o inaccesible; se restaura estado por defecto:', err);
+      resetUserStateToDefaults();
+      this.clearAll();
+    }
+  },
+
+  save() {
+    try {
+      const plainShields = {};
+      state.players.forEach((name) => {
+        if (!FORBIDDEN_KEYS.has(name) && Object.hasOwn(state.shieldsByPlayer, name)) {
+          plainShields[name] = state.shieldsByPlayer[name];
+        }
+      });
+
+      const payload = JSON.stringify({
+        seenByMode: state.seenByMode,
+        favorites: state.favorites,
+        customCards: state.customCards,
+        players: state.players,
+        shieldsByPlayer: plainShields,
+        turnMode: state.turnMode,
+        previa: state.previa,
+        settings: state.settings,
+        lastMode: state.mode
+      });
+      window.localStorage.setItem(STORAGE_KEY, payload);
+      return true;
+    } catch (err) {
+      const isQuotaError =
+        err &&
+        (err.name === 'QuotaExceededError' ||
+          err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+          err.code === 22 ||
+          err.code === 1014);
+
+      if (isQuotaError) {
+        showToast('Almacenamiento lleno: no se pudieron guardar los últimos cambios');
+      } else {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+      return false;
+    }
+  },
+
+  clearAll() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return true;
+    } catch (err) {
+      console.warn('No se pudo limpiar localStorage:', err);
+      return false;
+    }
+  }
+};
+
+/* ---------- Vibración Háptica (degradación silenciosa) ---------- */
+function triggerVibration(pattern) {
+  if (!state.settings.haptics) return;
+  try {
+    if (typeof navigator.vibrate === 'function') {
+      navigator.vibrate(pattern);
+    }
+  } catch {
+    // Degradación silenciosa en navegadores sin soporte (ej. iOS Safari)
+  }
+}
+
+/* ---------- Screen Wake Lock API (con reactivación en visibilitychange) ---------- */
+const WakeLockManager = (() => {
+  const isSupported =
+    'wakeLock' in navigator &&
+    Boolean(navigator.wakeLock) &&
+    typeof navigator.wakeLock.request === 'function';
+
+  let sentinel = null;
+
+  async function acquire() {
+    if (!isSupported || !state.settings.wakeLock || document.visibilityState !== 'visible') {
+      return;
+    }
+    if (sentinel && !sentinel.released) return;
+
+    try {
+      sentinel = await navigator.wakeLock.request('screen');
+      sentinel.addEventListener('release', () => {
+        sentinel = null;
+      });
+    } catch {
+      // Permiso denegado o ahorro de batería activo: degradar sin error
+      sentinel = null;
+    }
+  }
+
+  async function release() {
+    if (!sentinel) return;
+    try {
+      await sentinel.release();
+    } catch {
+      // Ignorar si ya fue liberado
+    } finally {
+      sentinel = null;
+    }
+  }
+
+  function sync() {
+    if (state.settings.wakeLock) {
+      acquire();
+    } else {
+      release();
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.settings.wakeLock) {
+        acquire();
+      }
+    });
+  }
+
+  return {
+    isSupported,
+    sync,
+    release,
+    bindEvents
+  };
+})();
+
+/* ---------- Selectores de datos ---------- */
+const getAllCards = () => [...state.baseCards, ...state.customCards];
+const getCardsByMode = (mode) => getAllCards().filter((card) => card.mode === mode);
+const getCardById = (id) => getAllCards().find((card) => card.id === id) || null;
+const getCurrentCard = () => getCardById(state.currentCardId);
+
+/* ---------- Helpers UI compartidos ---------- */
+const toastEl = document.getElementById('toast');
+let toastTimeout = null;
+
+function showToast(message) {
+  toastEl.textContent = String(message || '');
+  toastEl.classList.add('is-visible');
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+  }, 2400);
+}
+
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.add('hidden');
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((modal) => {
+    modal.classList.add('hidden');
+  });
+}
+
+/* ---------- Instanciación de módulos ---------- */
+let deck = null;
+let previa = null;
+let players = null;
+let timer = null;
+let story = null;
+
+function renderSettingsUI() {
+  const wakeBtn = document.getElementById('toggle-wakelock');
+  const wakeHint = document.getElementById('wakelock-hint');
+  const hapticsBtn = document.getElementById('toggle-haptics');
+
+  const wakeOn = Boolean(state.settings.wakeLock);
+  wakeBtn.textContent = wakeOn ? 'ON' : 'OFF';
+  wakeBtn.classList.toggle('is-on', wakeOn);
+  wakeBtn.setAttribute('aria-pressed', String(wakeOn));
+  if (!WakeLockManager.isSupported) {
+    wakeHint.textContent = 'No compatible en este navegador';
+  } else {
+    wakeHint.textContent = 'Evita que se bloquee mientras jugás';
+  }
+
+  const hapticsOn = Boolean(state.settings.haptics);
+  hapticsBtn.textContent = hapticsOn ? 'ON' : 'OFF';
+  hapticsBtn.classList.toggle('is-on', hapticsOn);
+  hapticsBtn.setAttribute('aria-pressed', String(hapticsOn));
+}
+
+function renderHeaderBadges() {
+  document.getElementById('players-badge').textContent = String(state.players.length);
+
+  const favBtn = document.getElementById('btn-fav-filter');
+  const favIcon = document.getElementById('header-fav-icon');
+  const isFavFilter = state.filter === 'favorites';
+
+  favBtn.classList.toggle('icon-btn--fav-active', isFavFilter);
+  favBtn.setAttribute('aria-pressed', String(isFavFilter));
+  favIcon.setAttribute('fill', isFavFilter ? 'currentColor' : 'none');
+}
+
+function renderChrome() {
+  document.body.dataset.mode = state.mode;
+
+  document.getElementById('header-subtitle').textContent = `${getAllCards().length} cartas`;
+
+  VALID_MODES.forEach((modeKey) => {
+    const countEl = document.getElementById(`mode-count-${modeKey}`);
+    const btnEl = document.getElementById(`mode-btn-${modeKey}`);
+    if (countEl) countEl.textContent = `${getCardsByMode(modeKey).length} cartas`;
+    if (btnEl) btnEl.classList.toggle('is-active', modeKey === state.mode);
+  });
+
+  const giroCount = getCardsByMode(state.mode).filter((c) => c.level === 'giro').length;
+  const pillLabels = {
+    progressive: 'Progresivo (Todo)',
+    '1': 'Nivel 1',
+    '2': 'Nivel 2',
+    '3': 'Nivel 3',
+    giro: `Giros / Dinámicas (${giroCount})`
+  };
+
+  document.querySelectorAll('.filter-pill').forEach((pill) => {
+    const filterKey = pill.dataset.filter;
+    pill.textContent = pillLabels[filterKey] || filterKey;
+    pill.classList.toggle('is-active', filterKey === state.filter);
+  });
+
+  renderHeaderBadges();
+  renderSettingsUI();
+  previa.renderUI();
+  players.renderCardBadge();
+  deck.updateUndoBtn();
+  deck.updateProgress();
+}
+
+timer = createTimerController({
+  vibrate: triggerVibration,
+  onComplete() {
+    if (state.previa.enabled) {
+      previa.triggerPenalty('timer');
+    } else {
+      showToast('⏰ ¡Se terminó el tiempo!');
+    }
+  }
+});
+
+players = createPlayersController({
+  state,
+  saveState: () => Storage.save(),
+  getCurrentCard,
+  onPlayersUpdated: renderHeaderBadges,
+  openModal,
+  showToast
+});
+
+previa = createPreviaController({
+  state,
+  saveState: () => Storage.save(),
+  getActivePlayerLabel: () => players.getActiveNameLabel(),
+  onStateChange() {
+    deck.renderCardPreviaPill();
+    players.renderCardBadge();
+    players.renderModal();
+  },
+  showToast
+});
+
+story = createStoryController({
+  state,
+  modes: MODES,
+  getCurrentCard,
+  openModal,
+  showToast
+});
+
+deck = createDeckController({
+  state,
+  modes: MODES,
+  getAllCards,
+  getCardsByMode,
+  getCardById,
+  saveState: () => Storage.save(),
+  timer,
+  previa,
+  players,
+  vibrate: triggerVibration,
+  showToast,
+  openModal,
+  closeModal,
+  onChromeUpdate: renderChrome
+});
+
+/* ---------- Importador Seguro de Mazos .json ---------- */
+function setImportFeedback(message, variant = 'neutral') {
+  const box = document.getElementById('import-feedback');
+  box.textContent = message;
+  box.classList.remove('hidden', 'is-error', 'is-success');
+  if (variant === 'error') box.classList.add('is-error');
+  if (variant === 'success') box.classList.add('is-success');
+}
+
+function openImportModal() {
+  const input = document.getElementById('import-json-input');
+  const box = document.getElementById('import-feedback');
+  input.value = '';
+  box.textContent = '';
+  box.classList.add('hidden');
+  box.classList.remove('is-error', 'is-success');
+  openModal('modal-import');
+}
+
+async function handleImportJsonSubmit(event) {
+  event.preventDefault();
+  const input = document.getElementById('import-json-input');
+  const file = input.files && input.files[0];
+
+  if (!file) {
+    setImportFeedback('Seleccioná un archivo .json para importar.', 'error');
+    return;
+  }
+
+  // 1. Validación estricta de extensión y tipo MIME
+  if (!/\.json$/i.test(file.name)) {
+    setImportFeedback('Solo se permiten archivos con extensión .json.', 'error');
+    return;
+  }
+
+  if (file.type && !['application/json', 'text/json', 'text/plain'].includes(file.type)) {
+    setImportFeedback('El tipo de archivo no corresponde a un JSON válido.', 'error');
+    return;
+  }
+
+  // 2. Límite estricto de tamaño (500 KB)
+  if (file.size <= 0 || file.size > LIMITS.MAX_IMPORT_BYTES) {
+    setImportFeedback('El archivo debe pesar más de 0 bytes y como máximo 500 KB.', 'error');
+    return;
+  }
+
+  // 3. Lectura y parseo seguro (anti-Prototype Pollution)
+  let parsed = null;
+  try {
+    const rawText = await file.text();
+    parsed = safeJsonParse(rawText, LIMITS.MAX_IMPORT_BYTES);
+  } catch {
+    setImportFeedback('JSON malformado: verificá la sintaxis del archivo.', 'error');
+    return;
+  }
+
+  if (!parsed || typeof parsed !== 'object') {
+    setImportFeedback('Estructura inválida: se espera un objeto { "cards": [...] } o un array de cartas.', 'error');
+    return;
+  }
+
+  const rawCards = Array.isArray(parsed)
+    ? parsed
+    : Object.hasOwn(parsed, 'cards') && Array.isArray(parsed.cards)
+      ? parsed.cards
+      : null;
+
+  if (!rawCards || rawCards.length === 0) {
+    setImportFeedback('El archivo no contiene una lista válida de cartas.', 'error');
+    return;
+  }
+
+  if (rawCards.length > LIMITS.MAX_IMPORT_CARDS) {
+    setImportFeedback(
+      `El archivo tiene ${rawCards.length} cartas y supera el máximo permitido de ${LIMITS.MAX_IMPORT_CARDS}.`,
+      'error'
+    );
+    return;
+  }
+
+  const remainingSlots = LIMITS.MAX_CUSTOM_CARDS - state.customCards.length;
+  if (remainingSlots <= 0) {
+    setImportFeedback(
+      `Ya alcanzaste el tope de ${LIMITS.MAX_CUSTOM_CARDS} cartas propias guardadas.`,
+      'error'
+    );
+    return;
+  }
+
+  // 4. Validación campo por campo y generación de IDs seguros sin pisar las 300 base
+  const existingIds = new Set(getAllCards().map((card) => card.id));
+  const imported = [];
+  let rejectedCount = 0;
+  let truncatedCount = 0;
+  const batchStamp = Date.now().toString(36).slice(-4).toUpperCase();
+
+  for (let i = 0; i < rawCards.length; i += 1) {
+    if (imported.length >= remainingSlots) {
+      rejectedCount += rawCards.length - i;
+      break;
+    }
+
+    const candidate = rawCards[i];
+    if (
+      candidate &&
+      typeof candidate === 'object' &&
+      Object.hasOwn(candidate, 'text') &&
+      typeof candidate.text === 'string' &&
+      candidate.text.trim().length > LIMITS.CARD_TEXT
+    ) {
+      truncatedCount += 1;
+    }
+
+    const fallbackId = `IMP-${batchStamp}-${i + 1}`;
+    const clean = sanitizeCard(candidate, {
+      isCustom: true,
+      strictTimer: true,
+      fallbackId
+    });
+
+    if (!clean) {
+      rejectedCount += 1;
+      continue;
+    }
+
+    // Evitar colisiones con IDs de las 300 cartas base o personalizadas previas
+    if (existingIds.has(clean.id)) {
+      let suffix = 1;
+      let uniqueId = `IMP-${batchStamp}-${i + 1}`;
+      while (existingIds.has(uniqueId)) {
+        suffix += 1;
+        uniqueId = `IMP-${batchStamp}-${i + 1}-${suffix}`;
+      }
+      clean.id = uniqueId;
+    }
+
+    existingIds.add(clean.id);
+    imported.push(clean);
+  }
+
+  if (imported.length === 0) {
+    setImportFeedback(
+      'Ninguna carta cumplió el esquema requerido (mode, level, text válido y timer entero 0-120).',
+      'error'
+    );
+    return;
+  }
+
+  state.customCards.push(...imported);
+  const saved = Storage.save();
+  if (!saved) {
+    state.customCards.splice(state.customCards.length - imported.length, imported.length);
+    setImportFeedback('No hubo espacio suficiente en localStorage para guardar el mazo.', 'error');
+    return;
+  }
+
+  deck.enqueueImportedCards(imported);
+  input.value = '';
+
+  const notes = [];
+  if (rejectedCount > 0) notes.push(`${rejectedCount} omitida(s) por esquema/límite`);
+  if (truncatedCount > 0) notes.push(`${truncatedCount} texto(s) ajustado(s) a ${LIMITS.CARD_TEXT} chars`);
+  const extraInfo = notes.length > 0 ? ` (${notes.join(' · ')})` : '';
+
+  setImportFeedback(
+    `Se importaron ${imported.length} carta(s) nuevas sobre las 300 base${extraInfo}. Total actual: ${getAllCards().length}.`,
+    'success'
+  );
+  showToast(`📥 ${imported.length} carta(s) importadas`);
+}
+
+/* ---------- Borrado total de datos locales ---------- */
+function wipeAllUserData() {
+  timer.stop();
+  Storage.clearAll();
+  resetUserStateToDefaults();
+  players.resetRuntime();
+  WakeLockManager.sync();
+
+  document.body.dataset.mode = state.mode;
+  players.renderModal();
+  players.renderCardBadge();
+  renderChrome();
+  deck.loadNextCard(true);
+
+  showToast('Todos tus datos locales fueron borrados 🗑️');
+}
+
+/* ---------- Exportación JSON y Reinicio ---------- */
+function getExportJSON() {
+  const all = getAllCards();
+  return JSON.stringify(
+    {
+      app: 'Sin Filtro',
+      version: '4.0',
+      total_cards: all.length,
+      cards: all
+    },
+    null,
+    2
+  );
+}
+
+function openJsonModal() {
+  document.getElementById('json-total-count').textContent = String(getAllCards().length);
+  document.getElementById('json-preview').textContent =
+    `${getExportJSON().slice(0, 2200)}\n  ... (completo al copiar o descargar)`;
+  openModal('modal-json');
+}
+
+async function copyJSON() {
+  const payload = getExportJSON();
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(payload);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = payload;
+      textarea.className = 'sr-only';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    showToast('JSON completo copiado 📋');
+  } catch {
+    showToast('No se pudo copiar automáticamente');
+  }
+}
+
+function downloadJSON() {
+  const blob = new Blob([getExportJSON()], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'cartas.json';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Descargando cartas.json ⬇️');
+}
+
+function openResetModal() {
+  document.getElementById('reset-mode-name').textContent = MODES[state.mode].name;
+  const resetShieldsBtn = document.getElementById('btn-reset-shields-from-reset');
+  resetShieldsBtn.classList.toggle('hidden', state.players.length === 0);
+  openModal('modal-reset');
+}
+
+/* ---------- Carga resiliente y validada de ./data/cartas.json ---------- */
+async function loadCardsDataset() {
+  const loadingEl = document.getElementById('loading-state');
+  const errorEl = document.getElementById('error-state');
+  const errorDescEl = document.getElementById('error-desc');
+
+  loadingEl.classList.remove('hidden');
+  errorEl.classList.add('hidden');
+  document.getElementById('active-card').classList.add('hidden');
+  document.getElementById('empty-state').classList.add('hidden');
+
+  try {
+    const response = await fetch(CARDS_URL, { cache: 'default', credentials: 'same-origin' });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const rawText = await response.text();
+    const payload = safeJsonParse(rawText, 1024 * 1024);
+    if (!payload || typeof payload !== 'object' || !Array.isArray(payload.cards)) {
+      throw new Error('Formato de cartas.json inválido');
+    }
+
+    const validCards = sanitizeCardList(payload.cards, { isCustom: false, maxItems: 1000 });
+    if (validCards.length === 0) {
+      throw new Error('El mazo no contiene cartas válidas');
+    }
+
+    state.baseCards = validCards;
+    loadingEl.classList.add('hidden');
+
+    renderChrome();
+    deck.loadNextCard(true);
+  } catch (err) {
+    console.warn('Error cargando ./data/cartas.json:', err);
+    loadingEl.classList.add('hidden');
+    errorDescEl.textContent =
+      'No pudimos leer ./data/cartas.json. Si estás abriendo el archivo sin servidor local, levantá un servidor HTTP o reintentá con conexión.';
+    errorEl.classList.remove('hidden');
+    document.getElementById('header-subtitle').textContent = 'Sin conexión al mazo';
+  }
+}
+
+/* ---------- PWA: beforeinstallprompt + Service Worker + Actualizaciones ---------- */
+function initPWA() {
+  const installBanner = document.getElementById('pwa-install-banner');
+  const installHeaderBtn = document.getElementById('btn-install-header');
+  const installBannerBtn = document.getElementById('btn-pwa-install');
+  const installDismissBtn = document.getElementById('btn-pwa-install-dismiss');
+
+  const updateBanner = document.getElementById('pwa-update-banner');
+  const updateBtn = document.getElementById('btn-pwa-update');
+  const updateDismissBtn = document.getElementById('btn-pwa-update-dismiss');
+
+  let deferredPrompt = null;
+  let waitingWorker = null;
+  let refreshing = false;
+
+  const triggerInstallPrompt = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try {
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('¡Instalando Sin Filtro! 📲');
+      }
+    } finally {
+      deferredPrompt = null;
+      installBanner.classList.add('hidden');
+      installHeaderBtn.classList.add('hidden');
+    }
+  };
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installHeaderBtn.classList.remove('hidden');
+    installBanner.classList.remove('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBanner.classList.add('hidden');
+    installHeaderBtn.classList.add('hidden');
+    showToast('Sin Filtro instalada en tu dispositivo ✨');
+  });
+
+  installHeaderBtn.addEventListener('click', triggerInstallPrompt);
+  installBannerBtn.addEventListener('click', triggerInstallPrompt);
+  installDismissBtn.addEventListener('click', () => {
+    installBanner.classList.add('hidden');
+  });
+
+  const showUpdateNotification = (worker) => {
+    waitingWorker = worker;
+    updateBanner.classList.remove('hidden');
+  };
+
+  updateBtn.addEventListener('click', () => {
+    if (waitingWorker) {
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      window.location.reload();
+    }
+  });
+
+  updateDismissBtn.addEventListener('click', () => {
+    updateBanner.classList.add('hidden');
+  });
+
+  if (!('serviceWorker' in navigator)) return;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {
+        scope: './'
+      });
+
+      if (registration.waiting) {
+        showUpdateNotification(registration.waiting);
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+        if (!newWorker) return;
+
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            showUpdateNotification(newWorker);
+          }
+        });
+      });
+    } catch (err) {
+      console.warn('No se pudo registrar el Service Worker:', err);
+    }
+  });
+}
+
+/* ---------- Enlace de eventos globales ---------- */
+function bindGlobalEvents() {
+  // Selector de los 3 modos
+  document.querySelectorAll('[data-mode-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => deck.switchMode(btn.dataset.modeBtn));
+  });
+
+  // Filtros en pills
+  document.querySelectorAll('.filter-pill').forEach((pill) => {
+    pill.addEventListener('click', () => deck.setFilter(pill.dataset.filter));
+  });
+
+  // Favoritas y Menú en header
+  document.getElementById('btn-fav-filter').addEventListener('click', () => {
+    deck.toggleFavoritesFilter();
+  });
+  document.getElementById('btn-open-menu').addEventListener('click', () => {
+    renderSettingsUI();
+    openModal('modal-menu');
+  });
+
+  // Toggles Wake Lock y Vibración háptica
+  document.getElementById('toggle-wakelock').addEventListener('click', () => {
+    state.settings.wakeLock = !state.settings.wakeLock;
+    Storage.save();
+    renderSettingsUI();
+    WakeLockManager.sync();
+    showToast(
+      state.settings.wakeLock ? '🔆 Pantalla despierta activada' : 'Pantalla despierta desactivada'
+    );
+  });
+
+  document.getElementById('toggle-haptics').addEventListener('click', () => {
+    state.settings.haptics = !state.settings.haptics;
+    Storage.save();
+    renderSettingsUI();
+    if (state.settings.haptics) triggerVibration(15);
+    showToast(
+      state.settings.haptics ? '📳 Vibración háptica activada' : 'Vibración háptica desactivada'
+    );
+  });
+
+  // Acciones dentro del modal Menú
+  document.getElementById('menu-action-add').addEventListener('click', () => {
+    closeModal('modal-menu');
+    deck.openAddModal();
+  });
+  document.getElementById('menu-action-import').addEventListener('click', () => {
+    closeModal('modal-menu');
+    openImportModal();
+  });
+  document.getElementById('menu-action-json').addEventListener('click', () => {
+    closeModal('modal-menu');
+    openJsonModal();
+  });
+  document.getElementById('menu-action-shuffle').addEventListener('click', () => {
+    closeModal('modal-menu');
+    deck.handleShuffle();
+  });
+  document.getElementById('menu-action-reset-shields').addEventListener('click', () => {
+    closeModal('modal-menu');
+    players.resetAllShields();
+  });
+  document.getElementById('menu-action-reset').addEventListener('click', () => {
+    closeModal('modal-menu');
+    openResetModal();
+  });
+  document.getElementById('menu-action-wipe').addEventListener('click', () => {
+    closeModal('modal-menu');
+    openModal('modal-wipe');
+  });
+
+  // Importador JSON
+  document.getElementById('import-json-form').addEventListener('submit', handleImportJsonSubmit);
+
+  // Modales JSON, Reinicio y Borrado Total
+  document.getElementById('btn-copy-json').addEventListener('click', copyJSON);
+  document.getElementById('btn-download-json').addEventListener('click', downloadJSON);
+  document.getElementById('btn-reset-shields-from-reset').addEventListener('click', () => {
+    closeModal('modal-reset');
+    players.resetAllShields();
+  });
+  document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+    closeModal('modal-reset');
+    deck.resetCurrentModeDeck();
+  });
+  document.getElementById('btn-confirm-wipe').addEventListener('click', () => {
+    closeModal('modal-wipe');
+    wipeAllUserData();
+  });
+
+  // Botón reintentar carga del mazo
+  document.getElementById('btn-retry-load').addEventListener('click', loadCardsDataset);
+
+  // Botones de cierre de modales + clic en backdrop + tecla Escape
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (event) => {
+      if (event.target === backdrop) {
+        closeModal(backdrop.id);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeAllModals();
+    }
+  });
+}
+
+/* ---------- Deep-link de Shortcuts PWA (?modo=parejas|amigos|conociendo) ---------- */
+function applyModeFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedMode = params.get('modo');
+  if (requestedMode && Object.hasOwn(MODES, requestedMode)) {
+    state.mode = requestedMode;
+    Storage.save();
+  }
+}
+
+/* ---------- Bootstrap ---------- */
+function init() {
+  Storage.load();
+  applyModeFromQuery();
+  document.body.dataset.mode = state.mode;
+
+  timer.bindEvents();
+  players.bindEvents();
+  previa.bindEvents();
+  story.bindEvents();
+  deck.bindEvents();
+  WakeLockManager.bindEvents();
+  bindGlobalEvents();
+
+  renderSettingsUI();
+  WakeLockManager.sync();
+  initPWA();
+  loadCardsDataset();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

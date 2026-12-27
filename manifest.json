@@ -1,0 +1,83 @@
+{
+  "name": "Sin Filtro — Juego de Cartas",
+  "short_name": "Sin Filtro",
+  "description": "300 cartas conversacionales y dinámicas en español rioplatense para Parejas, Amigos y Recién Conociéndose.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#09090F",
+  "theme_color": "#09090F",
+  "categories": ["games", "entertainment", "social"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Modo Parejas",
+      "short_name": "Parejas",
+      "description": "100 cartas de coqueteo, deseos y giros picantes",
+      "url": "./?modo=parejas",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Modo Amigos",
+      "short_name": "Amigos",
+      "description": "100 cartas, confesiones, duelos y dinámicas grupales",
+      "url": "./?modo=amigos",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recién Conociéndose",
+      "short_name": "Conociendo",
+      "description": "100 cartas de chispa inicial, conexión y citas",
+      "url": "./?modo=conociendo",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

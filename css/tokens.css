@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Sin Filtro — Design Tokens & Tipografías Locales (.woff2)
+   Variables globales, fuentes 100% offline, radios, safe-areas y paletas por modo.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Tipografía (con fallback local instantáneo offline) */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Superficies nocturnas */
+  --color-night: #09090F;
+  --color-card-bg: #12121C;
+  --color-card-light: #1A1A28;
+  --color-surface-1: rgba(255, 255, 255, 0.04);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-surface-3: rgba(255, 255, 255, 0.11);
+  --color-overlay: rgba(0, 0, 0, 0.80);
+
+  /* Textos */
+  --color-text: #F5F5FA;
+  --color-white: #FFFFFF;
+  --color-zinc-100: #F4F4F5;
+  --color-zinc-200: #E4E4E7;
+  --color-zinc-300: #D4D4D8;
+  --color-zinc-400: #A1A1AA;
+  --color-zinc-500: #71717A;
+  --color-zinc-600: #52525B;
+
+  /* Bordes */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Acentos funcionales */
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-rose-300: #FDA4AF;
+  --color-rose-400: #FB7185;
+  --color-rose-500: #F43F5E;
+  --color-rose-600: #E11D48;
+  --color-emerald-300: #6EE7B7;
+  --color-emerald-400: #34D399;
+  --color-violet-200: #DDD6FE;
+  --color-violet-300: #C4B5FD;
+
+  /* Radios */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-card: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-card: 0 24px 50px -12px rgba(0, 0, 0, 0.72);
+  --shadow-modal: 0 25px 60px -12px rgba(0, 0, 0, 0.85);
+  --shadow-toast: 0 14px 30px -6px rgba(0, 0, 0, 0.65);
+
+  /* Safe areas para dispositivos con notch / barra de gestos */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Tiempos de animación */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms ease;
+  --transition-base: 220ms ease;
+  --transition-glow: 600ms ease;
+
+  /* Tokens por defecto (Modo Amigos) */
+  --mode-accent: #8B5CF6;
+  --mode-accent-2: #06B6D4;
+  --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
+  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #06B6D4);
+  --mode-btn-shadow: rgba(139, 92, 246, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #8B5CF6, #22D3EE);
+  --mode-tab-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.20));
+  --mode-tab-border: rgba(167, 139, 250, 0.42);
+  --mode-pill-bg: #8B5CF6;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #A78BFA;
+  --mode-pill-shadow: rgba(139, 92, 246, 0.28);
+  --mode-badge-bg: rgba(139, 92, 246, 0.16);
+  --mode-badge-text: #C4B5FD;
+  --mode-badge-border: rgba(139, 92, 246, 0.34);
+  --mode-giro-badge-bg: rgba(6, 182, 212, 0.20);
+  --mode-giro-badge-text: #A5F3FC;
+  --mode-giro-badge-border: rgba(34, 211, 238, 0.50);
+  --mode-giro-border: rgba(6, 182, 212, 0.55);
+  --mode-giro-shadow: rgba(139, 92, 246, 0.36);
+}
+
+/* Modo Parejas */
+body[data-mode="parejas"] {
+  --mode-accent: #F43F5E;
+  --mode-accent-2: #EC4899;
+  --mode-glow-top: radial-gradient(circle, #F43F5E 0%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, #EC4899 0%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #F43F5E, #EC4899);
+  --mode-btn-grad: linear-gradient(90deg, #E11D48, #EC4899);
+  --mode-btn-shadow: rgba(244, 63, 94, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #F43F5E, #F472B6);
+  --mode-tab-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.25), rgba(236, 72, 153, 0.20));
+  --mode-tab-border: rgba(244, 63, 94, 0.42);
+  --mode-pill-bg: #F43F5E;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #FB7185;
+  --mode-pill-shadow: rgba(244, 63, 94, 0.28);
+  --mode-badge-bg: rgba(244, 63, 94, 0.16);
+  --mode-badge-text: #FDA4AF;
+  --mode-badge-border: rgba(244, 63, 94, 0.34);
+  --mode-giro-badge-bg: rgba(236, 72, 153, 0.20);
+  --mode-giro-badge-text: #FBCFE8;
+  --mode-giro-badge-border: rgba(244, 114, 182, 0.50);
+  --mode-giro-border: rgba(244, 63, 94, 0.55);
+  --mode-giro-shadow: rgba(236, 72, 153, 0.36);
+}
+
+/* Modo Amigos */
+body[data-mode="amigos"] {
+  --mode-accent: #8B5CF6;
+  --mode-accent-2: #06B6D4;
+  --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
+  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #06B6D4);
+  --mode-btn-shadow: rgba(139, 92, 246, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #8B5CF6, #22D3EE);
+  --mode-tab-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.20));
+  --mode-tab-border: rgba(167, 139, 250, 0.42);
+  --mode-pill-bg: #8B5CF6;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #A78BFA;
+  --mode-pill-shadow: rgba(139, 92, 246, 0.28);
+  --mode-badge-bg: rgba(139, 92, 246, 0.16);
+  --mode-badge-text: #C4B5FD;
+  --mode-badge-border: rgba(139, 92, 246, 0.34);
+  --mode-giro-badge-bg: rgba(6, 182, 212, 0.20);
+  --mode-giro-badge-text: #A5F3FC;
+  --mode-giro-badge-border: rgba(34, 211, 238, 0.50);
+  --mode-giro-border: rgba(6, 182, 212, 0.55);
+  --mode-giro-shadow: rgba(139, 92, 246, 0.36);
+}
+
+/* Modo Recién Conociéndose */
+body[data-mode="conociendo"] {
+  --mode-accent: #F59E0B;
+  --mode-accent-2: #FB7185;
+  --mode-glow-top: radial-gradient(circle, #F59E0B 0%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, #FB7185 0%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #FBBF24, #FB7185);
+  --mode-btn-grad: linear-gradient(90deg, #F59E0B, #F43F5E);
+  --mode-btn-shadow: rgba(245, 158, 11, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #FBBF24, #FB7185);
+  --mode-tab-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.20));
+  --mode-tab-border: rgba(251, 191, 36, 0.42);
+  --mode-pill-bg: #F59E0B;
+  --mode-pill-text: #09090F;
+  --mode-pill-border: #FCD34D;
+  --mode-pill-shadow: rgba(245, 158, 11, 0.28);
+  --mode-badge-bg: rgba(245, 158, 11, 0.16);
+  --mode-badge-text: #FCD34D;
+  --mode-badge-border: rgba(245, 158, 11, 0.34);
+  --mode-giro-badge-bg: rgba(251, 113, 133, 0.20);
+  --mode-giro-badge-text: #FECDD3;
+  --mode-giro-badge-border: rgba(253, 164, 175, 0.50);
+  --mode-giro-border: rgba(245, 158, 11, 0.55);
+  --mode-giro-shadow: rgba(251, 113, 133, 0.36);
+}

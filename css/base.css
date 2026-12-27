@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Sin Filtro — Base, Layout Mobile-First, Glows Ambientales y Animaciones
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-night);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--mode-accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glows ambientales radiales dinámicos */
+.ambient-glow {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  z-index: 0;
+  transition: background var(--transition-glow), opacity var(--transition-glow);
+}
+
+.ambient-glow--top {
+  top: -9rem;
+  width: 480px;
+  height: 480px;
+  filter: blur(125px);
+  opacity: 0.30;
+  background: var(--mode-glow-top);
+}
+
+.ambient-glow--bottom {
+  bottom: -11rem;
+  width: 440px;
+  height: 440px;
+  filter: blur(130px);
+  opacity: 0.20;
+  background: var(--mode-glow-bottom);
+}
+
+/* Contenedor principal Mobile-First adaptado a notch y barras del sistema */
+.app-shell {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+  gap: 0.65rem;
+  padding-top: calc(0.75rem + var(--safe-top));
+  padding-bottom: calc(0.75rem + var(--safe-bottom));
+  padding-left: calc(1rem + var(--safe-left));
+  padding-right: calc(1rem + var(--safe-right));
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-top: calc(1rem + var(--safe-top));
+    padding-bottom: calc(1rem + var(--safe-bottom));
+  }
+}
+
+/* Keyframes */
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.26s var(--ease-spring) forwards;
+}
+
+@keyframes modalUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalUp 0.22s var(--ease-spring) forwards;
+}
+
+@keyframes penaltyPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-penalty {
+  animation: penaltyPop 0.26s var(--ease-spring) forwards;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

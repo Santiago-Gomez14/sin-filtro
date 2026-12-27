@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Sin Filtro — Service Worker Endurecido (100% Offline-First, Same-Origin)
+   - Intercepta únicamente GET del mismo origen (cero peticiones externas).
+   - Valida response.ok y response.type === 'basic' antes de cachear.
+   - Rutas 100% relativas (./) para dominio raíz y subruta GitHub Pages.
+   ========================================================================== */
+
+const CACHE_VERSION = 'sin-filtro-v3.0.0';
+
+const APP_SHELL_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './data/cartas.json',
+  './css/tokens.css',
+  './css/base.css',
+  './css/components.css',
+  './js/app.js',
+  './js/deck.js',
+  './js/players.js',
+  './js/previa.js',
+  './js/timer.js',
+  './js/story.js',
+  './assets/icons/icon.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/maskable-512.png',
+  './assets/icons/apple-touch-icon.png',
+  './assets/fonts/inter-latin.woff2',
+  './assets/fonts/inter-latin-ext.woff2',
+  './assets/fonts/plus-jakarta-sans-latin.woff2',
+  './assets/fonts/plus-jakarta-sans-latin-ext.woff2'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL_ASSETS))
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_VERSION)
+            .map((oldKey) => caches.delete(oldKey))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+
+  // Política estricta: solo GET y estrictamente mismo origen
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Navegación HTML / shortcuts (?modo=...) -> Cache-First del shell HTML
+  // Evita interceptar navegaciones directas a archivos no-HTML (manifest.json, sw.js, cartas.json)
+  const isHtmlNavigation =
+    request.mode === 'navigate' &&
+    (!/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.endsWith('.html'));
+
+  if (isHtmlNavigation) {
+    event.respondWith(
+      caches.open(CACHE_VERSION).then((cache) =>
+        cache.match('./index.html').then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((response) => {
+            if (response && response.ok && response.type === 'basic') {
+              cache.put('./index.html', response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // Recursos estáticos y data/cartas.json -> Cache-First estricto con validación response.ok
+  event.respondWith(
+    caches.open(CACHE_VERSION).then((cache) =>
+      cache.match(request, { ignoreSearch: false }).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            cache.put(request, response.clone());
+          }
+          return response;
+        });
+      })
+    )
+  );
+});

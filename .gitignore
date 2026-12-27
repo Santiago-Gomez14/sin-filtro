@@ -1,0 +1,28 @@
+# Sistemas operativos y editores
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Entornos, secretos y logs locales
+.env
+.env.*
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Respaldos locales y temporales
+/backup/
+backup/
+.tmp/
+tmp/
+*.tmp
+*.bak
+*.orig

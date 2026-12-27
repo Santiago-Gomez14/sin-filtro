@@ -1,0 +1,679 @@
+/**
+ * @file deck.js
+ * Motor del mazo: Fisher-Yates shuffle, modo progresivo, filtros de nivel/favoritas,
+ * salto "Subir la temperatura" (Nivel 3 / Giro), Escudos Paso, historial de undo,
+ * cartas propias y gestos swipe fluidos con vibración háptica opcional.
+ */
+
+const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
+const MAX_CARD_TEXT_LEN = 280;
+const MAX_CARD_TAG_LEN = 40;
+const MAX_PREVIA_RULE_LEN = 120;
+const MAX_CUSTOM_CARDS = 200;
+const MAX_TIMER_SECONDS = 120;
+const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+
+function sanitizeInput(value, maxLen) {
+  if (typeof value !== 'string') return '';
+  return value.replace(CONTROL_CHARS_RE, '').trim().slice(0, maxLen);
+}
+
+export function shuffle(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function createDeckController({
+  state,
+  modes,
+  getAllCards,
+  getCardsByMode,
+  getCardById,
+  saveState,
+  timer,
+  previa,
+  players,
+  vibrate,
+  showToast,
+  openModal,
+  closeModal,
+  onChromeUpdate
+}) {
+  const els = {
+    card: document.getElementById('active-card'),
+    emptyState: document.getElementById('empty-state'),
+    emptyEmoji: document.getElementById('empty-emoji'),
+    emptyTitle: document.getElementById('empty-title'),
+    emptyDesc: document.getElementById('empty-desc'),
+    emptyPrimaryBtn: document.getElementById('empty-primary-btn'),
+    emptyAddBtn: document.getElementById('empty-add-btn'),
+    badge: document.getElementById('card-badge'),
+    customBadge: document.getElementById('card-custom-badge'),
+    text: document.getElementById('card-text'),
+    idLabel: document.getElementById('card-id-label'),
+    previaPill: document.getElementById('card-previa-pill'),
+    previaText: document.getElementById('card-previa-text'),
+    swipePass: document.getElementById('swipe-badge-pass'),
+    swipeNext: document.getElementById('swipe-badge-next'),
+    progressFill: document.getElementById('progress-bar-fill'),
+    progressLabel: document.getElementById('progress-label'),
+    btnUndo: document.getElementById('btn-undo'),
+    btnPass: document.getElementById('btn-pass'),
+    btnFav: document.getElementById('btn-fav'),
+    favIcon: document.getElementById('fav-icon'),
+    btnHeat: document.getElementById('btn-heat'),
+    btnNext: document.getElementById('btn-next'),
+    customForm: document.getElementById('custom-card-form'),
+    customMode: document.getElementById('custom-mode'),
+    customLevel: document.getElementById('custom-level'),
+    customTag: document.getElementById('custom-tag'),
+    customTimer: document.getElementById('custom-timer'),
+    customText: document.getElementById('custom-text'),
+    customPrevia: document.getElementById('custom-previa')
+  };
+
+  let emptyPrimaryAction = 'reset';
+  let isTransitioning = false;
+
+  function triggerHaptic(pattern) {
+    if (typeof vibrate === 'function') {
+      vibrate(pattern);
+    }
+  }
+
+  /**
+   * Construye la cola del mazo según modo y filtro activo.
+   * En modo progresivo avanza 1 -> 2 -> 3 intercalando Giros cada 3-4 cartas.
+   */
+  function buildQueue(mode, filter) {
+    const modeCards = getCardsByMode(mode);
+
+    if (filter === 'favorites') {
+      const favSet = new Set(state.favorites);
+      return shuffle(modeCards.filter((card) => favSet.has(card.id))).map((c) => c.id);
+    }
+
+    const seenSet = new Set(state.seenByMode[mode] || []);
+    const unseen = modeCards.filter((card) => !seenSet.has(card.id));
+
+    if (filter !== 'progressive') {
+      return shuffle(unseen.filter((card) => card.level === filter)).map((c) => c.id);
+    }
+
+    const sequential = [
+      ...shuffle(unseen.filter((c) => c.level === '1')),
+      ...shuffle(unseen.filter((c) => c.level === '2')),
+      ...shuffle(unseen.filter((c) => c.level === '3'))
+    ];
+    const giros = shuffle(unseen.filter((c) => c.level === 'giro'));
+
+    const result = [];
+    let giroIndex = 0;
+    let nextGiroAt = 3;
+
+    for (let i = 0; i < sequential.length; i += 1) {
+      result.push(sequential[i].id);
+      if (i + 1 === nextGiroAt && giroIndex < giros.length) {
+        result.push(giros[giroIndex].id);
+        giroIndex += 1;
+        nextGiroAt += giroIndex % 2 === 0 ? 4 : 3;
+      }
+    }
+
+    while (giroIndex < giros.length) {
+      result.push(giros[giroIndex].id);
+      giroIndex += 1;
+    }
+
+    return result;
+  }
+
+  function updateProgress() {
+    const modeCards = getCardsByMode(state.mode);
+    let total = 0;
+    let done = 0;
+
+    if (state.filter === 'favorites') {
+      const favs = modeCards.filter((card) => state.favorites.includes(card.id));
+      total = favs.length;
+      done = total > 0 ? Math.min(total, total - state.queue.length) : 0;
+    } else {
+      const target =
+        state.filter === 'progressive'
+          ? modeCards
+          : modeCards.filter((card) => card.level === state.filter);
+      total = target.length;
+      const seenSet = new Set(state.seenByMode[state.mode] || []);
+      const seenCount = target.filter((card) => seenSet.has(card.id)).length;
+      const currentCard = getCardById(state.currentCardId);
+      const currentMatchesFilter =
+        currentCard &&
+        currentCard.mode === state.mode &&
+        (state.filter === 'progressive' || currentCard.level === state.filter);
+      const currentlyShowing =
+        currentMatchesFilter && !seenSet.has(state.currentCardId) ? 1 : 0;
+      done = Math.min(total, seenCount + currentlyShowing);
+    }
+
+    const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+    els.progressFill.style.width = `${percent}%`;
+    els.progressLabel.textContent = `${done} / ${total}`;
+  }
+
+  function updateUndoBtn() {
+    els.btnUndo.disabled = state.history.length === 0;
+  }
+
+  function updateFavUI() {
+    const isFav = Boolean(
+      state.currentCardId && state.favorites.includes(state.currentCardId)
+    );
+    els.favIcon.setAttribute('fill', isFav ? 'currentColor' : 'none');
+    els.favIcon.classList.toggle('is-fav', isFav);
+    els.btnFav.setAttribute('aria-pressed', String(isFav));
+  }
+
+  function renderCardPreviaPill() {
+    const card = getCardById(state.currentCardId);
+    if (state.previa.enabled && card && card.previaRule) {
+      els.previaText.textContent = `Previa: ${card.previaRule}`;
+      els.previaPill.classList.remove('hidden');
+    } else {
+      els.previaPill.classList.add('hidden');
+    }
+  }
+
+  function renderActiveCard() {
+    const card = getCardById(state.currentCardId);
+    if (!card) return;
+
+    const cfg = modes[state.mode];
+
+    els.card.classList.remove('animate-card-enter');
+    els.card.style.transition = '';
+    els.card.style.transform = '';
+    els.card.style.opacity = '';
+    void els.card.offsetWidth;
+    els.card.classList.add('animate-card-enter');
+
+    const isGiro = card.level === 'giro';
+    els.card.classList.toggle('is-giro', isGiro);
+    els.badge.classList.toggle('is-giro', isGiro);
+    els.badge.textContent = isGiro
+      ? `✦ ${card.tag || 'GIRO / DINÁMICA'}`
+      : cfg.levelLabels[card.level] || `Nivel ${card.level}`;
+
+    els.customBadge.classList.toggle('hidden', !card.isCustom);
+    els.text.textContent = card.text;
+    els.idLabel.textContent = `#${card.id}`;
+
+    timer.setup(card.timer || 0);
+    renderCardPreviaPill();
+    updateFavUI();
+  }
+
+  function loadNextCard(rebuild = false) {
+    isTransitioning = false;
+    timer.stop();
+
+    if (rebuild) {
+      state.queue = buildQueue(state.mode, state.filter);
+    }
+
+    if (state.queue.length === 0) {
+      state.currentCardId = null;
+      els.card.classList.add('hidden');
+      els.emptyState.classList.remove('hidden');
+
+      if (state.filter === 'favorites') {
+        emptyPrimaryAction = 'progressive';
+        els.emptyEmoji.textContent = '❤️';
+        els.emptyTitle.textContent = 'Sin favoritas en este modo';
+        els.emptyDesc.textContent =
+          'Tocá el corazón mientras jugás para guardar tus cartas preferidas.';
+        els.emptyPrimaryBtn.textContent = 'Volver a Progresivo';
+      } else {
+        emptyPrimaryAction = 'reset';
+        els.emptyEmoji.textContent = '✨';
+        els.emptyTitle.textContent = '¡Completaron este mazo!';
+        els.emptyDesc.textContent =
+          'Ya pasaron por todas las cartas de este filtro. Podés reiniciar o sumar cartas propias.';
+        els.emptyPrimaryBtn.textContent = 'Reiniciar modo';
+      }
+
+      updateProgress();
+      updateUndoBtn();
+      return;
+    }
+
+    state.currentCardId = state.queue.shift();
+    els.card.classList.remove('hidden');
+    els.emptyState.classList.add('hidden');
+
+    players.assignForCurrentCard();
+    renderActiveCard();
+    updateProgress();
+    updateUndoBtn();
+  }
+
+  function markCurrentSeen() {
+    if (!state.currentCardId || state.filter === 'favorites') return;
+    const seen = state.seenByMode[state.mode] || [];
+    if (!seen.includes(state.currentCardId)) {
+      seen.push(state.currentCardId);
+      state.seenByMode[state.mode] = seen;
+      saveState();
+    }
+  }
+
+  function pushHistory(extra = {}) {
+    state.history.push({
+      cardId: state.currentCardId,
+      activePlayers: [...state.activePlayers],
+      consumedShieldPlayer: extra.consumedShieldPlayer || null
+    });
+  }
+
+  function handleNext() {
+    if (!state.currentCardId || isTransitioning) return;
+    triggerHaptic(15);
+    pushHistory();
+    markCurrentSeen();
+    loadNextCard(false);
+  }
+
+  function handlePass() {
+    if (!state.currentCardId || isTransitioning) return;
+    triggerHaptic(15);
+
+    let consumedShieldPlayer = null;
+
+    if (players.isShieldModeActive()) {
+      const primaryPlayer = state.activePlayers[0];
+      const shieldResult = players.consumeShield(primaryPlayer);
+      if (shieldResult.used) {
+        consumedShieldPlayer = primaryPlayer;
+        const leftMsg =
+          shieldResult.remaining === 1
+            ? 'le queda 1 escudo'
+            : 'se quedó sin escudos';
+        showToast(`🛡️ ${primaryPlayer} usó un Escudo Paso (${leftMsg})`);
+      } else {
+        previa.triggerPenalty('pass-no-shields', primaryPlayer);
+      }
+    } else if (state.previa.enabled) {
+      previa.triggerPenalty('pass');
+    } else {
+      showToast('Carta salteada, sin explicaciones ⏭️');
+    }
+
+    pushHistory({ consumedShieldPlayer });
+    markCurrentSeen();
+    loadNextCard(false);
+  }
+
+  /**
+   * "Subir la temperatura": salta a una carta aleatoria no vista de Nivel 3 o Giro
+   * del modo actual, preservando el historial para que Deshacer funcione sin problemas.
+   */
+  function handleHeatJump() {
+    if (isTransitioning) return;
+
+    const seenSet = new Set(state.seenByMode[state.mode] || []);
+    const candidates = getCardsByMode(state.mode).filter(
+      (card) =>
+        (card.level === '3' || card.level === 'giro') &&
+        !seenSet.has(card.id) &&
+        card.id !== state.currentCardId
+    );
+
+    if (candidates.length === 0) {
+      showToast('Ya jugaron todas las Nivel 3 y Giros de este modo 🔥');
+      return;
+    }
+
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+
+    triggerHaptic(15);
+    timer.stop();
+
+    if (state.currentCardId) {
+      pushHistory();
+      markCurrentSeen();
+    }
+
+    state.queue = state.queue.filter((id) => id !== picked.id);
+    state.currentCardId = picked.id;
+
+    els.card.classList.remove('hidden');
+    els.emptyState.classList.add('hidden');
+
+    players.assignForCurrentCard();
+    renderActiveCard();
+    updateProgress();
+    updateUndoBtn();
+    showToast('⚡ ¡Subió la temperatura!');
+  }
+
+  function handleUndo() {
+    if (state.history.length === 0 || isTransitioning) return;
+    timer.stop();
+
+    const previous = state.history.pop();
+    if (state.currentCardId) {
+      state.queue.unshift(state.currentCardId);
+    }
+
+    if (state.filter !== 'favorites') {
+      state.seenByMode[state.mode] = (state.seenByMode[state.mode] || []).filter(
+        (id) => id !== previous.cardId
+      );
+      saveState();
+    }
+
+    if (previous.consumedShieldPlayer) {
+      players.refundShield(previous.consumedShieldPlayer);
+    }
+
+    state.currentCardId = previous.cardId;
+    state.activePlayers = previous.activePlayers || [];
+
+    els.card.classList.remove('hidden');
+    els.emptyState.classList.add('hidden');
+    players.renderCardBadge();
+    renderActiveCard();
+    updateProgress();
+    updateUndoBtn();
+  }
+
+  function handleShuffle() {
+    if (state.queue.length <= 1) {
+      showToast('Quedan muy pocas cartas para mezclar');
+      return;
+    }
+    state.queue = shuffle(state.queue);
+    showToast('Cartas restantes mezcladas 🔀');
+  }
+
+  function toggleFavorite() {
+    if (!state.currentCardId) return;
+    const idx = state.favorites.indexOf(state.currentCardId);
+    if (idx === -1) {
+      state.favorites.push(state.currentCardId);
+      showToast('Guardada en favoritas ❤️');
+    } else {
+      state.favorites.splice(idx, 1);
+      showToast('Quitada de favoritas');
+    }
+    saveState();
+    updateFavUI();
+  }
+
+  function switchMode(modeId) {
+    if (!Object.hasOwn(modes, modeId)) return;
+    timer.stop();
+    state.mode = modeId;
+    state.filter = 'progressive';
+    state.history = [];
+    saveState();
+    onChromeUpdate();
+    loadNextCard(true);
+  }
+
+  function setFilter(filter) {
+    if (state.filter === filter) return;
+    timer.stop();
+    state.filter = filter;
+    state.history = [];
+    onChromeUpdate();
+    loadNextCard(true);
+  }
+
+  function toggleFavoritesFilter() {
+    setFilter(state.filter === 'favorites' ? 'progressive' : 'favorites');
+  }
+
+  function resetCurrentModeDeck() {
+    state.seenByMode[state.mode] = [];
+    state.history = [];
+    if (state.mode === 'amigos' && state.players.length > 0) {
+      players.resetAllShields({ silent: true });
+    }
+    saveState();
+    onChromeUpdate();
+    loadNextCard(true);
+    showToast(
+      state.mode === 'amigos' && state.players.length > 0
+        ? 'Mazo y Escudos Paso reiniciados 🔄'
+        : 'Mazo reiniciado 🔄'
+    );
+  }
+
+  function openAddModal() {
+    els.customMode.value = state.mode;
+    els.customLevel.value = state.filter === 'giro' ? 'giro' : '1';
+    openModal('modal-add');
+  }
+
+  function handleAddCustomCard(event) {
+    event.preventDefault();
+
+    if (state.customCards.length >= MAX_CUSTOM_CARDS) {
+      showToast(`Alcanzaste el límite de ${MAX_CUSTOM_CARDS} cartas propias`);
+      return;
+    }
+
+    const mode = els.customMode.value;
+    const level = els.customLevel.value;
+    if (!Object.hasOwn(modes, mode) || !VALID_LEVELS.has(level)) {
+      showToast('Modo o nivel inválido');
+      return;
+    }
+
+    const text = sanitizeInput(els.customText.value, MAX_CARD_TEXT_LEN);
+    if (!text) return;
+
+    const rawTag = sanitizeInput(els.customTag.value, MAX_CARD_TAG_LEN);
+    const tag = rawTag ? rawTag.toUpperCase() : null;
+
+    const parsedTimer = parseInt(els.customTimer.value, 10);
+    const timerVal =
+      Number.isInteger(parsedTimer) && parsedTimer > 0 && parsedTimer <= MAX_TIMER_SECONDS
+        ? parsedTimer
+        : null;
+
+    const previaRule = sanitizeInput(els.customPrevia.value, MAX_PREVIA_RULE_LEN) || null;
+
+    const newCard = {
+      id: `U-${Date.now().toString().slice(-5)}`,
+      mode,
+      level,
+      tag,
+      text,
+      timer: timerVal,
+      requiresTwoPlayers: false,
+      previaRule,
+      isCustom: true
+    };
+
+    state.customCards.push(newCard);
+    saveState();
+
+    event.target.reset();
+    closeModal('modal-add');
+
+    if (state.mode === mode && (state.filter === 'progressive' || state.filter === level)) {
+      state.queue.unshift(newCard.id);
+      if (!state.currentCardId) {
+        loadNextCard(false);
+      }
+    }
+
+    onChromeUpdate();
+    updateProgress();
+    showToast(`¡Carta sumada al mazo! (${getAllCards().length} totales) ✨`);
+  }
+
+  /**
+   * Encola cartas recién importadas si coinciden con el modo y filtro visibles.
+   */
+  function enqueueImportedCards(importedCards) {
+    let addedToActiveQueue = 0;
+    for (let i = importedCards.length - 1; i >= 0; i -= 1) {
+      const card = importedCards[i];
+      if (
+        card.mode === state.mode &&
+        (state.filter === 'progressive' || state.filter === card.level)
+      ) {
+        state.queue.unshift(card.id);
+        addedToActiveQueue += 1;
+      }
+    }
+    if (addedToActiveQueue > 0 && !state.currentCardId) {
+      loadNextCard(false);
+    }
+    onChromeUpdate();
+    updateProgress();
+  }
+
+  /**
+   * Gestos swipe unificados con Pointer Events (móvil táctil + mouse drag).
+   */
+  function initSwipeGestures() {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let lockedHorizontal = false;
+
+    const resetSwipeVisuals = () => {
+      els.swipePass.style.opacity = '0';
+      els.swipeNext.style.opacity = '0';
+      els.card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+      els.card.style.transform = 'translateX(0) rotate(0deg)';
+      els.card.style.opacity = '1';
+    };
+
+    els.card.addEventListener('pointerdown', (event) => {
+      if (isTransitioning || !state.currentCardId) return;
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      if (event.target.closest('button, input, select, textarea, a')) return;
+
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      dx = 0;
+      lockedHorizontal = false;
+      els.card.style.transition = 'none';
+    });
+
+    els.card.addEventListener('pointermove', (event) => {
+      if (pointerId === null || event.pointerId !== pointerId) return;
+
+      const mx = event.clientX - startX;
+      const my = event.clientY - startY;
+
+      if (!lockedHorizontal) {
+        if (Math.abs(my) > Math.abs(mx) && Math.abs(mx) < 18) return;
+        if (Math.abs(mx) < 10) return;
+        lockedHorizontal = true;
+        if (typeof els.card.setPointerCapture === 'function') {
+          try {
+            els.card.setPointerCapture(pointerId);
+          } catch {
+            // Ignorar si el puntero ya no está activo
+          }
+        }
+      }
+
+      dx = mx;
+      els.card.style.transform = `translateX(${dx}px) rotate(${dx * 0.038}deg)`;
+      els.swipePass.style.opacity = dx < -40 ? String(Math.min(1, Math.abs(dx) / 110)) : '0';
+      els.swipeNext.style.opacity = dx > 40 ? String(Math.min(1, dx / 110)) : '0';
+    });
+
+    const finishSwipe = (event) => {
+      if (pointerId === null || event.pointerId !== pointerId) return;
+      pointerId = null;
+
+      els.swipePass.style.opacity = '0';
+      els.swipeNext.style.opacity = '0';
+
+      if (!lockedHorizontal) return;
+
+      els.card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+
+      if (dx < -90) {
+        isTransitioning = true;
+        els.card.style.transform = 'translateX(-120%) rotate(-10deg)';
+        els.card.style.opacity = '0';
+        window.setTimeout(() => {
+          isTransitioning = false;
+          handlePass();
+        }, 150);
+      } else if (dx > 90) {
+        isTransitioning = true;
+        els.card.style.transform = 'translateX(120%) rotate(10deg)';
+        els.card.style.opacity = '0';
+        window.setTimeout(() => {
+          isTransitioning = false;
+          handleNext();
+        }, 150);
+      } else {
+        resetSwipeVisuals();
+      }
+    };
+
+    els.card.addEventListener('pointerup', finishSwipe);
+    els.card.addEventListener('pointercancel', (event) => {
+      if (pointerId === null || event.pointerId !== pointerId) return;
+      pointerId = null;
+      lockedHorizontal = false;
+      resetSwipeVisuals();
+    });
+  }
+
+  function bindEvents() {
+    els.btnUndo.addEventListener('click', handleUndo);
+    els.btnPass.addEventListener('click', handlePass);
+    els.btnFav.addEventListener('click', toggleFavorite);
+    els.btnHeat.addEventListener('click', handleHeatJump);
+    els.btnNext.addEventListener('click', handleNext);
+    els.customForm.addEventListener('submit', handleAddCustomCard);
+    els.emptyAddBtn.addEventListener('click', openAddModal);
+
+    els.emptyPrimaryBtn.addEventListener('click', () => {
+      if (emptyPrimaryAction === 'progressive') {
+        setFilter('progressive');
+      } else {
+        resetCurrentModeDeck();
+      }
+    });
+
+    initSwipeGestures();
+  }
+
+  return {
+    bindEvents,
+    switchMode,
+    setFilter,
+    toggleFavoritesFilter,
+    loadNextCard,
+    renderCardPreviaPill,
+    updateProgress,
+    updateUndoBtn,
+    handleNext,
+    handlePass,
+    handleHeatJump,
+    handleUndo,
+    handleShuffle,
+    toggleFavorite,
+    openAddModal,
+    enqueueImportedCards,
+    resetCurrentModeDeck
+  };
+}

@@ -1,0 +1,3007 @@
+{
+  "app": "Sin Filtro",
+  "version": "4.0",
+  "total_cards": 300,
+  "cards": [
+    {
+      "id": "P-101",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué gesto mío —que probablemente ni noto que hago— te resulta irresistible?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-102",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el último momento cotidiano en el que pensaste algo subido de tono conmigo y te lo guardaste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-103",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué cosa completamente normal del día a día te parece inesperadamente sexy en mí?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-104",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Te prende más que te busque con mensajitos sutiles todo el día o que te sorprenda de golpe sin aviso?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-105",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué parte de tu cuerpo sentís que casi nunca se explora lo suficiente, pero a vos te encanta que te toquen?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-106",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "Si tu mirada pudiera decirme una frase sin filtro ahora mismo, ¿qué me diría?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-107",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es el mejor cumplido no físico que te puedo hacer para subirte el ego y las ganas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-108",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Disfrutás más la tensión de lo que está por pasar antes, o el momento en sí?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-109",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué prenda tuya (o mía) sentís que cambia automáticamente el clima apenas aparece?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-110",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "Si esta noche fuera una escena de película, ¿qué música y qué clima tendría?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-111",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿En qué momento del día sentís que tenés la libido más alta y yo quizás ni me entero?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-112",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué perfume, aroma o sensación te dispara automáticamente ganas de acercarte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-113",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Recordás exactamente el primer momento en que pensaste \"con esta persona va a haber mucha química\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-114",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué tipo de abrazo o caricia mía te hace bajar todas las revoluciones en dos segundos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-115",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "Si pudieras elegir una forma exacta de que te despierte mañana, ¿cómo sería?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-116",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Te gusta más cuando te miro fijo a los ojos o cuando te hablo bien cerca del oído?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-117",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué detalle mío cuando estamos en público te da ganas de que nos vayamos ya mismo a casa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-118",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es ese beso nuestro que todavía te acordás porque tuvo una electricidad distinta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-119",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué recuerdo puntual de los dos te saca una sonrisa automática cada vez que te lo acordás de la nada?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-120",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué pequeña cosa que hago por vos en la rutina te hace sentir realmente cuidado/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-121",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "Si hoy tuviéramos 24 horas libres sin celular ni obligaciones, ¿qué plan armarías de principio a fin?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-122",
+      "mode": "parejas",
+      "level": "1",
+      "tag": null,
+      "text": "¿En qué momento exacto te diste cuenta de que conmigo había una química distinta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-201",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Hay algo que te gustaría probar o repetir conmigo, pero nunca sacaste el tema para no sonar intenso/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-202",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "En la intimidad, ¿te cuesta más pedir lo que te gusta o avisar con honestidad cuando algo no te copa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-203",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué rol te da más placer ocupar: guiar y proponer, dejarte llevar, o ir alternando según el día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-204",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál es un \"sí rotundo\" tuyo en la cama que nadie se imaginaría solo con conocerte en el día a día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-205",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué escena se te suele cruzar por la cabeza cuando tenés ganas y estás en un lugar donde no podés hacer nada?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-206",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Te suma que te hablen durante el momento (guiarte, decirte cosas al oído) o preferís el silencio y los gestos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-207",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "Si pudieras diseñar el \"antes\" ideal —desde dos horas antes de ir a la cama—, ¿qué pasaría paso a paso?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-208",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué cosa antes te daba vergüenza o tabú en el sexo y hoy te genera curiosidad o ya disfrutás?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-209",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Sos más de encuentros largos, lentos y con mucha previa, o de algo rápido e impulsivo en un lugar poco habitual?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-210",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué señal tuya significa \"seguí exactamente así\" y cuál significa \"cambiá el ritmo\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-211",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué detalle te corta el clima en dos segundos, aunque todo venía impecable?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-212",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "Del 1 al 10, ¿qué tan libre te sentís hoy para decirme exactamente lo que deseás? ¿Qué faltaría para subir un punto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-213",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cómo te das cuenta de que realmente estoy conectado/a con vos en la intimidad y no en piloto automático?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-214",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Te excita más sentir que tenés el control total o soltar la cabeza y dejar que yo decida todo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-215",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué tipo de luz, música o ambiente te hace soltarte mucho más rápido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-216",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué te gustaría que hagamos más seguido después de terminar, en esos diez minutos posteriores?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-217",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Alguna vez te quedaste con ganas de decirme algo en el medio del momento y te frenaste? ¿Qué era?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-218",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Hay alguna inseguridad tuya en la intimidad que nunca me contaste y que te aliviaría decir en voz alta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-219",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué te cuesta iniciar primero/a (un abrazo, una charla incómoda, un beso, un plan) y te gustaría que yo detecte antes?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-220",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "Cuando estamos tensos o discutimos, ¿qué gesto mío te desarma más rápido y te baja las revoluciones?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-221",
+      "mode": "parejas",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cómo sentís que evolucionó nuestra química desde que empezamos hasta hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-301",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Contame una fantasía que todavía no cumpliste y que, con garantía de cero prejuicios, te animarías a probar conmigo.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-302",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es el lugar menos convencional donde fantaseaste con hacerlo (o donde te gustaría que pase)?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-303",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Si pudieras darme una sola instrucción exacta para la próxima vez que estemos juntos —y la tuviera que cumplir al pie de la letra—, ¿cuál sería?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-304",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Cuando sube la intensidad, ¿preferís algo más suave y sensorial, o más intenso y con agarre?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-305",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Hay algún elemento externo (vendas, hielo, espejos, juegos de rol, juguetes) que te dé curiosidad sumar alguna vez?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-306",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te excita la idea de que exista un mínimo riesgo de que nos descubran, o necesitás privacidad total para soltarte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-307",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué detalle puntual en los besos o en la previa te desarma y te hace perder el foco por completo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-308",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es tu ritmo ideal: arrancar lento e ir subiendo de a poco, o ir directo al grano sin rodeos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-309",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te gusta más sorprender o que te sorprendan tomando la iniciativa en un momento inesperado del día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-310",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Hay algo que viste en una película o leíste alguna vez y pensaste \"esto lo tengo que probar\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-311",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Si hoy hiciéramos un juego de rol donde no nos conocemos, ¿dónde nos cruzaríamos y quién encararía?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-312",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué parte de mi cuerpo te cuesta más resistirte a tocar o besar cuando estamos cerca?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-313",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te animarías a que una noche entera solo uno de los dos dé órdenes y el otro obedezca? ¿Qué rol elegirías primero?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-314",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué frase al oído te subiría la temperatura al instante si te la dijera ahora?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-315",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Si tuvieras que elegir nuestra mejor vez juntos hasta hoy, ¿qué tuvo de distinto para que te acuerdes tanto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-316",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué fantasía nuestra ya cumplimos que te gustaría repetir con una vuelta de tuerca?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-317",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Si hoy tuvieras pase libre para elegir cómo arrancamos y cómo terminamos la noche, ¿cuál sería tu plan exacto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-318",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué tipo de mensaje inesperado en medio del día te dejaría pensando en mí hasta que nos veamos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-319",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué parte de mi cuerpo te gusta más mirar o tocar cuando yo estoy distraído/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-320",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "Si tuviéramos que armar una \"noche temática\" cero rutinaria este mes, ¿cuál sería el guion?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-321",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Hay alguna postura, ritmo o zona que te encanta pero sentís que casi nunca repetimos lo suficiente?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-322",
+      "mode": "parejas",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué cosa te gustaría que yo haga con más seguridad y menos duda cuando estamos solos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G01",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "AL OÍDO",
+      "text": "Susurrale al oído algo que quieras hacer más tarde. Tenés 10 segundos y no vale reírse.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se ríe o frena antes, toma 1 trago."
+    },
+    {
+      "id": "P-G02",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "AL OÍDO",
+      "text": "Decile al oído el último momento random en el que pensaste algo hot con vos.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se pone colorado/a, brindan juntos."
+    },
+    {
+      "id": "P-G03",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "DILEMA PICANTE",
+      "text": "¿Preferís una noche entera sin poder usar las manos, o sin poder hablar ni hacer ruido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G04",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "DILEMA PICANTE",
+      "text": "¿Previa de una hora sin apuro, o algo impulsivo y rápido en un lugar jugado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G05",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "DILEMA PICANTE",
+      "text": "¿Luces prendidas mirando todo, o con los ojos vendados sintiendo sin ver?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G06",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "DILEMA PICANTE",
+      "text": "¿Que te guíen todo el tiempo sin pensar, o llevar vos el control absoluto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G07",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "CAMBIO DE ROL",
+      "text": "En la próxima carta respondé intentando adivinar exactamente qué contestaría tu pareja.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si errás la respuesta, tomás 1 trago."
+    },
+    {
+      "id": "P-G08",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "¿ME CONOCÉS?",
+      "text": "Del 1 al 10, ¿cuánto creés que conocés sus gustos íntimos? El otro confirma si acertaste.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si hay diferencia de más de 2 puntos, ambos toman."
+    },
+    {
+      "id": "P-G09",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "¿ME CONOCÉS?",
+      "text": "Adiviná qué parte de tu cuerpo le gusta más a tu pareja. Si errás, cumplís un pedido.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si errás, tomás 1 trago."
+    },
+    {
+      "id": "P-G10",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Decí 3 cosas que te prenden de tu pareja antes de que termine el reloj.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te trabás, tomás."
+    },
+    {
+      "id": "P-G11",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Describí en 3 palabras exactas cómo querés que termine esta noche.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G12",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "EN 10 SEGUNDOS",
+      "text": "Elegí un lugar de la casa (que no sea la cama) donde te gustaría que pase algo.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G13",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "MIRADA SOSTENIDA",
+      "text": "Mirada fija de 15 segundos sin hablar ni reírse. El primero que se ríe elige la próxima Nivel 3.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero que desvía la mirada o se ríe toma."
+    },
+    {
+      "id": "P-G14",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "MINI-RETO",
+      "text": "Elegí una zona no obvia (cuello, espalda, muñeca) para un beso lento de 5 segundos.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G15",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "MINI-RETO",
+      "text": "Beso de 10 segundos sin apoyar las manos en ningún lado.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si usan las manos, toman 1 trago."
+    },
+    {
+      "id": "P-G16",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "SEMÁFORO",
+      "text": "Decí un VERDE que querés hoy, un AMARILLO que te da curiosidad y un ROJO absoluto.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G17",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "CLIMA MUSICAL",
+      "text": "Elegí y poné ahora mismo una canción que marque el clima de esta noche.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G18",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "TERMÓMETRO",
+      "text": "Del 1 al 10, ¿cómo viene la charla? Si es menos de 7, tu pareja elige una carta de Nivel 3 para vos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G19",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "REGLA DE LA NOCHE",
+      "text": "Poné una regla obligatoria o prohibida que rija para los dos durante las próximas 2 horas.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien rompa la regla toma 1 trago."
+    },
+    {
+      "id": "P-G20",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "CARTA EN BLANCO",
+      "text": "Hacé cualquier pregunta sin filtro ahora mismo. En esta carta no vale usar Paso.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se niega a responder, toma doble."
+    },
+    {
+      "id": "P-G21",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "SIN MANOS",
+      "text": "Durante 30 segundos tenés que acercarte a provocarme o besarme sin poder usar las manos.",
+      "timer": 30,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si usa las manos antes de tiempo, toma."
+    },
+    {
+      "id": "P-G22",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "MAPA DE CALOR",
+      "text": "Cerrá los ojos. La otra persona te toca 3 zonas distintas y puntuás cada una del 1 al 10 según cuánto te activa.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G23",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "FRASE INCOMPLETA",
+      "text": "Completá rápido sin pensarlo: \"Me vuelve loco/a cuando en la cama vos...\".",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si duda más de 5 segundos, toma."
+    },
+    {
+      "id": "P-G24",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "DILEMA PICANTE",
+      "text": "¿Una noche entera con luz tenue y espejos, o completamente a oscuras guiándonos solo por el tacto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G25",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "AL OÍDO",
+      "text": "Decime en menos de 10 segundos qué es lo primero que me harías si estuviéramos solos ahora mismo.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se frena antes de responder, toma."
+    },
+    {
+      "id": "P-G26",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "LECTURA DE MENTE",
+      "text": "A la cuenta de 3, ambos dicen cuál creen que fue el mejor encuentro íntimo que tuvieron juntos. Si no coinciden, cuentan los dos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no coinciden, brindan juntos."
+    },
+    {
+      "id": "P-G27",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "PAUSA Y BESO",
+      "text": "Antes de pasar a la siguiente carta, beso lento de 15 segundos sin apuro. El cronómetro manda.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G28",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "SEMÁFORO RÁPIDO",
+      "text": "Nombrá 1 cosa que es luz verde (siempre sí), 1 amarilla (solo en el clima justo) y 1 roja (nunca) en la intimidad.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G29",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "TOP 3",
+      "text": "Tenés 15 segundos para nombrar 3 detalles físicos o de actitud que te vuelven loco/a de mí.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no llegás a 3 a tiempo, tomás."
+    },
+    {
+      "id": "P-G30",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "CAMBIO DE MANDO",
+      "text": "Elegís quién lleva el 100% de la iniciativa la próxima vez que estemos juntos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G31",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "ESCENA FAVORITA",
+      "text": "Describí en 3 palabras la mejor previa que tuvimos, sin mencionar el lugar. El otro tiene que adivinar cuál fue.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no adivina, toma 1 trago."
+    },
+    {
+      "id": "P-G32",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "VERDADERO O FALSO",
+      "text": "Decí una fantasía real tuya y una inventada. Si la otra persona acierta la real, queda anotada como pendiente.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si falla, toma 1 trago."
+    },
+    {
+      "id": "P-G33",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "MIRADA FIJA",
+      "text": "Mírense a los ojos durante 20 segundos sin hablar ni reírse. El primero que cede responde una pregunta extra del Nivel 3.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero que cede toma."
+    },
+    {
+      "id": "P-G34",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "PEDIDO SELLADO",
+      "text": "Cada uno anota en su celu un deseo para cumplir esta semana y se lo muestran recién al terminar el juego.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "P-G35",
+      "mode": "parejas",
+      "level": "giro",
+      "tag": "REGLA DE CONTACTO",
+      "text": "Durante las próximas 3 cartas tienen que mantener algún contacto físico constante (mano en la pierna, abrazo o pies tocándose).",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien rompa el contacto toma."
+    },
+    {
+      "id": "A-101",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue la cita más desastrosa o bizarra que tuviste y hoy contás como anécdota de comedia?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-102",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué manía rara tenés cuando estás solo/a en tu casa que nadie de esta mesa sabe?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-103",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue la mentira más ridícula que inventaste para zafar de un plan y te salió impecable?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-104",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué compra impulsiva hiciste de madrugada y al día siguiente pensaste \"¿en qué estaba pensando?\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-105",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es el talento completamente inútil del que igual te sentís orgulloso/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-106",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Alguna vez mandaste una captura de pantalla a la misma persona de la que estabas hablando? Contá cómo sobreviviste.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-107",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué canción te sabés entera y cantás a los gritos, pero te daría vergüenza admitir en público?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-108",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue tu primera vez más bizarra haciendo algo cotidiano (manejar, cocinar, viajar solo/a)?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-109",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "Si hoy revisaran tus últimas tres búsquedas en Google, ¿qué tan difícil sería explicarlas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-110",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué gusto culposo tenés en comida, series o música que defendés a muerte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-111",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue la peor excusa que te pusieron para cancelarte una salida?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-112",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué famoso/a te parece atractivo/a y tus amigos jamás lo entenderían?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-113",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿En qué situación te hiciste el/la experto/a en un tema y estabas improvisando al 100%?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-114",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es tu técnica infalible para irte de una fiesta sin que nadie te retenga?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-115",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué apodo te pusieron alguna vez que rogás que nunca vuelva a circular?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-116",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el viaje o salida que arrancó pésimo y terminó siendo legendario?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-117",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué costumbre de tus viejos juraste que nunca ibas a repetir y hoy hacés exactamente igual?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-118",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "Si tu vida amorosa de este año tuviera título de serie de Netflix, ¿cómo se llamaría?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-119",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es tu talento completamente inútil que igual te da orgullo tener?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-120",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué costumbre tuya en tu casa te daría vergüenza que el resto del grupo viera en vivo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-121",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "Si mañana ganás la lotería pero tenés que ocultar que sos millonario, ¿en qué compra absurda te descubriríamos al toque?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-122",
+      "mode": "amigos",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es la excusa más trucha que usaste para bajarte de una juntada y zafaste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-201",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "Contá un secreto tuyo que ya prescribió y hoy te animás a blanquear en esta mesa.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-202",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue el momento de mayor vergüenza ajena o propia que viviste frente a alguien que te gustaba?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-203",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué \"red flag\" ajena sabés que es tremenda, pero igual te sigue atrayendo un poco?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-204",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Se puede ser realmente amigo/a de un ex, o siempre queda algo dando vueltas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-205",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Alguna vez ghosteaste a alguien sin motivo real? ¿Qué te pasó por la cabeza?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-206",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál es tu propio defecto más grande cuando estás saliendo con alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-207",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "Si un amigo/a está por mandarse un error enorme con alguien que le gusta, ¿se lo decís sin filtro o dejás que aprenda solo/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-208",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué prejuicio tonto tenías sobre alguien de esta mesa cuando recién se conocieron?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-209",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué cosa fingiste que te gustaba durante meses solo para caerle bien a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-210",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué es algo que perdonarías en una amistad pero jamás en una pareja?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-211",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Alguna vez stalkeaste tan profundo a alguien que te dio miedo hasta a vos mismo/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-212",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Te cuesta más pedir perdón cuando te equivocás o decir que no cuando no tenés ganas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-213",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué verdad sobre nuestro grupo de amigos todos saben pero nadie dice en voz alta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-214",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue la mayor lección que te dejó una amistad que terminó?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-215",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Revisar el celular de una pareja es imperdonable o \"el que busca encuentra\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-216",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué preferís: enterarte de una verdad que duele hoy, o vivir tranquilo/a sin saberlo nunca?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-217",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué preferís: mucha química con cero estabilidad, o mucha paz con menos chispa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-218",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué consejo de vida te dieron alguna vez que en el momento ignoraste y hoy reconocés que tenían razón?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-219",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿En qué tema sos el más terco/a de la mesa y te cuesta horrores admitir que te equivocaste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-220",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue el momento más \"trágame tierra\" que viviste en un trabajo, facultad o cita?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-221",
+      "mode": "amigos",
+      "level": "2",
+      "tag": null,
+      "text": "Si pudieras leer el chat que el resto del grupo tiene cuando vos no estás, ¿qué comentario esperarías encontrar?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-301",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el lugar más arriesgado o insólito donde chapaste o estuviste con alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-302",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez tuviste un \"casi algo\" que te movió el piso más que una relación formal?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-303",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué es lo más jugado que hiciste por calentura o impulso puro?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-304",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez te atrajo alguien totalmente prohibido (jefe/a, amigo/a de un ex, compañero/a)?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-305",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué detalle en la intimidad te hace pensar automáticamente \"con esta persona vuelvo a repetir\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-306",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es el mayor mito sobre el sexo que la gente repite y en la práctica no funciona?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-307",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Sos de mandar mensajes picantes o fotos subidas de tono, o te da terror que quede registro?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-308",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué es algo que te da curiosidad probar en la cama pero todavía no se dio con la persona indicada?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-309",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué cosa te baja la libido al instante aunque la otra persona te encante físicamente?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-310",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez volviste a escribirle a alguien a las 3 AM sabiendo perfectamente que era una pésima idea?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-311",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Creés que las relaciones abiertas funcionan de verdad o son solo una etapa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-312",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue la señal más obvia de que alguien te tenía ganas y vos te diste cuenta tres meses después?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-313",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Preferís que te hablen sucio en la intimidad o te da risa y te saca de clima?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-314",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Saldrías con el ex de un amigo/a si ya pasaron tres años y ambos están en otra?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-315",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué porcentaje del éxito de una noche es química pura y qué porcentaje es técnica?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-316",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "Si pudieras borrar de la memoria de otra persona una sola noche que compartieron, ¿lo harías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-317",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue tu chamuyo más efectivo que en frío te daría vergüenza repetir?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-318",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es la red flag propia que ya tenés súper identificada pero todavía no corregís?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-319",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez te gustó alguien que era \"territorio prohibido\" (ex de un conocido, alguien del laburo o un imposible)? Contá sin dar nombres si querés.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-320",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué mentira piadosa sostenés hace años con tu familia o amigos y ya es tarde para aclarar?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-321",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue tu peor decisión impulsiva después de las 2 de la mañana?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-322",
+      "mode": "amigos",
+      "level": "3",
+      "tag": null,
+      "text": "Si tuvieras que confesar una envidia sana (o no tan sana) hacia alguien que conocés, ¿qué sería?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-G01",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién volvería con su ex solo por un mensaje a las 3 AM.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G02",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién sobreviviría menos tiempo en un apocalipsis zombie.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G03",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién cancela planes a último minuto con la excusa más elaborada.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G04",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién chamuya mejor cuando se lo propone.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado reparte 1 trago."
+    },
+    {
+      "id": "A-G05",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién es el más celoso en secreto aunque jure que es súper relajado.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G06",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién se haría millonario primero y de la forma más rara posible.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado brinda con todos."
+    },
+    {
+      "id": "A-G07",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién sería el peor cómplice para guardar un secreto pesado.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G08",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "A LA CUENTA DE 3",
+      "text": "Señalen a quién gasta más plata en boludeces que después ni usa.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más señalado toma."
+    },
+    {
+      "id": "A-G09",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que se case por impulso en un viaje?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G10",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que mienta para zafar de una salida y suba historia sin querer?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G11",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que deje en visto 3 días y después mande un audio de 5 minutos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G12",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que se enamore perdidamente de alguien prohibido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G13",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que se mude a otro país sin avisar hasta estar en el aeropuerto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G14",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que se vuelva viral en redes por un papelón épico?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G15",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que termine haciéndose amigo del dueño del lugar y consiga tragos gratis?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado reparte 1 trago."
+    },
+    {
+      "id": "A-G16",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "¿QUIÉN ES MÁS PROBABLE?",
+      "text": "¿Quién es más probable que le escriba a alguien borracho y se arrepienta al día siguiente?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El más votado toma."
+    },
+    {
+      "id": "A-G17",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "YO NUNCA",
+      "text": "Yo nunca nunca stalkeé a alguien desde una cuenta trucha o de un amigo.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien lo hizo, toma."
+    },
+    {
+      "id": "A-G18",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "YO NUNCA",
+      "text": "Yo nunca nunca mandé un mensaje picante o comprometido a la persona equivocada.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien lo hizo, toma."
+    },
+    {
+      "id": "A-G19",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "YO NUNCA",
+      "text": "Yo nunca nunca fingí que me gustaba alguien solo por aburrimiento o atención.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien lo hizo, toma."
+    },
+    {
+      "id": "A-G20",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "YO NUNCA",
+      "text": "Yo nunca nunca revisé un celular ajeno sin permiso.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien lo hizo, toma."
+    },
+    {
+      "id": "A-G21",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "YO NUNCA",
+      "text": "Yo nunca nunca inventé una excusa médica o familiar falsa para no salir.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien lo hizo, toma."
+    },
+    {
+      "id": "A-G22",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Nombrá 3 red flags instantáneas en alguien antes de que se acabe el tiempo.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no llegás a 3, tomás."
+    },
+    {
+      "id": "A-G23",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Decí 3 excusas reales que usaste alguna vez para no salir.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te trabás, tomás."
+    },
+    {
+      "id": "A-G24",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "DEBATE EXPRESS",
+      "text": "Defendé una opinión impopular durante 30 segundos mientras el rival te ataca.",
+      "timer": 30,
+      "requiresTwoPlayers": true,
+      "previaRule": "La mesa vota: quien pierde toma."
+    },
+    {
+      "id": "A-G25",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "DUELO",
+      "text": "Duelo de cumplidos sin reírse: se dicen 1 cumplido exagerado por turno. El primero que se ríe pierde.",
+      "timer": null,
+      "requiresTwoPlayers": true,
+      "previaRule": "El primero que se ríe toma."
+    },
+    {
+      "id": "A-G26",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "JUICIO RÁPIDO",
+      "text": "Juicio rápido: tienen 30 segundos para debatir quién de los dos chamuya peor. La mesa decide el veredicto.",
+      "timer": 30,
+      "requiresTwoPlayers": true,
+      "previaRule": "El perdedor del juicio toma."
+    },
+    {
+      "id": "A-G27",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "DUELO",
+      "text": "Duelo de miradas serias durante 15 segundos. El primero que parpadea o se ríe pierde.",
+      "timer": 15,
+      "requiresTwoPlayers": true,
+      "previaRule": "El que pierde toma."
+    },
+    {
+      "id": "A-G28",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "CADENA RÁPIDA",
+      "text": "Cadena rápida: digan por turno excusas malas para llegar tarde. El que repite o duda más de 3s pierde.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El que corta la cadena toma."
+    },
+    {
+      "id": "A-G29",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "VOTACIÓN SECRETA",
+      "text": "Votación secreta: a la cuenta de 3, todos dicen quién del grupo tiene mejor gusto en citas.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El ganador reparte 1 trago."
+    },
+    {
+      "id": "A-G30",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "ESCUDO PASO",
+      "text": "Escudo Paso: guardá este comodín para zafar de una carta más adelante, pero elegí quién responde la próxima.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "A-G31",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "BOMBA DE CATEGORÍAS",
+      "text": "El que sacó la carta elige un tema (excusas para no contestar, marcas de birra, frases de cita). Giran diciendo una por turno; al que le suena el timer cumple prenda o toma.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Al que le suena el timer cumple prenda o toma."
+    },
+    {
+      "id": "A-G32",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "VOTACIÓN SECRETA",
+      "text": "Todos piensan a quién del grupo le confiarían las llaves de su casa un mes entero. A la cuenta de 3 señalan; el menos votado explica por qué desconfían de él.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El menos votado toma."
+    },
+    {
+      "id": "A-G33",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "EL INFILTRADO",
+      "text": "El que lee cuenta una anécdota real del grupo cambiando un solo detalle clave. El primero en detectar la mentira elige quién responde la próxima carta.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si nadie detecta la mentira, toman todos."
+    },
+    {
+      "id": "A-G34",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "SUSURRO AL OÍDO",
+      "text": "El jugador de tu izquierda te susurra una frase picante o absurda y tenés 10 segundos para adivinar de quién de la mesa está hablando.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no adivina a tiempo, toma."
+    },
+    {
+      "id": "A-G35",
+      "mode": "amigos",
+      "level": "giro",
+      "tag": "PALABRA PROHIBIDA",
+      "text": "Durante las próximas dos cartas nadie puede decir \"sí\", \"no\" ni el nombre de nadie de la mesa. El primero que pisa el palito toma o cumple reto.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero que pisa el palito toma o cumple reto."
+    },
+    {
+      "id": "C-101",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "Sin decir a qué te dedicás, ¿cómo describirías qué te mueve o qué te entusiasma hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-102",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué pequeño plan cotidiano te mejora el humor automáticamente, incluso en un día pesado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-103",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es ese tema del que podrías hablar una hora seguida sin aburrirte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-104",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué fue lo primero que notaste de mí cuando nos vimos hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-105",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Sos más de improvisar planes sobre la marcha o de disfrutar armando todo con tiempo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-106",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué película, serie o disco sentís que explica bastante bien tu personalidad?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-107",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es tu horario favorito del día y por qué?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-108",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué cosa simple te hace pensar al instante \"qué bien me cae esta persona\"?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-109",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "Si pudieras teletransportarte ahora mismo a cualquier lugar del mundo para cenar, ¿a dónde iríamos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-110",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué suele suponer la gente de vos al principio que después se da cuenta de que nada que ver?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-111",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el mejor plan espontáneo al que dijiste \"sí\" sin pensarlo demasiado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-112",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué comida o bebida nunca falla para conquistarte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-113",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué detalle o tipo de humor en alguien te hace reír sí o sí?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-114",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "Si tuvieras un domingo entero sin obligaciones ni celular, ¿cómo lo pasarías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-115",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Sos más de observar primero en un lugar nuevo o de romper el hielo al toque?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-116",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué gusto raro o hobby poco común tenés que te encanta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-117",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué hábito tuyo te hace sentir un poco \"viejo/a\" antes de tiempo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-118",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué pregunta te gustaría que te hicieran más seguido cuando conocés a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-119",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es tu opinión impopular más firme sobre comida, música o películas que siempre arma debate?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-120",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué detalle chiquito de una persona te hace decir \"me cayó bien\" en los primeros 5 minutos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-121",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "Si pudieras teletransportarte ahora mismo a cualquier lugar del mundo por una noche, ¿a dónde irías y con qué música?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-122",
+      "mode": "conociendo",
+      "level": "1",
+      "tag": null,
+      "text": "¿Sos más de planificar todo con días de anticipación o de responder \"dale, en 20 paso\" a último momento?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-201",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué es lo que más te cuesta mostrar al principio cuando estás conociendo a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-202",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cómo te das cuenta de que con alguien hay conexión real y no solo una buena charla de cortesía?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-203",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Valorás más la química instantánea o la compatibilidad que se va construyendo de a poco?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-204",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué gesto chiquito de otra persona te hace sentir realmente cuidado/a o escuchado/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-205",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Sos de enamorarte rápido o tardás en soltar la guardia?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-206",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué aprendiste sobre vos mismo/a en el último año que hoy te hace elegir distinto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-207",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál es tu mayor \"green flag\" cuando alguien te interesa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-208",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué tipo de conversación te hace perder por completo la noción del tiempo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-209",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Preferís silencios cómodos con alguien o llenar cada segundo con charla?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-210",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué cosa es innegociable para vos en cualquier vínculo, sea amistad o algo más?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-211",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuándo fue la última vez que sentiste nervios lindos antes de ver a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-212",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Sos más de seguir tu intuición al instante o de analizar todo diez veces antes de actuar?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-213",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué te hace perder el interés más rápido: la falta de iniciativa o la exageración forzada?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-214",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cómo te gusta que te traten cuando tuviste un mal día: que te escuchen, que te distraigan o que te den espacio?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-215",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué anécdota de tu vida te marcó más de lo que la gente se imagina?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-216",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué parte de tu personalidad solo aparece cuando entrás en mucha confianza?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-217",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "Si pudieras saber una sola verdad sobre mí ahora mismo, ¿qué elegirías saber?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-218",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué etiqueta o primera impresión suele tener la gente sobre vos que en realidad nada que ver?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-219",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué tema de conversación te puede tener hablando hasta las 4 de la mañana sin aburrirte?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-220",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué es algo que antes tolerabas en un vínculo (amistad o cita) y hoy es un \"chau\" automático?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-221",
+      "mode": "conociendo",
+      "level": "2",
+      "tag": null,
+      "text": "¿En qué versión de vos te sentís más cómodo/a: en grupo grande, de a dos o en tu propia compañía?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-301",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es tu señal más clara cuando alguien te gusta de verdad y querés que avance?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-302",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te gusta dar el primer paso para un beso o preferís generar la tensión para que lo dé la otra persona?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-303",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué rasgo físico o actitud te atrae casi sin que puedas explicarlo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-304",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cómo sería para vos una cita que te deje pensando en esa persona toda la semana?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-305",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te resulta más atractivo el misterio o alguien que va de frente y dice lo que quiere?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-306",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué tipo de contacto físico sutil (una mano, un roce, acercarse al hablar) te acelera el pulso?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-307",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Creés que un buen beso puede definir en cinco segundos si hay futuro con alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-308",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué es lo más atractivo que alguien te dijo alguna vez en una primera o segunda salida?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-309",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Sos de los que disfrutan el coqueteo lento toda la noche o preferís romper la tensión rápido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-310",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué detalle mío —de cómo hablo, miro o me muevo— te llamó más la atención hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-311",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te gusta que te escriban apenas llegan a casa después de una cita o preferís dejar un poco de intriga?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-312",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué lugar te parece el mejor escenario para un primer beso memorable?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-313",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "Si tuvieras que calificar la química de esta charla del 1 al 10, ¿qué puntaje le pondrías ahora?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-314",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué te atrae más: una mirada intensa que se sostiene o una sonrisa cómplice?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-315",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Te animarías a proponer ahora mismo el plan para nuestra próxima salida?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-316",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "Sé 100% honesto/a: ¿te dieron ganas de acercarte un poco más en algún momento de hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-317",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué límite tuyo te parece importante aclarar desde el principio cuando estás conociendo a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-318",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué te atrae más rápido de alguien: que te haga reír, que te desafíe mentalmente o la tensión física directa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-319",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es tu bandera verde definitiva que te hace querer volver a ver a alguien sí o sí?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-320",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "Cuando alguien te gusta de verdad, ¿se te nota al segundo o sos experto/a en disimularlo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-321",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué es lo más espontáneo o jugado que hiciste en una primera o segunda salida?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-322",
+      "mode": "conociendo",
+      "level": "3",
+      "tag": null,
+      "text": "Si hoy fuera nuestra última charla y pudieras hacerme una sola pregunta sin filtro, ¿qué me preguntarías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G01",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PRIMERA IMPRESIÓN",
+      "text": "Contá cuál fue tu primera impresión exacta del otro al verlo y que confirme si acertaste.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G02",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PRIMERA IMPRESIÓN",
+      "text": "Adiviná qué signo o qué rubro parece tener alguien con su personalidad.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si errás, tomás 1 trago."
+    },
+    {
+      "id": "C-G03",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PRIMERA IMPRESIÓN",
+      "text": "Decí una cosa que asumiste del otro antes de hablar y resultó ser exactamente al revés.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G04",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "2 VERDADES Y 1 MENTIRA",
+      "text": "Contá 2 verdades raras y 1 mentira sobre vos. La otra persona tiene que descubrir la falsa.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no adivina la mentira, toma."
+    },
+    {
+      "id": "C-G05",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "2 VERDADES Y 1 MENTIRA",
+      "text": "Versión citas: contá 2 anécdotas reales de citas pasadas y 1 inventada.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si falla, toma."
+    },
+    {
+      "id": "C-G06",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Nombrá 3 cosas que te la bajan al toque en una cita.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no llegás a 3, tomás."
+    },
+    {
+      "id": "C-G07",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "EN 5 SEGUNDOS",
+      "text": "Tirá 3 placeres culposos tuyos sin pensarlo demasiado.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te trabás, tomás."
+    },
+    {
+      "id": "C-G08",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "EN 15 SEGUNDOS",
+      "text": "Resumí tu peor cita en 15 segundos como si fuera el tráiler de una película.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G09",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "EN 10 SEGUNDOS",
+      "text": "Armá en 10 segundos el plan ideal para una segunda salida.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G10",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "DILEMA RÁPIDO",
+      "text": "¿Hablar todo el día por chat o guardarse todo para cuando se ven en persona?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G11",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "DILEMA RÁPIDO",
+      "text": "¿Primera cita en bar tranqui charlando, o plan raro y activo haciendo algo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G12",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "DILEMA RÁPIDO",
+      "text": "¿Dar vos el primer paso o generar tensión para que lo dé la otra persona?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G13",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "DILEMA RÁPIDO",
+      "text": "¿Mensaje largo bien escrito o audio de 3 minutos contando todo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G14",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ADIVINÁ SOBRE MÍ",
+      "text": "Adiviná qué pediría el otro para tomar o comer en un bar o restaurante.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si errás, tomás 1 trago."
+    },
+    {
+      "id": "C-G15",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ADIVINÁ SOBRE MÍ",
+      "text": "Adiviná cuál es su mayor manía o TOC cotidiano.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G16",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ADIVINÁ SOBRE MÍ",
+      "text": "Adiviná qué red flag perdonaría sin drama y cuál jamás dejaría pasar.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G17",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "MIRADA 15S",
+      "text": "15 segundos mirándose a los ojos sin hablar. El primero que se ríe responde una carta de Nivel 3.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero que se ríe toma."
+    },
+    {
+      "id": "C-G18",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "SINCERICIDIO AMABLE",
+      "text": "Decí algo puntual que te cayó muy bien de esta charla hasta ahora.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G19",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ÚLTIMA CANCIÓN",
+      "text": "Mostrá o decí cuál fue el último tema que escuchaste hoy, sin hacer trampa.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G20",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PREGUNTA LIBRE",
+      "text": "Preguntá sin filtro eso que siempre querés saber en una primera salida pero nunca te animás.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G21",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ADIVINÁ MI VIBRA",
+      "text": "Sin preguntarme nada, tenés 2 intentos para adivinar qué género musical escucho cuando viajo solo/a.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si falla los 2 intentos, toma."
+    },
+    {
+      "id": "C-G22",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "ESTO O AQUELLO",
+      "text": "Rápido sin pensar: ¿playa o montaña?, ¿vino o birra?, ¿madrugar o trasnochar?, ¿mensaje o audio?, ¿plan tranqui o salir?",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se traba antes de terminar, toma."
+    },
+    {
+      "id": "C-G23",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "FOTO AL AZAR",
+      "text": "Mostrá la última foto que sacaste con tu celu (que no sea captura de pantalla) y contá la historia en 15 segundos.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se niega a mostrarla, toma."
+    },
+    {
+      "id": "C-G24",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PRIMERA IMPRESIÓN",
+      "text": "Decí 2 cosas que pensaste de mí apenas me viste (una obvia y una inesperada).",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G25",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "RESEÑA 5 ESTRELLAS",
+      "text": "Describí tu personalidad como una reseña online, incluyendo obligatoriamente un \"punto a mejorar\".",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G26",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "2 VERDADES Y 1 MENTIRA",
+      "text": "Contá 3 anécdotas breves de salidas o viajes (una falsa). Si el otro acierta la mentira, elige la próxima categoría.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no adivina la mentira, toma."
+    },
+    {
+      "id": "C-G27",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "TOP 3",
+      "text": "Nombrá 3 cosas que te la bajan al instante en una salida.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no llegás a 3, tomás."
+    },
+    {
+      "id": "C-G28",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "SIN USAR \"YO\"",
+      "text": "Contá cómo fue tu semana durante 20 segundos sin decir nunca \"yo\", \"mi\" ni \"me\".",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si dice yo, mi o me, toma."
+    },
+    {
+      "id": "C-G29",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "PREGUNTA ESPEJO",
+      "text": "Inventá ahora una pregunta que siempre quisiste hacer en una primera cita pero nunca te animaste. La responden los dos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G30",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "CANCIÓN DE ENTRADA",
+      "text": "Si sonara un tema cada vez que entrás a un lugar, ¿cuál sería? Mostralo o tararealo.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G31",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "TERMÓMETRO DE CITA",
+      "text": "Del 1 al 10, ¿qué tan bien viene esta charla hasta ahora y qué falta para asegurar segunda vuelta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G32",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "APUESTA DE BAR",
+      "text": "Adiviná qué pediría la otra persona si llegamos a un bar ahora mismo (bebida y algo para picar).",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si erra ambas, toma 1 trago."
+    },
+    {
+      "id": "C-G33",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "DILEMA EXPRÉS",
+      "text": "¿Preferís saber siempre la verdad aunque incomode, o que te suavicen las cosas para no herir?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "C-G34",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "MIRADA",
+      "text": "Sostengan la mirada 10 segundos en silencio. Al terminar, digan al mismo tiempo en una palabra qué les transmitió el otro.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero que se ríe toma."
+    },
+    {
+      "id": "C-G35",
+      "mode": "conociendo",
+      "level": "giro",
+      "tag": "COMODÍN CAMBIO",
+      "text": "Guardá esta carta para saltear cualquier pregunta más adelante a cambio de contar un dato curioso sobre vos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    }
+  ]
+}
