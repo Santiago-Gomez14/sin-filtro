@@ -70,6 +70,7 @@ export function createPlayersController({
     return (
       state.mode === 'amigos' &&
       Boolean(state.previa.enabled) &&
+      state.previa.intensity !== 'prenda' &&
       state.players.length > 0 &&
       state.activePlayers.length > 0
     );
@@ -200,7 +201,10 @@ export function createPlayersController({
       return;
     }
 
-    const showShieldsInList = state.mode === 'amigos' && Boolean(state.previa.enabled);
+    const showShieldsInList =
+      state.mode === 'amigos' &&
+      Boolean(state.previa.enabled) &&
+      state.previa.intensity !== 'prenda';
 
     state.players.forEach((playerName, idx) => {
       const row = document.createElement('div');
@@ -335,14 +339,14 @@ export function createPlayersController({
     renderModal();
   }
 
-  function getActiveNameLabel() {
+  function getActiveNameLabel(reason = 'pass') {
     if (state.activePlayers.length === 2) {
       return `${state.activePlayers[0]} o ${state.activePlayers[1]}`;
     }
     if (state.activePlayers.length === 1) {
       return state.activePlayers[0];
     }
-    return 'Quien pasó';
+    return reason === 'timer' ? 'Quien tenía el turno' : 'Quien pasó';
   }
 
   function handleOpenModal() {

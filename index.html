@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sin Filtro — 300 Cartas y Dinámicas</title>
-  <meta name="description" content="Juego de cartas conversacionales en español rioplatense para Parejas, Amigos y Recién Conociéndose. 300 cartas, gestor de jugadores, Modo Previa, temporizador e historias 9:16." />
+  <title>Sin Filtro — Juego de 300 Cartas para Parejas, Amigos y Citas</title>
+  <meta name="description" content="Juego de 300 cartas conversacionales en español rioplatense para Parejas, Amigos y Recién Conociéndose. Gratis, sin registro, 100% offline, Modo Previa / Sin alcohol e Historias 9:16." />
+  <link rel="canonical" href="https://jugar-sin-filtro.vercel.app/" />
+
+  <!-- Open Graph & Twitter Cards (WhatsApp, Instagram DM, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Sin Filtro" />
+  <meta property="og:title" content="Sin Filtro — 300 Cartas para Parejas, Amigos y Citas" />
+  <meta property="og:description" content="Jugá gratis y sin registro: 300 cartas en español rioplatense, 100% offline, con Modo Previa, Sin alcohol, Escudos Paso e Historias 9:16." />
+  <meta property="og:url" content="https://jugar-sin-filtro.vercel.app/" />
+  <meta property="og:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sin Filtro — Juego de 300 cartas conversacionales gratis y 100% offline" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sin Filtro — 300 Cartas para Parejas, Amigos y Citas" />
+  <meta name="twitter:description" content="300 cartas en español rioplatense, gratis, sin registro y 100% offline. Jugá con tragos o Sin alcohol." />
+  <meta name="twitter:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.png" />
 
   <!-- Seguridad: CSP estricta y privacidad sin referrer -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
@@ -36,8 +53,8 @@
   <div id="glow-bottom" class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
 
   <!-- Banner flotante de Penalidad (Modo Previa) -->
-  <div id="previa-banner" class="previa-banner hidden" role="status" aria-live="assertive">
-    <span class="previa-banner__emoji" aria-hidden="true">🍻</span>
+  <div id="previa-banner" class="previa-banner hidden" role="status" aria-live="assertive" title="Tocá para cerrar">
+    <span id="previa-banner-emoji" class="previa-banner__emoji" aria-hidden="true">🍻</span>
     <div class="previa-banner__body">
       <p id="previa-banner-title" class="previa-banner__title">Penalidad Previa</p>
       <p id="previa-banner-text" class="previa-banner__text"></p>
@@ -80,8 +97,8 @@
         </button>
 
         <!-- Toggle Modo Previa / Tragos -->
-        <button id="btn-previa-toggle" type="button" class="icon-btn icon-btn--pill icon-btn--previa-off" title="Modo Previa / Tragos" aria-pressed="false" aria-label="Alternar Modo Previa">
-          <span aria-hidden="true">🍻</span>
+        <button id="btn-previa-toggle" type="button" class="icon-btn icon-btn--pill icon-btn--previa-off" title="Modo Previa / Sin alcohol" aria-pressed="false" aria-label="Alternar Modo Previa">
+          <span id="btn-previa-icon" aria-hidden="true">🍻</span>
           <span id="previa-toggle-label" class="previa-label">OFF</span>
         </button>
 
@@ -245,9 +262,9 @@
             </div>
           </div>
 
-          <!-- Pastilla de Regla Previa (visible solo si Modo Previa ON y la carta tiene regla) -->
+          <!-- Pastilla de Regla Previa / Sin alcohol (visible solo si Modo Previa ON y la carta tiene regla) -->
           <div id="card-previa-pill" class="card-previa-pill hidden">
-            <span aria-hidden="true">🍻</span>
+            <span id="card-previa-icon" aria-hidden="true">🍻</span>
             <span id="card-previa-text"></span>
           </div>
         </div>
@@ -269,6 +286,7 @@
         <div class="state-card__actions">
           <button id="empty-primary-btn" type="button" class="btn btn--primary">Reiniciar modo</button>
           <button id="empty-add-btn" type="button" class="btn btn--secondary">+ Agregar carta</button>
+          <button id="empty-share-btn" type="button" class="btn btn--ghost">🔗 Compartir juego</button>
         </div>
       </div>
     </main>
@@ -301,7 +319,8 @@
         <!-- Subir la temperatura (salta a Nivel 3 o Giro aleatorio) -->
         <button id="btn-heat" type="button" class="ctrl-btn ctrl-btn--square ctrl-btn--heat" aria-label="Subir la temperatura" title="Subir la temperatura (Nivel 3 o Giro)">
           <svg class="ctrl-btn__svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
           </svg>
         </button>
 
@@ -380,7 +399,7 @@
       <!-- Configuración de Modo Previa -->
       <div class="previa-panel">
         <div class="previa-panel__head">
-          <span class="previa-panel__title">🍻 Intensidad Modo Previa</span>
+          <span id="menu-previa-title" class="previa-panel__title">🍻 Intensidad Modo Previa</span>
           <button id="menu-previa-status" type="button" class="switch-pill">APAGADO</button>
         </div>
         <div class="intensity-grid">
@@ -389,7 +408,7 @@
           <button id="previa-int-prenda" type="button" class="intensity-btn" data-previa-intensity="prenda">Sin alcohol</button>
         </div>
         <div id="previa-custom-prenda-wrap" class="hidden">
-          <label for="previa-custom-prenda-input" class="sr-only">Prenda personalizada</label>
+          <label for="previa-custom-prenda-input" class="field-label">Reto para giros y timer (Paso siempre es libre)</label>
           <input id="previa-custom-prenda-input" type="text" maxlength="80" placeholder="Ej: hace 5 sentadillas o cuenta un secreto" class="field-input" />
         </div>
       </div>
@@ -424,6 +443,9 @@
 
       <!-- Privacidad y limpieza total de datos locales -->
       <div class="menu-danger-zone">
+        <button id="menu-action-share-app" type="button" class="btn btn--secondary btn--full menu-share-btn">
+          🔗 Compartir enlace del juego
+        </button>
         <button id="menu-action-wipe" type="button" class="menu-wipe-btn">
           🗑️ Borrar todos mis datos
         </button>

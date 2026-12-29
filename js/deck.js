@@ -5,6 +5,8 @@
  * cartas propias y gestos swipe fluidos con vibración háptica opcional.
  */
 
+import { getAdaptedPreviaRule, getPreviaVisualMeta } from './previa.js';
+
 const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
 const MAX_CARD_TEXT_LEN = 280;
 const MAX_CARD_TAG_LEN = 40;
@@ -44,6 +46,7 @@ export function createDeckController({
   onChromeUpdate
 }) {
   const els = {
+    stage: document.querySelector('.stage'),
     card: document.getElementById('active-card'),
     emptyState: document.getElementById('empty-state'),
     emptyEmoji: document.getElementById('empty-emoji'),
@@ -56,6 +59,7 @@ export function createDeckController({
     text: document.getElementById('card-text'),
     idLabel: document.getElementById('card-id-label'),
     previaPill: document.getElementById('card-previa-pill'),
+    previaIcon: document.getElementById('card-previa-icon'),
     previaText: document.getElementById('card-previa-text'),
     swipePass: document.getElementById('swipe-badge-pass'),
     swipeNext: document.getElementById('swipe-badge-next'),
@@ -78,6 +82,22 @@ export function createDeckController({
 
   let emptyPrimaryAction = 'reset';
   let isTransitioning = false;
+  let swipeTimeoutId = null;
+
+  function clearPendingSwipe() {
+    if (swipeTimeoutId !== null) {
+      window.clearTimeout(swipeTimeoutId);
+      swipeTimeoutId = null;
+    }
+    isTransitioning = false;
+  }
+
+  function cardMatchesCurrentFilter(card) {
+    if (!card || card.mode !== state.mode) return false;
+    if (state.filter === 'favorites') return state.favorites.includes(card.id);
+    if (state.filter === 'progressive') return true;
+    return card.level === state.filter;
+  }
 
   function triggerHaptic(pattern) {
     if (typeof vibrate === 'function') {
@@ -140,7 +160,8 @@ export function createDeckController({
     if (state.filter === 'favorites') {
       const favs = modeCards.filter((card) => state.favorites.includes(card.id));
       total = favs.length;
-      done = total > 0 ? Math.min(total, total - state.queue.length) : 0;
+      const remainingFavs = state.queue.filter((id) => state.favorites.includes(id)).length;
+      done = total > 0 ? Math.max(0, Math.min(total, total - remainingFavs)) : 0;
     } else {
       const target =
         state.filter === 'progressive'
@@ -179,8 +200,11 @@ export function createDeckController({
 
   function renderCardPreviaPill() {
     const card = getCardById(state.currentCardId);
-    if (state.previa.enabled && card && card.previaRule) {
-      els.previaText.textContent = `Previa: ${card.previaRule}`;
+    const adaptedRule = getAdaptedPreviaRule(card, state.previa);
+    if (adaptedRule) {
+      const meta = getPreviaVisualMeta(state.previa);
+      if (els.previaIcon) els.previaIcon.textContent = meta.emoji;
+      els.previaText.textContent = `${meta.label}: ${adaptedRule}`;
       els.previaPill.classList.remove('hidden');
     } else {
       els.previaPill.classList.add('hidden');
@@ -217,7 +241,7 @@ export function createDeckController({
   }
 
   function loadNextCard(rebuild = false) {
-    isTransitioning = false;
+    clearPendingSwipe();
     timer.stop();
 
     if (rebuild) {
@@ -228,6 +252,7 @@ export function createDeckController({
       state.currentCardId = null;
       els.card.classList.add('hidden');
       els.emptyState.classList.remove('hidden');
+      if (els.stage) els.stage.classList.add('is-empty');
 
       if (state.filter === 'favorites') {
         emptyPrimaryAction = 'progressive';
@@ -253,6 +278,7 @@ export function createDeckController({
     state.currentCardId = state.queue.shift();
     els.card.classList.remove('hidden');
     els.emptyState.classList.add('hidden');
+    if (els.stage) els.stage.classList.remove('is-empty');
 
     players.assignForCurrentCard();
     renderActiveCard();
@@ -291,8 +317,11 @@ export function createDeckController({
     triggerHaptic(15);
 
     let consumedShieldPlayer = null;
+    const isSinAlcohol = state.previa.enabled && state.previa.intensity === 'prenda';
 
-    if (players.isShieldModeActive()) {
+    if (isSinAlcohol) {
+      showToast('Carta salteada libremente, sin presión ✨');
+    } else if (players.isShieldModeActive()) {
       const primaryPlayer = state.activePlayers[0];
       const shieldResult = players.consumeShield(primaryPlayer);
       if (shieldResult.used) {
@@ -351,21 +380,24 @@ export function createDeckController({
 
     els.card.classList.remove('hidden');
     els.emptyState.classList.add('hidden');
+    if (els.stage) els.stage.classList.remove('is-empty');
 
     players.assignForCurrentCard();
     renderActiveCard();
     updateProgress();
     updateUndoBtn();
-    showToast('⚡ ¡Subió la temperatura!');
+    showToast('🔥 ¡Subió la temperatura!');
   }
 
   function handleUndo() {
     if (state.history.length === 0 || isTransitioning) return;
+    clearPendingSwipe();
     timer.stop();
 
     const previous = state.history.pop();
-    if (state.currentCardId) {
-      state.queue.unshift(state.currentCardId);
+    const currentCard = getCardById(state.currentCardId);
+    if (currentCard && cardMatchesCurrentFilter(currentCard)) {
+      state.queue.unshift(currentCard.id);
     }
 
     if (state.filter !== 'favorites') {
@@ -380,10 +412,14 @@ export function createDeckController({
     }
 
     state.currentCardId = previous.cardId;
-    state.activePlayers = previous.activePlayers || [];
+    // Evitar revivir jugadores eliminados en el modal durante la partida
+    state.activePlayers = (previous.activePlayers || []).filter((name) =>
+      state.players.includes(name)
+    );
 
     els.card.classList.remove('hidden');
     els.emptyState.classList.add('hidden');
+    if (els.stage) els.stage.classList.remove('is-empty');
     players.renderCardBadge();
     renderActiveCard();
     updateProgress();
@@ -411,10 +447,14 @@ export function createDeckController({
     }
     saveState();
     updateFavUI();
+    if (state.filter === 'favorites') {
+      updateProgress();
+    }
   }
 
   function switchMode(modeId) {
     if (!Object.hasOwn(modes, modeId)) return;
+    clearPendingSwipe();
     timer.stop();
     state.mode = modeId;
     state.filter = 'progressive';
@@ -426,6 +466,7 @@ export function createDeckController({
 
   function setFilter(filter) {
     if (state.filter === filter) return;
+    clearPendingSwipe();
     timer.stop();
     state.filter = filter;
     state.history = [];
@@ -438,6 +479,7 @@ export function createDeckController({
   }
 
   function resetCurrentModeDeck() {
+    clearPendingSwipe();
     state.seenByMode[state.mode] = [];
     state.history = [];
     if (state.mode === 'amigos' && state.players.length > 0) {
@@ -488,8 +530,16 @@ export function createDeckController({
 
     const previaRule = sanitizeInput(els.customPrevia.value, MAX_PREVIA_RULE_LEN) || null;
 
+    const existingIds = new Set(getAllCards().map((c) => c.id));
+    let customId = `U-${Date.now().toString(36).slice(-5).toUpperCase()}`;
+    let suffix = 1;
+    while (existingIds.has(customId)) {
+      suffix += 1;
+      customId = `U-${Date.now().toString(36).slice(-4).toUpperCase()}-${suffix}`;
+    }
+
     const newCard = {
-      id: `U-${Date.now().toString().slice(-5)}`,
+      id: customId,
       mode,
       level,
       tag,
@@ -653,7 +703,8 @@ export function createDeckController({
         isTransitioning = true;
         els.card.style.transform = 'translateX(-120%) rotate(-10deg)';
         els.card.style.opacity = '0';
-        window.setTimeout(() => {
+        swipeTimeoutId = window.setTimeout(() => {
+          swipeTimeoutId = null;
           isTransitioning = false;
           handlePass();
         }, 150);
@@ -661,7 +712,8 @@ export function createDeckController({
         isTransitioning = true;
         els.card.style.transform = 'translateX(120%) rotate(10deg)';
         els.card.style.opacity = '0';
-        window.setTimeout(() => {
+        swipeTimeoutId = window.setTimeout(() => {
+          swipeTimeoutId = null;
           isTransitioning = false;
           handleNext();
         }, 150);

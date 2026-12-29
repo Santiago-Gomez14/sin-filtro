@@ -16,7 +16,10 @@ import { createDeckController } from './deck.js';
 
 const STORAGE_KEY = 'sin_filtro_v3_state';
 const CARDS_URL = './data/cartas.json';
+const PUBLIC_APP_URL = 'https://jugar-sin-filtro.vercel.app';
 const DEFAULT_PRENDA = 'hace una prenda elegida por la mesa';
+const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
+const STRICT_INT_STR_RE = /^\d+$/;
 
 const LIMITS = {
   PLAYER_NAME: 30,
@@ -161,7 +164,8 @@ function sanitizeCard(rawCard, { isCustom = false, strictTimer = false, fallback
   }
 
   const rawId = Object.hasOwn(rawCard, 'id') ? sanitizeText(rawCard.id, 32) : '';
-  const id = rawId || fallbackId || '';
+  const validRawId = SAFE_ID_RE.test(rawId) ? rawId : '';
+  const id = validRawId || fallbackId || '';
   const mode =
     Object.hasOwn(rawCard, 'mode') && typeof rawCard.mode === 'string'
       ? rawCard.mode.trim().toLowerCase()
@@ -191,7 +195,11 @@ function sanitizeCard(rawCard, { isCustom = false, strictTimer = false, fallback
 
   let timer = null;
   if (Object.hasOwn(rawCard, 'timer') && rawCard.timer !== null && rawCard.timer !== undefined && rawCard.timer !== '') {
-    const numTimer = Number(rawCard.timer);
+    const rawTimer = rawCard.timer;
+    const isValidNumeric =
+      typeof rawTimer === 'number' ||
+      (typeof rawTimer === 'string' && STRICT_INT_STR_RE.test(rawTimer.trim()));
+    const numTimer = isValidNumeric ? Number(rawTimer) : NaN;
     if (!Number.isInteger(numTimer) || numTimer < 0 || numTimer > LIMITS.MAX_TIMER_SECONDS) {
       if (strictTimer) return null;
       timer = null;
@@ -628,7 +636,7 @@ players = createPlayersController({
 previa = createPreviaController({
   state,
   saveState: () => Storage.save(),
-  getActivePlayerLabel: () => players.getActiveNameLabel(),
+  getActivePlayerLabel: (reason) => players.getActiveNameLabel(reason),
   onStateChange() {
     deck.renderCardPreviaPill();
     players.renderCardBadge();
@@ -831,6 +839,42 @@ async function handleImportJsonSubmit(event) {
     'success'
   );
   showToast(`📥 ${imported.length} carta(s) importadas`);
+}
+
+async function shareAppLink() {
+  const modeUrl = `${PUBLIC_APP_URL}/?modo=${encodeURIComponent(state.mode)}`;
+  const modeName = MODES[state.mode] ? MODES[state.mode].name : 'Sin Filtro';
+  const shareText = `Jugá Sin Filtro (${modeName}) gratis y sin registro 🔥`;
+
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: 'Sin Filtro — 300 Cartas',
+        text: shareText,
+        url: modeUrl
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(modeUrl);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = modeUrl;
+      textarea.className = 'sr-only';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    showToast('Enlace del juego copiado 🔗');
+  } catch {
+    showToast(modeUrl);
+  }
 }
 
 /* ---------- Borrado total de datos locales ---------- */
@@ -1123,6 +1167,17 @@ function bindGlobalEvents() {
     closeModal('modal-menu');
     openResetModal();
   });
+  const shareMenuBtn = document.getElementById('menu-action-share-app');
+  if (shareMenuBtn) {
+    shareMenuBtn.addEventListener('click', () => {
+      closeModal('modal-menu');
+      shareAppLink();
+    });
+  }
+  const shareEmptyBtn = document.getElementById('empty-share-btn');
+  if (shareEmptyBtn) {
+    shareEmptyBtn.addEventListener('click', shareAppLink);
+  }
   document.getElementById('menu-action-wipe').addEventListener('click', () => {
     closeModal('modal-menu');
     openModal('modal-wipe');

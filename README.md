@@ -1,6 +1,6 @@
 # Sin Filtro — Juego de Cartas Conversacionales (PWA)
 
-> **Demo en producción:** [Link en vivo]
+> **Demo en producción:** [jugar-sin-filtro.vercel.app](https://jugar-sin-filtro.vercel.app)
 
 **Sin Filtro** es una Progressive Web App (PWA) mobile-first, **100% offline-first** y construida en **Vanilla HTML5, CSS3 modular y JavaScript ES Modules nativos** (cero frameworks y cero CDNs externos).
 
@@ -23,7 +23,7 @@ Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modo
 
 - **PWA instalable y 100% offline**: Service Worker con estrategia *Cache-First* para App Shell, `data/cartas.json`, íconos y fuentes `.woff2` locales, con banner de instalación (`beforeinstallprompt`), aviso de nueva versión y accesos directos (*shortcuts*) a los 3 modos.
 - **Gestor de Jugadores**: alta/baja persistente, bolsa aleatoria sin repetición inmediata, modo secuencial, re-sorteo rápido y emparejamiento automático **VS** para cartas de duelo.
-- **Modo Previa / Tragos + Escudos Paso**: intensidades configurables (*Suave · 1 trago*, *Picante · 2 tragos* y *Sin alcohol · prenda editable*), reglas contextuales por carta y **2 Escudos Paso gratis por jugador** en *Amigos + Previa* (con descuento automático, penalidad al llegar a `0` y botón de reinicio de escudos).
+- **Modo Previa / Tragos + Sin alcohol + Escudos Paso**: intensidades configurables (*Suave · 1 trago*, *Picante · 2 tragos* y *Sin alcohol · prenda editable*), adaptación centralizada de reglas en tarjeta e Historia 9:16 (cero menciones a alcohol en *Sin alcohol*), **Paso libre sin presión** en modo *Sin alcohol*, y **2 Escudos Paso gratis por jugador** en *Amigos + Previa* (con descuento automático, aviso de consentimiento al llegar a `0` y botón de reinicio de escudos).
 - **Temporizador con Web Audio API y vibración háptica**: cuenta regresiva precisa con barra de progreso, sonido sintetizado con desbloqueo seguro en iOS/Android y pulsos hápticos (`navigator.vibrate`) configurables desde Ajustes.
 - **Screen Wake Lock**: mantiene la pantalla encendida mientras jugás (`Wake Lock API`) con reactivación automática en `visibilitychange` y toggle opcional en Ajustes.
 - **Botón "Subir la temperatura" (`⚡`)**: salta directo a una carta aleatoria no vista de Nivel 3 o Giro del modo activo respetando el historial para **Deshacer**.
@@ -43,6 +43,13 @@ Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modo
 
 ---
 
+## Privacidad y Analítica
+
+- **Qué recoge Vercel Web Analytics**: únicamente métricas agregadas y anónimas de tráfico web (visitas, vistas de página, país, dispositivo y navegador), **sin cookies de rastreo** ni identificación personal (PII). La integración se realiza con scripts externos sin código inline (`js/analytics.js` + `/_vercel/insights/script.js`), respetando la CSP estricta `script-src 'self'` y excluyendo `/_vercel/` del Service Worker.
+- **Qué nunca sale de tu dispositivo**: nombres de jugadores, respuestas, favoritas, cartas propias, mazos `.json` importados, Escudos Paso y preferencias de Previa se almacenan **100% en `localStorage` local** y jamás se envían a ningún servidor. Podés eliminarlos en cualquier momento desde **Opciones → Borrar todos mis datos**.
+
+---
+
 ## Estructura del proyecto
 
 ```text
@@ -58,13 +65,15 @@ sin-filtro/
 │   ├── base.css             # Reset, layout 100dvh, glows ambientales y keyframes
 │   └── components.css       # Tarjetas, stack, pills, controles, timer y modales
 ├── js/
+│   ├── analytics.js         # Cola externa de Vercel Web Analytics (sin inline scripts)
 │   ├── app.js               # Entry point, estado global, Wake Lock, importador JSON y SW
 │   ├── deck.js              # Cola progresiva, shuffle, swipe, undo, favoritas y Heat Jump
 │   ├── players.js           # Gestor de jugadores, sorteos sin repetición, duelos y Escudos Paso
-│   ├── previa.js            # Modo Previa / Tragos, intensidades y banners de penalidad
+│   ├── previa.js            # Reglas adaptadas de Previa / Sin alcohol y banners de penalidad
 │   ├── timer.js             # Temporizador con barra de progreso, háptica y Web Audio API
-│   └── story.js             # Generador de Historias 9:16 (1080×1920) en Canvas API
+│   └── story.js             # Generador de Historias 9:16 (1080×1920) IG-Safe con URL oficial
 ├── assets/
+│   ├── og-cover.png         # Portada Open Graph / Twitter Card (1200×630)
 │   ├── fonts/               # Fuentes variables .woff2 locales (Inter y Plus Jakarta Sans)
 │   └── icons/               # icon.svg, icon-192.png, icon-512.png, maskable-512.png, apple-touch-icon.png
 ├── .gitignore

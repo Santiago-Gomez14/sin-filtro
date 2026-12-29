@@ -1,11 +1,18 @@
 /**
  * @file story.js
- * Generador de Historias verticales 1080×1920 (9:16) con Canvas API,
- * espera de carga de fuentes, ajuste multilínea nítido, Web Share API y fallback de descarga PNG.
+ * Generador de Historias verticales 1080×1920 (9:16) con Canvas API:
+ * - Consume getAdaptedPreviaRule() para coherencia 100% en Modo Previa y Sin alcohol
+ * - Blueprint IG-Safe (margen superior 248px, margen inferior 284px para evitar solapamiento en Stories)
+ * - Ajuste dinámico anti-colisión en cartas cortas y largas (hasta 280 chars + Previa)
+ * - CTA con URL oficial jugar-sin-filtro.vercel.app y Web Share API con link clickeable
  */
+
+import { getAdaptedPreviaRule, getPreviaVisualMeta } from './previa.js';
 
 const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1920;
+const PUBLIC_HOST = 'jugar-sin-filtro.vercel.app';
+const PUBLIC_URL = 'https://jugar-sin-filtro.vercel.app';
 
 export function createStoryController({
   state,
@@ -38,7 +45,6 @@ export function createStoryController({
       if (ctx.measureText(candidate).width <= maxWidth) {
         currentLine = candidate;
       } else if (!currentLine) {
-        // Palabra individual más ancha que el contenedor: cortar por caracteres
         let chunk = '';
         for (const ch of word) {
           if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
@@ -71,12 +77,11 @@ export function createStoryController({
   }
 
   async function renderStoryBlob(card) {
-    // Esperar a que las fuentes web estén listas para evitar renders con tipografía fallback
     if (document.fonts && document.fonts.ready) {
       try {
         await document.fonts.ready;
       } catch {
-        // Continuar con fuentes del sistema
+        // Continuar con fuentes disponibles
       }
     }
 
@@ -100,17 +105,21 @@ export function createStoryController({
     ctx.fillStyle = glowTop;
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    const glowBottom = ctx.createRadialGradient(540, 1680, 40, 540, 1680, 740);
+    const glowBottom = ctx.createRadialGradient(540, 1660, 40, 540, 1660, 740);
     glowBottom.addColorStop(0, `${cfg.accentHex2}52`);
     glowBottom.addColorStop(1, 'transparent');
     ctx.fillStyle = glowBottom;
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // 2. Marco glassmorphism principal
-    drawRoundedRect(ctx, 84, 240, 912, 1380, 56);
-    const cardBg = ctx.createLinearGradient(84, 240, 84, 1620);
-    cardBg.addColorStop(0, 'rgba(28, 28, 44, 0.88)');
-    cardBg.addColorStop(1, 'rgba(16, 16, 26, 0.90)');
+    // 2. Marco glassmorphism principal (IG-Safe: y = 248..1464, deja 248px arriba y 456px abajo)
+    const cardX = 84;
+    const cardY = 248;
+    const cardW = 912;
+    const cardH = 1216;
+    drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 56);
+    const cardBg = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+    cardBg.addColorStop(0, 'rgba(28, 28, 44, 0.90)');
+    cardBg.addColorStop(1, 'rgba(16, 16, 26, 0.92)');
     ctx.fillStyle = cardBg;
     ctx.fill();
     ctx.lineWidth = 3;
@@ -118,7 +127,7 @@ export function createStoryController({
     ctx.stroke();
 
     // Brillo interior sutil
-    drawRoundedRect(ctx, 96, 252, 888, 1356, 48);
+    drawRoundedRect(ctx, cardX + 12, cardY + 12, cardW - 24, cardH - 24, 48);
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
     ctx.stroke();
@@ -139,7 +148,9 @@ export function createStoryController({
 
     const pillW = Math.min(820, ctx.measureText(pillText).width + 76);
     const pillX = (CANVAS_WIDTH - pillW) / 2;
-    drawRoundedRect(ctx, pillX, 336, pillW, 76, 38);
+    const pillY = 308;
+    const pillH = 72;
+    drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 36);
     ctx.fillStyle = `${cfg.accentHex}30`;
     ctx.fill();
     ctx.lineWidth = 2;
@@ -149,24 +160,70 @@ export function createStoryController({
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(pillText, CANVAS_WIDTH / 2, 375);
+    ctx.fillText(pillText, CANVAS_WIDTH / 2, pillY + pillH / 2 + 1);
 
-    // 4. Texto principal de la carta auto-escalado y centrado verticalmente
-    const maxTextWidth = 760;
-    let fontSize = card.text.length > 130 ? 52 : card.text.length > 85 ? 60 : 68;
-    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
-    let lines = wrapLines(ctx, card.text, maxTextWidth);
+    // 4. Código de carta discreto (legible tras compresión JPEG de Instagram)
+    const idY = 1422;
+    ctx.font = '600 22px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.54)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`#${card.id}`, CANVAS_WIDTH / 2, idY);
 
-    while (lines.length > 9 && fontSize > 38) {
-      fontSize -= 4;
-      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
-      lines = wrapLines(ctx, card.text, maxTextWidth);
+    // 5. Pastilla Previa / Sin alcohol adaptada (anclada desde abajo para evitar colisión)
+    const adaptedPrevia = getAdaptedPreviaRule(card, state.previa);
+    let textAreaBottom = 1362;
+
+    if (adaptedPrevia) {
+      const meta = getPreviaVisualMeta(state.previa);
+      const previaText = `${meta.emoji} ${meta.label}: ${adaptedPrevia}`;
+      ctx.font = '600 28px Inter, system-ui, sans-serif';
+      const pLines = wrapLines(ctx, previaText, 740).slice(0, 4);
+      const pLineHeight = 38;
+      const boxH = pLines.length * pLineHeight + 40;
+      const previaBottom = 1378;
+      const boxY = previaBottom - boxH;
+      textAreaBottom = boxY - 40;
+
+      drawRoundedRect(ctx, 136, boxY, 808, boxH, 28);
+      ctx.fillStyle = meta.isNoAlcohol
+        ? 'rgba(139, 92, 246, 0.16)'
+        : 'rgba(245, 158, 11, 0.16)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = meta.isNoAlcohol
+        ? 'rgba(167, 139, 250, 0.48)'
+        : 'rgba(251, 191, 36, 0.45)';
+      ctx.stroke();
+
+      ctx.fillStyle = meta.isNoAlcohol ? '#DDD6FE' : '#FDE68A';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const pStartY = boxY + (boxH - pLines.length * pLineHeight) / 2 + pLineHeight / 2;
+      pLines.forEach((line, idx) => {
+        ctx.fillText(line, CANVAS_WIDTH / 2, pStartY + idx * pLineHeight);
+      });
     }
 
-    const lineHeight = fontSize * 1.32;
+    // 6. Texto principal auto-escalado con control real de altura (cero solapamiento)
+    const textAreaTop = pillY + pillH + 46;
+    const availableHeight = Math.max(240, textAreaBottom - textAreaTop);
+    const maxTextWidth = 776;
+
+    let fontSize = card.text.length > 150 ? 50 : card.text.length > 90 ? 58 : 66;
+    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
+    let lines = wrapLines(ctx, card.text, maxTextWidth);
+    let lineHeight = fontSize * 1.30;
+
+    while (lines.length * lineHeight > availableHeight && fontSize > 32) {
+      fontSize -= 2;
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
+      lines = wrapLines(ctx, card.text, maxTextWidth);
+      lineHeight = fontSize * 1.30;
+    }
+
     const totalTextHeight = lines.length * lineHeight;
-    const hasPreviaPill = Boolean(state.previa.enabled && card.previaRule);
-    const centerY = hasPreviaPill ? 895 : 940;
+    const centerY = (textAreaTop + textAreaBottom) / 2;
     const startY = centerY - totalTextHeight / 2 + lineHeight / 2;
 
     ctx.fillStyle = '#FFFFFF';
@@ -176,36 +233,28 @@ export function createStoryController({
       ctx.fillText(line, CANVAS_WIDTH / 2, startY + idx * lineHeight);
     });
 
-    // 5. Pastilla de Regla Previa si el modo está activo y la carta la incluye
-    if (hasPreviaPill) {
-      const previaText = `🍻 Previa: ${card.previaRule}`;
-      ctx.font = '600 30px Inter, system-ui, sans-serif';
-      const pLines = wrapLines(ctx, previaText, 720);
-      const pLineHeight = 42;
-      const boxH = pLines.length * pLineHeight + 44;
-      const boxY = 1420 - boxH / 2;
+    // 7. Pie con Branding + CTA y URL oficial en zona 100% segura para IG Stories
+    //    Termina en y = 1636 -> 284px de margen inferior libre (por encima de "Enviar mensaje")
+    ctx.font = '700 26px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SIN FILTRO  •  Jugá gratis en', CANVAS_WIDTH / 2, 1528);
 
-      drawRoundedRect(ctx, 140, boxY, 800, boxH, 28);
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
-      ctx.stroke();
+    const urlChipW = 548;
+    const urlChipH = 70;
+    const urlChipX = (CANVAS_WIDTH - urlChipW) / 2;
+    const urlChipY = 1566;
+    drawRoundedRect(ctx, urlChipX, urlChipY, urlChipW, urlChipH, 35);
+    ctx.fillStyle = 'rgba(22, 22, 34, 0.88)';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = `${cfg.accentHex}99`;
+    ctx.stroke();
 
-      ctx.fillStyle = '#FDE68A';
-      pLines.forEach((line, idx) => {
-        ctx.fillText(line, CANVAS_WIDTH / 2, boxY + 42 + idx * pLineHeight);
-      });
-    }
-
-    // 6. Código sutil de carta dentro del marco + branding discreto al pie
-    ctx.font = '600 24px ui-monospace, monospace';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.30)';
-    ctx.fillText(`#${card.id}`, CANVAS_WIDTH / 2, 1560);
-
-    ctx.font = '700 30px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-    ctx.fillText('SIN FILTRO  •  Juego de preguntas', CANVAS_WIDTH / 2, 1748);
+    ctx.font = '800 32px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(PUBLIC_HOST, CANVAS_WIDTH / 2, urlChipY + urlChipH / 2 + 1);
 
     return new Promise((resolve, reject) => {
       canvas.toBlob((blob) => {
@@ -227,8 +276,9 @@ export function createStoryController({
 
     try {
       const blob = await renderStoryBlob(card);
+      const safeId = String(card.id || 'carta').replace(/[^A-Za-z0-9_-]/g, '') || 'carta';
       lastBlob = blob;
-      lastFilename = `sin-filtro-${card.mode}-${card.id}.png`;
+      lastFilename = `sin-filtro-${card.mode}-${safeId}.png`;
 
       if (previewObjectUrl) {
         URL.revokeObjectURL(previewObjectUrl);
@@ -258,13 +308,14 @@ export function createStoryController({
   async function share() {
     if (!lastBlob) return;
     const file = new File([lastBlob], lastFilename, { type: 'image/png' });
+    const shareText = `¿Te animás a responder esta? 🔥 Jugá gratis en ${PUBLIC_URL}`;
 
     if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({
           files: [file],
           title: 'Sin Filtro',
-          text: 'Jugando Sin Filtro 🔥'
+          text: shareText
         });
         return;
       } catch (err) {

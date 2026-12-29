@@ -61,8 +61,8 @@
   --color-zinc-200: #E4E4E7;
   --color-zinc-300: #D4D4D8;
   --color-zinc-400: #A1A1AA;
-  --color-zinc-500: #71717A;
-  --color-zinc-600: #52525B;
+  --color-zinc-500: #8E8E9E;
+  --color-zinc-600: #828290;
 
   /* Bordes */
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -108,18 +108,19 @@
   --transition-base: 220ms ease;
   --transition-glow: 600ms ease;
 
-  /* Tokens por defecto (Modo Amigos) */
+  /* Tokens por defecto (Modo Amigos — contrastes WCAG AA verificados) */
   --mode-accent: #8B5CF6;
   --mode-accent-2: #06B6D4;
   --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
   --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
-  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #06B6D4);
+  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #0E7490);
+  --mode-btn-text: #FFFFFF;
   --mode-btn-shadow: rgba(139, 92, 246, 0.28);
   --mode-progress-grad: linear-gradient(90deg, #8B5CF6, #22D3EE);
   --mode-tab-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.20));
   --mode-tab-border: rgba(167, 139, 250, 0.42);
-  --mode-pill-bg: #8B5CF6;
+  --mode-pill-bg: #7C3AED;
   --mode-pill-text: #FFFFFF;
   --mode-pill-border: #A78BFA;
   --mode-pill-shadow: rgba(139, 92, 246, 0.28);
@@ -140,12 +141,13 @@ body[data-mode="parejas"] {
   --mode-glow-top: radial-gradient(circle, #F43F5E 0%, transparent 70%);
   --mode-glow-bottom: radial-gradient(circle, #EC4899 0%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #F43F5E, #EC4899);
-  --mode-btn-grad: linear-gradient(90deg, #E11D48, #EC4899);
+  --mode-btn-grad: linear-gradient(90deg, #E11D48, #DB2777);
+  --mode-btn-text: #FFFFFF;
   --mode-btn-shadow: rgba(244, 63, 94, 0.28);
   --mode-progress-grad: linear-gradient(90deg, #F43F5E, #F472B6);
   --mode-tab-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.25), rgba(236, 72, 153, 0.20));
   --mode-tab-border: rgba(244, 63, 94, 0.42);
-  --mode-pill-bg: #F43F5E;
+  --mode-pill-bg: #E11D48;
   --mode-pill-text: #FFFFFF;
   --mode-pill-border: #FB7185;
   --mode-pill-shadow: rgba(244, 63, 94, 0.28);
@@ -166,12 +168,13 @@ body[data-mode="amigos"] {
   --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
   --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
-  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #06B6D4);
+  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #0E7490);
+  --mode-btn-text: #FFFFFF;
   --mode-btn-shadow: rgba(139, 92, 246, 0.28);
   --mode-progress-grad: linear-gradient(90deg, #8B5CF6, #22D3EE);
   --mode-tab-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.20));
   --mode-tab-border: rgba(167, 139, 250, 0.42);
-  --mode-pill-bg: #8B5CF6;
+  --mode-pill-bg: #7C3AED;
   --mode-pill-text: #FFFFFF;
   --mode-pill-border: #A78BFA;
   --mode-pill-shadow: rgba(139, 92, 246, 0.28);
@@ -192,7 +195,8 @@ body[data-mode="conociendo"] {
   --mode-glow-top: radial-gradient(circle, #F59E0B 0%, transparent 70%);
   --mode-glow-bottom: radial-gradient(circle, #FB7185 0%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #FBBF24, #FB7185);
-  --mode-btn-grad: linear-gradient(90deg, #F59E0B, #F43F5E);
+  --mode-btn-grad: linear-gradient(90deg, #FBBF24, #FB7185);
+  --mode-btn-text: #09090F;
   --mode-btn-shadow: rgba(245, 158, 11, 0.28);
   --mode-progress-grad: linear-gradient(90deg, #FBBF24, #FB7185);
   --mode-tab-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.20));
@@ -201,12 +205,13 @@ body[data-mode="conociendo"] {
   --mode-pill-text: #09090F;
   --mode-pill-border: #FCD34D;
   --mode-pill-shadow: rgba(245, 158, 11, 0.28);
-  --mode-badge-bg: rgba(245, 158, 11, 0.16);
-  --mode-badge-text: #FCD34D;
-  --mode-badge-border: rgba(245, 158, 11, 0.34);
-  --mode-giro-badge-bg: rgba(251, 113, 133, 0.20);
-  --mode-giro-badge-text: #FECDD3;
-  --mode-giro-badge-border: rgba(253, 164, 175, 0.50);
+  /* Badge en coral para diferenciarlo del ámbar de Modo Previa / Escudos */
+  --mode-badge-bg: rgba(251, 113, 133, 0.16);
+  --mode-badge-text: #FECDD3;
+  --mode-badge-border: rgba(251, 113, 133, 0.36);
+  --mode-giro-badge-bg: rgba(251, 113, 133, 0.22);
+  --mode-giro-badge-text: #FFE4E6;
+  --mode-giro-badge-border: rgba(253, 164, 175, 0.52);
   --mode-giro-border: rgba(245, 158, 11, 0.55);
   --mode-giro-shadow: rgba(251, 113, 133, 0.36);
 }

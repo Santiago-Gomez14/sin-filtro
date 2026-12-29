@@ -5,7 +5,7 @@
    - Rutas 100% relativas (./) para dominio raíz y subruta GitHub Pages.
    ========================================================================== */
 
-const CACHE_VERSION = 'sin-filtro-v3.2.0';
+const CACHE_VERSION = 'sin-filtro-v3.3.0';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -35,7 +35,11 @@ const APP_SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL_ASSETS))
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.all(
+        APP_SHELL_ASSETS.map((asset) => cache.add(new Request(asset, { cache: 'reload' })))
+      )
+    )
   );
 });
 
@@ -69,8 +73,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Excluir rutas internas de Vercel (Web Analytics / Speed Insights) del Service Worker
-  if (url.pathname.startsWith('/_vercel/')) return;
+  // Excluir rutas internas de Vercel y el propio sw.js del caché del Service Worker
+  if (url.pathname.startsWith('/_vercel/') || url.pathname.endsWith('/sw.js')) return;
 
   // Navegación HTML / shortcuts (?modo=...) -> Cache-First del shell HTML
   // Evita interceptar navegaciones directas a archivos no-HTML (manifest.json, sw.js, cartas.json)

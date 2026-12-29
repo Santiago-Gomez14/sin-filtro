@@ -848,10 +848,10 @@
       "mode": "parejas",
       "level": "giro",
       "tag": "CARTA EN BLANCO",
-      "text": "Hacé cualquier pregunta sin filtro ahora mismo. En esta carta no vale usar Paso.",
+      "text": "Hacé cualquier pregunta sin filtro ahora mismo. Si incomoda, igual se puede saltear libremente.",
       "timer": null,
       "requiresTwoPlayers": false,
-      "previaRule": "Si se niega a responder, toma doble."
+      "previaRule": "Si elige saltear, toma doble."
     },
     {
       "id": "P-G21",
@@ -1188,7 +1188,7 @@
       "mode": "amigos",
       "level": "1",
       "tag": null,
-      "text": "¿Cuál es tu talento completamente inútil que igual te da orgullo tener?",
+      "text": "¿Cuál es el objeto más random o innecesario que llevás casi siempre en la mochila, cartera o bolsillos?",
       "timer": null,
       "requiresTwoPlayers": false,
       "previaRule": null
@@ -1958,10 +1958,10 @@
       "mode": "amigos",
       "level": "giro",
       "tag": "BOMBA DE CATEGORÍAS",
-      "text": "El que sacó la carta elige un tema (excusas para no contestar, marcas de birra, frases de cita). Giran diciendo una por turno; al que le suena el timer cumple prenda o toma.",
+      "text": "El que sacó la carta elige un tema (excusas para no contestar, comidas de bajón, frases de cita). Giran diciendo una por turno; al que le suena el timer cumple una prenda.",
       "timer": 15,
       "requiresTwoPlayers": false,
-      "previaRule": "Al que le suena el timer cumple prenda o toma."
+      "previaRule": "Al que le suena el timer toma."
     },
     {
       "id": "A-G32",
@@ -1998,10 +1998,10 @@
       "mode": "amigos",
       "level": "giro",
       "tag": "PALABRA PROHIBIDA",
-      "text": "Durante las próximas dos cartas nadie puede decir \"sí\", \"no\" ni el nombre de nadie de la mesa. El primero que pisa el palito toma o cumple reto.",
+      "text": "Durante las próximas dos cartas nadie puede decir \"sí\", \"no\" ni el nombre de nadie de la mesa. El primero que pisa el palito cumple un reto.",
       "timer": null,
       "requiresTwoPlayers": false,
-      "previaRule": "El primero que pisa el palito toma o cumple reto."
+      "previaRule": "El primero que pisa el palito toma."
     },
     {
       "id": "C-101",
@@ -2918,7 +2918,7 @@
       "mode": "conociendo",
       "level": "giro",
       "tag": "TOP 3",
-      "text": "Nombrá 3 cosas que te la bajan al instante en una salida.",
+      "text": "Nombrá 3 planes de fin de semana que te entusiasman al instante.",
       "timer": 15,
       "requiresTwoPlayers": false,
       "previaRule": "Si no llegás a 3, tomás."
