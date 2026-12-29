@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sin Filtro — Juego de 300 Cartas para Parejas, Amigos y Citas</title>
-  <meta name="description" content="Juego de 300 cartas conversacionales en español rioplatense para Parejas, Amigos y Recién Conociéndose. Gratis, sin registro, 100% offline, Modo Previa / Sin alcohol e Historias 9:16." />
+  <title>Sin Filtro — 300 Cartas para Parejas, Amigos y Citas</title>
+  <meta name="description" content="Jugá gratis y sin registro: 300 cartas en español rioplatense para Parejas, Amigos y Citas. 100% offline, Modo Previa / Sin alcohol e Historias 9:16." />
   <link rel="canonical" href="https://jugar-sin-filtro.vercel.app/" />
 
   <!-- Open Graph & Twitter Cards (WhatsApp, Instagram DM, X) -->
@@ -14,14 +14,16 @@
   <meta property="og:title" content="Sin Filtro — 300 Cartas para Parejas, Amigos y Citas" />
   <meta property="og:description" content="Jugá gratis y sin registro: 300 cartas en español rioplatense, 100% offline, con Modo Previa, Sin alcohol, Escudos Paso e Historias 9:16." />
   <meta property="og:url" content="https://jugar-sin-filtro.vercel.app/" />
-  <meta property="og:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.png" />
+  <meta property="og:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Sin Filtro — Juego de 300 cartas conversacionales gratis y 100% offline" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sin Filtro — 300 Cartas para Parejas, Amigos y Citas" />
   <meta name="twitter:description" content="300 cartas en español rioplatense, gratis, sin registro y 100% offline. Jugá con tragos o Sin alcohol." />
-  <meta name="twitter:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.png" />
+  <meta name="twitter:image" content="https://jugar-sin-filtro.vercel.app/assets/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="Sin Filtro — Juego de 300 cartas conversacionales gratis y 100% offline" />
 
   <!-- Seguridad: CSP estricta y privacidad sin referrer -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
@@ -41,10 +43,42 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
 
+  <!-- Precarga de recursos críticos del primer render (LCP) -->
+  <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./data/cartas.json" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="./js/app.js" />
+  <link rel="modulepreload" href="./js/deck.js" />
+  <link rel="modulepreload" href="./js/players.js" />
+  <link rel="modulepreload" href="./js/previa.js" />
+  <link rel="modulepreload" href="./js/timer.js" />
+
   <!-- Arquitectura CSS3 Modular con fuentes .woff2 locales (100% offline, cero CDNs) -->
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/components.css" />
+
+  <!-- Datos estructurados Schema.org (bloque JSON-LD no ejecutable, compatible con CSP script-src 'self') -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Sin Filtro",
+      "alternateName": "Sin Filtro — Juego de Cartas",
+      "url": "https://jugar-sin-filtro.vercel.app/",
+      "image": "https://jugar-sin-filtro.vercel.app/assets/og-cover.jpg",
+      "description": "Juego de 300 cartas conversacionales en español rioplatense para Parejas, Amigos y Citas. Gratis, sin registro, 100% offline, con Modo Previa, Sin alcohol e Historias 9:16.",
+      "inLanguage": "es-AR",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ARS"
+      }
+    }
+  </script>
 </head>
 <body data-mode="amigos">
 
@@ -83,11 +117,6 @@
       </div>
 
       <div class="header-actions">
-        <!-- Botón discreto Instalar PWA (visible solo si beforeinstallprompt) -->
-        <button id="btn-install-header" type="button" class="icon-btn icon-btn--install hidden" title="Instalar app" aria-label="Instalar aplicación">
-          <span>Instalar</span>
-        </button>
-
         <!-- Botón Jugadores con Badge -->
         <button id="btn-players" type="button" class="icon-btn icon-btn--pill" title="Gestionar jugadores" aria-label="Gestionar jugadores">
           <svg class="icon-btn__svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -137,34 +166,27 @@
     </aside>
 
     <!-- ========================================================= -->
-    <!-- SELECTOR SUPERIOR DE LOS 3 MODOS                          -->
+    <!-- PILL ÚNICA DE MODO ACTIVO (ABRE SELECTOR DE 3 MODOS)      -->
     <!-- ========================================================= -->
-    <section aria-label="Selector de modo" class="mode-switcher">
-      <button id="mode-btn-parejas" type="button" class="mode-btn" data-mode-btn="parejas">
-        <span class="mode-btn__label">🔥 Parejas</span>
-        <span id="mode-count-parejas" class="mode-btn__count">100 cartas</span>
-      </button>
-
-      <button id="mode-btn-amigos" type="button" class="mode-btn is-active" data-mode-btn="amigos">
-        <span class="mode-btn__label">⚡ Amigos</span>
-        <span id="mode-count-amigos" class="mode-btn__count">100 cartas</span>
-      </button>
-
-      <button id="mode-btn-conociendo" type="button" class="mode-btn" data-mode-btn="conociendo">
-        <span class="mode-btn__label">✨ Conociendo</span>
-        <span id="mode-count-conociendo" class="mode-btn__count">100 cartas</span>
+    <section aria-label="Modo activo" class="active-mode-bar">
+      <button id="btn-active-mode" type="button" class="active-mode-pill" aria-haspopup="dialog" aria-controls="modal-mode-picker">
+        <span class="active-mode-pill__main">
+          <span id="active-mode-label" class="active-mode-pill__label">⚡ Amigos</span>
+          <span id="active-mode-count" class="active-mode-pill__count">100 cartas</span>
+        </span>
+        <span class="active-mode-pill__action">Cambiar modo ▾</span>
       </button>
     </section>
 
     <!-- ========================================================= -->
-    <!-- BARRA DE FILTROS EN PILLS                                 -->
+    <!-- BARRA DE FILTROS EN PILLS (SIEMPRE VISIBLES SIN CORTES)   -->
     <!-- ========================================================= -->
-    <nav aria-label="Filtros de nivel" class="filter-bar no-scrollbar">
-      <button type="button" data-filter="progressive" class="filter-pill is-active">Progresivo (Todo)</button>
+    <nav aria-label="Filtros de nivel" class="filter-bar">
+      <button type="button" data-filter="progressive" class="filter-pill is-active">Progresivo</button>
       <button type="button" data-filter="1" class="filter-pill">Nivel 1</button>
       <button type="button" data-filter="2" class="filter-pill">Nivel 2</button>
       <button type="button" data-filter="3" class="filter-pill">Nivel 3</button>
-      <button type="button" data-filter="giro" class="filter-pill">Giros / Dinámicas</button>
+      <button type="button" data-filter="giro" class="filter-pill">Giros (35)</button>
     </nav>
 
     <!-- Barra de progreso sutil -->
@@ -179,32 +201,33 @@
     <!-- ÁREA CENTRAL DE LA TARJETA                                -->
     <!-- ========================================================= -->
     <main class="stage">
-      <!-- Cartas decorativas apiladas -->
-      <div class="card-stack-layer card-stack-layer--back" aria-hidden="true"></div>
-      <div class="card-stack-layer card-stack-layer--mid" aria-hidden="true"></div>
+      <div class="card-stack-wrap">
+        <!-- Cartas decorativas apiladas (acompañan la altura real de la tarjeta) -->
+        <div class="card-stack-layer card-stack-layer--back" aria-hidden="true"></div>
+        <div class="card-stack-layer card-stack-layer--mid" aria-hidden="true"></div>
 
-      <!-- Estado de Carga inicial -->
-      <div id="loading-state" class="state-card" role="status" aria-live="polite">
-        <div class="state-card__emoji" aria-hidden="true">🃏</div>
-        <h2 class="state-card__title">Mezclando las cartas…</h2>
-        <div class="skeleton-line skeleton-line--lg"></div>
-        <div class="skeleton-line skeleton-line--md"></div>
-      </div>
-
-      <!-- Estado de Error resiliente si falla data/cartas.json -->
-      <div id="error-state" class="state-card hidden" role="alert">
-        <div class="state-card__emoji" aria-hidden="true">⚠️</div>
-        <div>
-          <h2 class="state-card__title">No pudimos cargar el mazo</h2>
-          <p id="error-desc" class="state-card__desc">Revisá tu conexión o intentá de nuevo para cargar las 300 cartas desde data/cartas.json.</p>
+        <!-- Estado de Carga inicial -->
+        <div id="loading-state" class="state-card" role="status" aria-live="polite">
+          <div class="state-card__emoji" aria-hidden="true">🃏</div>
+          <h2 class="state-card__title">Mezclando las cartas…</h2>
+          <div class="skeleton-line skeleton-line--lg"></div>
+          <div class="skeleton-line skeleton-line--md"></div>
         </div>
-        <div class="state-card__actions">
-          <button id="btn-retry-load" type="button" class="btn btn--primary">Reintentar</button>
-        </div>
-      </div>
 
-      <!-- Tarjeta Activa -->
-      <article id="active-card" class="card hidden" aria-live="polite">
+        <!-- Estado de Error resiliente si falla data/cartas.json -->
+        <div id="error-state" class="state-card hidden" role="alert">
+          <div class="state-card__emoji" aria-hidden="true">⚠️</div>
+          <div>
+            <h2 class="state-card__title">No pudimos cargar el mazo</h2>
+            <p id="error-desc" class="state-card__desc">Revisá tu conexión o intentá de nuevo para cargar las 300 cartas desde data/cartas.json.</p>
+          </div>
+          <div class="state-card__actions">
+            <button id="btn-retry-load" type="button" class="btn btn--primary">Reintentar</button>
+          </div>
+        </div>
+
+        <!-- Tarjeta Activa -->
+        <article id="active-card" class="card hidden" aria-live="polite">
         <!-- Indicadores visuales de Swipe -->
         <div id="swipe-badge-pass" class="swipe-badge swipe-badge--pass" aria-hidden="true">Paso</div>
         <div id="swipe-badge-next" class="swipe-badge swipe-badge--next" aria-hidden="true">Siguiente</div>
@@ -274,7 +297,8 @@
           <span>Deslizá izq. Paso · der. Siguiente</span>
           <span id="card-id-label" class="card__id">#A-101</span>
         </div>
-      </article>
+        </article>
+      </div>
 
       <!-- Estado Vacío / Mazo Completado -->
       <div id="empty-state" class="state-card hidden">
@@ -289,6 +313,13 @@
           <button id="empty-share-btn" type="button" class="btn btn--ghost">🔗 Compartir juego</button>
         </div>
       </div>
+
+      <noscript>
+        <div class="noscript-card">
+          <h2>Sin Filtro — 300 cartas en español rioplatense</h2>
+          <p>Juego conversacional gratis y 100% offline con 3 modos: Amigos (100 cartas), Parejas (100 cartas) y Citas (100 cartas), Modo Previa o Sin alcohol, temporizador e Historias 9:16. Activá JavaScript en tu navegador para jugar.</p>
+        </div>
+      </noscript>
     </main>
 
     <!-- ========================================================= -->
@@ -343,17 +374,65 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL: SELECTOR DE MODO 1-TAP (ENTRADA Y CAMBIO RÁPIDO)   -->
+  <!-- ========================================================= -->
+  <div id="modal-mode-picker" class="modal-backdrop modal-backdrop--center hidden" role="dialog" aria-modal="true" aria-labelledby="modal-mode-picker-title">
+    <div class="modal-dialog modal-dialog--sm animate-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-mode-picker-title" class="modal-title">¿Cómo pintó la noche?</h2>
+          <p class="modal-subtitle">Elegí un modo · podés cambiar cuando quieras</p>
+        </div>
+        <button id="btn-close-mode-picker" type="button" class="modal-close hidden" data-close-modal="modal-mode-picker" aria-label="Cerrar selector de modo">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mode-picker-list">
+        <button id="mode-btn-amigos" type="button" class="mode-card mode-card--amigos" data-mode-btn="amigos">
+          <span class="mode-card__emoji" aria-hidden="true">⚡</span>
+          <span class="mode-card__body">
+            <span class="mode-card__title">Amigos</span>
+            <span class="mode-card__desc">Confesiones, duelos y previas sin caretas</span>
+          </span>
+          <span id="mode-count-amigos" class="mode-card__count">100 cartas</span>
+        </button>
+
+        <button id="mode-btn-parejas" type="button" class="mode-card mode-card--parejas" data-mode-btn="parejas">
+          <span class="mode-card__emoji" aria-hidden="true">🔥</span>
+          <span class="mode-card__body">
+            <span class="mode-card__title">Parejas</span>
+            <span class="mode-card__desc">Coqueteo, deseos y giros picantes</span>
+          </span>
+          <span id="mode-count-parejas" class="mode-card__count">100 cartas</span>
+        </button>
+
+        <button id="mode-btn-conociendo" type="button" class="mode-card mode-card--conociendo" data-mode-btn="conociendo">
+          <span class="mode-card__emoji" aria-hidden="true">✨</span>
+          <span class="mode-card__body">
+            <span class="mode-card__title">Citas</span>
+            <span class="mode-card__desc">Primeras salidas, chispa y recién conociéndose</span>
+          </span>
+          <span id="mode-count-conociendo" class="mode-card__count">100 cartas</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- MODAL: GESTOR DE JUGADORES                                -->
   <!-- ========================================================= -->
   <div id="modal-players" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-players-title">
     <div class="modal-dialog animate-modal">
       <div class="modal-header">
         <div>
-          <h3 id="modal-players-title" class="modal-title">Jugadores en la mesa</h3>
+          <h2 id="modal-players-title" class="modal-title">Jugadores en la mesa</h2>
           <p class="modal-subtitle">Sorteá turnos y duelos automáticamente</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-players" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -388,9 +467,9 @@
   <div id="modal-menu" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-menu-title">
     <div class="modal-dialog animate-modal">
       <div class="modal-header">
-        <h3 id="modal-menu-title" class="modal-title">Opciones y Previa</h3>
+        <h2 id="modal-menu-title" class="modal-title">Opciones y Previa</h2>
         <button type="button" class="modal-close" data-close-modal="modal-menu" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -443,6 +522,9 @@
 
       <!-- Privacidad y limpieza total de datos locales -->
       <div class="menu-danger-zone">
+        <button id="menu-action-install" type="button" class="btn btn--primary btn--full menu-share-btn hidden">
+          📲 Instalar app (100% offline)
+        </button>
         <button id="menu-action-share-app" type="button" class="btn btn--secondary btn--full menu-share-btn">
           🔗 Compartir enlace del juego
         </button>
@@ -460,18 +542,18 @@
     <div class="modal-dialog modal-dialog--sm animate-modal">
       <div class="modal-header">
         <div>
-          <h3 id="modal-story-title" class="modal-title">Historia 9:16 lista</h3>
+          <h2 id="modal-story-title" class="modal-title">Historia 9:16 lista</h2>
           <p class="modal-subtitle">1080×1920px · Ideal para IG o WhatsApp</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-story" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <div class="story-preview-frame">
-        <img id="story-preview-img" alt="Vista previa de historia 9:16" class="story-preview-img" />
+        <img id="story-preview-img" width="1080" height="1920" decoding="async" alt="Vista previa de historia 9:16" class="story-preview-img" />
       </div>
 
       <div class="modal-btn-row">
@@ -487,9 +569,9 @@
   <div id="modal-add" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
     <div class="modal-dialog animate-modal">
       <div class="modal-header">
-        <h3 id="modal-add-title" class="modal-title">Agregar carta propia</h3>
+        <h2 id="modal-add-title" class="modal-title">Agregar carta propia</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -502,7 +584,7 @@
             <select id="custom-mode" class="field-select">
               <option value="parejas">Parejas</option>
               <option value="amigos">Amigos</option>
-              <option value="conociendo">Recién Conociéndose</option>
+              <option value="conociendo">Citas (Recién conociéndose)</option>
             </select>
           </div>
           <div>
@@ -555,11 +637,11 @@
     <div class="modal-dialog animate-modal">
       <div class="modal-header">
         <div>
-          <h3 id="modal-json-title" class="modal-title">Base de datos JSON</h3>
+          <h2 id="modal-json-title" class="modal-title">Base de datos JSON</h2>
           <p class="modal-subtitle"><strong id="json-total-count">300</strong> cartas listas para respaldar o compartir</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-json" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -579,7 +661,7 @@
   <!-- ========================================================= -->
   <div id="modal-reset" class="modal-backdrop modal-backdrop--center hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
     <div class="modal-dialog modal-dialog--sm animate-modal confirm-box">
-      <h3 id="modal-reset-title" class="modal-title">¿Reiniciar progreso?</h3>
+      <h2 id="modal-reset-title" class="modal-title">¿Reiniciar progreso?</h2>
       <p class="confirm-box__desc">
         Se van a mezclar todas las cartas de <strong id="reset-mode-name"></strong> desde cero. Tus jugadores, favoritas y cartas propias siguen intactos.
       </p>
@@ -600,18 +682,18 @@
     <div class="modal-dialog animate-modal">
       <div class="modal-header">
         <div>
-          <h3 id="modal-import-title" class="modal-title">Importar mazo .json</h3>
+          <h2 id="modal-import-title" class="modal-title">Importar mazo .json</h2>
           <p class="modal-subtitle">Se suman a las 300 cartas base sin borrarlas</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-import" aria-label="Cerrar">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <p class="import-rules">
-        Archivo <strong>.json</strong> (máx. 500 KB, hasta 200 cartas). Campos admitidos: <code>mode</code> (parejas, amigos, conociendo), <code>level</code> (1, 2, 3, giro), <code>text</code> (máx. 280), <code>tag</code> (máx. 40) y <code>timer</code> (0–120s).
+        Archivo <strong>.json</strong> (máx. 500 KB, hasta 200 cartas). Campos admitidos: <code>mode</code> (parejas, amigos, citas/conociendo), <code>level</code> (1, 2, 3, giro), <code>text</code> (máx. 280), <code>tag</code> (máx. 40) y <code>timer</code> (0–120s).
       </p>
 
       <form id="import-json-form" class="form-stack">
@@ -635,7 +717,7 @@
   <!-- ========================================================= -->
   <div id="modal-wipe" class="modal-backdrop modal-backdrop--center hidden" role="dialog" aria-modal="true" aria-labelledby="modal-wipe-title">
     <div class="modal-dialog modal-dialog--sm animate-modal confirm-box">
-      <h3 id="modal-wipe-title" class="modal-title">¿Borrar todos mis datos?</h3>
+      <h2 id="modal-wipe-title" class="modal-title">¿Borrar todos mis datos?</h2>
       <p class="confirm-box__desc">
         Se eliminarán permanentemente de este dispositivo tus <strong>jugadores, escudos, favoritas, cartas propias, progreso y ajustes</strong>. Las 300 cartas base quedan intactas.
       </p>

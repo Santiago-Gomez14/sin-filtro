@@ -31,6 +31,7 @@ export function createStoryController({
   let lastBlob = null;
   let lastFilename = 'sin-filtro-historia.png';
   let previewObjectUrl = null;
+  let isGenerating = false;
 
   /**
    * Ajusta texto multilínea en Canvas dividiendo también palabras extensas si exceden maxWidth.
@@ -268,13 +269,23 @@ export function createStoryController({
   }
 
   async function openPreview() {
+    if (isGenerating) return;
     const card = getCurrentCard();
     if (!card) {
       showToast('No hay una carta activa para compartir');
       return;
     }
 
+    isGenerating = true;
+    if (els.openBtn) {
+      els.openBtn.disabled = true;
+      els.openBtn.setAttribute('aria-busy', 'true');
+    }
+
     try {
+      // Ceder un frame para que el tap pinte feedback instantáneo (mejora INP)
+      await new Promise((resolve) => window.requestAnimationFrame(resolve));
+
       const blob = await renderStoryBlob(card);
       const safeId = String(card.id || 'carta').replace(/[^A-Za-z0-9_-]/g, '') || 'carta';
       lastBlob = blob;
@@ -289,6 +300,12 @@ export function createStoryController({
       openModal('modal-story');
     } catch {
       showToast('No se pudo generar la imagen de historia');
+    } finally {
+      isGenerating = false;
+      if (els.openBtn) {
+        els.openBtn.disabled = false;
+        els.openBtn.removeAttribute('aria-busy');
+      }
     }
   }
 
@@ -327,8 +344,10 @@ export function createStoryController({
     showToast('Tu navegador no soporta compartir directo: descargamos el PNG ⬇️');
   }
 
-  function bindEvents() {
-    els.openBtn.addEventListener('click', openPreview);
+  function bindEvents({ bindOpenBtn = true } = {}) {
+    if (bindOpenBtn && els.openBtn) {
+      els.openBtn.addEventListener('click', openPreview);
+    }
     els.shareBtn.addEventListener('click', share);
     els.downloadBtn.addEventListener('click', download);
   }

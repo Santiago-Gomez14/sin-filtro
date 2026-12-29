@@ -1,7 +1,7 @@
 {
   "name": "Sin Filtro — Juego de Cartas",
   "short_name": "Sin Filtro",
-  "description": "300 cartas conversacionales y dinámicas en español rioplatense para Parejas, Amigos y Recién Conociéndose.",
+  "description": "300 cartas conversacionales y dinámicas en español rioplatense para Parejas, Amigos y Citas.",
   "lang": "es-AR",
   "dir": "ltr",
   "id": "./",
@@ -67,10 +67,10 @@
       ]
     },
     {
-      "name": "Recién Conociéndose",
-      "short_name": "Conociendo",
-      "description": "100 cartas de chispa inicial, conexión y citas",
-      "url": "./?modo=conociendo",
+      "name": "Modo Citas",
+      "short_name": "Citas",
+      "description": "100 cartas para primeras salidas, chispa y citas",
+      "url": "./?modo=citas",
       "icons": [
         {
           "src": "./assets/icons/icon-192.png",

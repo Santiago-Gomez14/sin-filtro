@@ -83,6 +83,7 @@ export function createDeckController({
   let emptyPrimaryAction = 'reset';
   let isTransitioning = false;
   let swipeTimeoutId = null;
+  let cardEnterAnim = null;
 
   function clearPendingSwipe() {
     if (swipeTimeoutId !== null) {
@@ -180,8 +181,8 @@ export function createDeckController({
       done = Math.min(total, seenCount + currentlyShowing);
     }
 
-    const percent = total > 0 ? Math.round((done / total) * 100) : 0;
-    els.progressFill.style.width = `${percent}%`;
+    const ratio = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
+    els.progressFill.style.transform = `scaleX(${ratio})`;
     els.progressLabel.textContent = `${done} / ${total}`;
   }
 
@@ -217,12 +218,26 @@ export function createDeckController({
 
     const cfg = modes[state.mode];
 
-    els.card.classList.remove('animate-card-enter');
+    if (cardEnterAnim) {
+      cardEnterAnim.cancel();
+      cardEnterAnim = null;
+    }
+    els.card.classList.remove('animate-card-enter', 'is-dragging');
     els.card.style.transition = '';
     els.card.style.transform = '';
     els.card.style.opacity = '';
-    void els.card.offsetWidth;
-    els.card.classList.add('animate-card-enter');
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof els.card.animate === 'function') {
+      cardEnterAnim = els.card.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px) scale(0.96)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ],
+        { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
 
     const isGiro = card.level === 'giro';
     els.card.classList.toggle('is-giro', isGiro);
@@ -605,20 +620,32 @@ export function createDeckController({
     let startX = 0;
     let startY = 0;
     let dx = 0;
+    let dragRafId = null;
     let gestureState = 'idle'; // 'idle' | 'pending' | 'horizontal' | 'vertical'
 
+    const cancelDragFrame = () => {
+      if (dragRafId !== null) {
+        window.cancelAnimationFrame(dragRafId);
+        dragRafId = null;
+      }
+    };
+
     const resetSwipeVisuals = () => {
+      cancelDragFrame();
       els.swipePass.style.opacity = '0';
       els.swipeNext.style.opacity = '0';
+      els.card.classList.remove('is-dragging');
       els.card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
       els.card.style.transform = 'translateX(0) rotate(0deg)';
       els.card.style.opacity = '1';
     };
 
     const cancelGesture = () => {
+      cancelDragFrame();
       pointerId = null;
       dx = 0;
       gestureState = 'idle';
+      els.card.classList.remove('is-dragging');
       els.swipePass.style.opacity = '0';
       els.swipeNext.style.opacity = '0';
     };
@@ -660,6 +687,11 @@ export function createDeckController({
           if (absX <= 10 || absX <= absY) return;
 
           gestureState = 'horizontal';
+          if (cardEnterAnim) {
+            cardEnterAnim.cancel();
+            cardEnterAnim = null;
+          }
+          els.card.classList.add('is-dragging');
           els.card.style.transition = 'none';
           if (typeof els.card.setPointerCapture === 'function') {
             try {
@@ -671,9 +703,15 @@ export function createDeckController({
         }
 
         dx = mx;
-        els.card.style.transform = `translateX(${dx}px) rotate(${dx * 0.038}deg)`;
-        els.swipePass.style.opacity = dx < -40 ? String(Math.min(1, Math.abs(dx) / 110)) : '0';
-        els.swipeNext.style.opacity = dx > 40 ? String(Math.min(1, dx / 110)) : '0';
+        if (dragRafId === null) {
+          dragRafId = window.requestAnimationFrame(() => {
+            dragRafId = null;
+            if (gestureState !== 'horizontal') return;
+            els.card.style.transform = `translateX(${dx}px) rotate(${dx * 0.038}deg)`;
+            els.swipePass.style.opacity = dx < -40 ? String(Math.min(1, Math.abs(dx) / 110)) : '0';
+            els.swipeNext.style.opacity = dx > 40 ? String(Math.min(1, dx / 110)) : '0';
+          });
+        }
       },
       { passive: true }
     );

@@ -21,6 +21,12 @@ html {
   overflow-y: visible;
 }
 
+@media (min-width: 640px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
 html.is-modal-open {
   overflow: hidden;
 }
@@ -103,7 +109,7 @@ svg {
   display: none;
 }
 
-/* Glows ambientales radiales dinámicos */
+/* Glows ambientales radiales dinámicos (gradiente puro sin filter: blur para 60fps en móvil) */
 .ambient-glow {
   position: fixed;
   left: 50%;
@@ -111,24 +117,19 @@ svg {
   border-radius: var(--radius-full);
   pointer-events: none;
   z-index: 0;
-  transition: background var(--transition-glow), opacity var(--transition-glow);
 }
 
 .ambient-glow--top {
-  top: -9rem;
-  width: 480px;
-  height: 480px;
-  filter: blur(125px);
-  opacity: 0.30;
+  top: -18rem;
+  width: 760px;
+  height: 760px;
   background: var(--mode-glow-top);
 }
 
 .ambient-glow--bottom {
-  bottom: -11rem;
-  width: 440px;
-  height: 440px;
-  filter: blur(130px);
-  opacity: 0.20;
+  bottom: -20rem;
+  width: 700px;
+  height: 700px;
   background: var(--mode-glow-bottom);
 }
 

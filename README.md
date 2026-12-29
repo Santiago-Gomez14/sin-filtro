@@ -14,7 +14,7 @@ Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modo
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⚡ **Amigos** | 22 | 21 | 22 | 35 | **100** |
 | 🔥 **Parejas** | 22 | 21 | 22 | 35 | **100** |
-| ✨ **Recién Conociéndose** | 22 | 21 | 22 | 35 | **100** |
+| ✨ **Citas** *(Recién conociéndose)* | 22 | 21 | 22 | 35 | **100** |
 | **Total** | **66** | **63** | **66** | **105** | **300** |
 
 ---
@@ -54,26 +54,28 @@ Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modo
 
 ```text
 sin-filtro/
-├── index.html               # App Shell semántico, meta tags PWA/iOS y CSP
+├── index.html               # App Shell semántico, meta tags PWA/OG/JSON-LD, preloads y CSP
 ├── manifest.json            # Manifest standalone (es-AR), íconos y shortcuts por modo
-├── sw.js                    # Service Worker versionado (Cache-First, same-origin)
-├── vercel.json              # Cabeceras HTTP de seguridad y no-cache para /sw.js
+├── robots.txt               # Reglas de rastreo e índice del sitemap
+├── sitemap.xml              # Mapa del sitio para buscadores
+├── sw.js                    # Service Worker versionado (Cache-First liviano, same-origin)
+├── vercel.json              # Cabeceras HTTP de seguridad, no-cache en /sw.js y caché de fuentes
 ├── data/
 │   └── cartas.json          # 300 cartas balanceadas (100 por modo)
 ├── css/
-│   ├── tokens.css           # @font-face locales, paletas por modo y safe-areas
-│   ├── base.css             # Reset, layout 100dvh, glows ambientales y keyframes
-│   └── components.css       # Tarjetas, stack, pills, controles, timer y modales
+│   ├── tokens.css           # @font-face locales con fallback métrico, paletas por modo y safe-areas
+│   ├── base.css             # Reset, layout 100dvh, glows radiales puros y keyframes
+│   └── components.css       # Tarjetas, stack dinámico, pills, controles, timer y modales
 ├── js/
 │   ├── analytics.js         # Cola externa de Vercel Web Analytics (sin inline scripts)
-│   ├── app.js               # Entry point, estado global, Wake Lock, importador JSON y SW
-│   ├── deck.js              # Cola progresiva, shuffle, swipe, undo, favoritas y Heat Jump
+│   ├── app.js               # Entry point, estado global, Wake Lock, importador JSON, lazy story y SW
+│   ├── deck.js              # Cola progresiva, shuffle, swipe rAF, undo, favoritas y Heat Jump
 │   ├── players.js           # Gestor de jugadores, sorteos sin repetición, duelos y Escudos Paso
 │   ├── previa.js            # Reglas adaptadas de Previa / Sin alcohol y banners de penalidad
-│   ├── timer.js             # Temporizador con barra de progreso, háptica y Web Audio API
-│   └── story.js             # Generador de Historias 9:16 (1080×1920) IG-Safe con URL oficial
+│   ├── timer.js             # Temporizador rAF con barra GPU, háptica y Web Audio API
+│   └── story.js             # Generador lazy de Historias 9:16 (1080×1920) IG-Safe con URL oficial
 ├── assets/
-│   ├── og-cover.png         # Portada Open Graph / Twitter Card (1200×630)
+│   ├── og-cover.jpg         # Portada Open Graph / Twitter Card (1200×630, ~81 KB JPEG)
 │   ├── fonts/               # Fuentes variables .woff2 locales (Inter y Plus Jakarta Sans)
 │   └── icons/               # icon.svg, icon-192.png, icon-512.png, maskable-512.png, apple-touch-icon.png
 ├── .gitignore

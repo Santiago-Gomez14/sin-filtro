@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jugar-sin-filtro.vercel.app/sitemap.xml

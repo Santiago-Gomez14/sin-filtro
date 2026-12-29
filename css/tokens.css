@@ -39,10 +39,28 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 105%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
-  /* Tipografía (con fallback local instantáneo offline) */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Tipografía (con fallback métrico local anti-CLS) */
+  --font-sans: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   /* Superficies nocturnas */
@@ -111,8 +129,8 @@
   /* Tokens por defecto (Modo Amigos — contrastes WCAG AA verificados) */
   --mode-accent: #8B5CF6;
   --mode-accent-2: #06B6D4;
-  --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
-  --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
+  --mode-glow-top: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(139, 92, 246, 0.14) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(6, 182, 212, 0.24) 0%, rgba(6, 182, 212, 0.09) 38%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
   --mode-btn-grad: linear-gradient(90deg, #7C3AED, #0E7490);
   --mode-btn-text: #FFFFFF;
@@ -138,8 +156,8 @@
 body[data-mode="parejas"] {
   --mode-accent: #F43F5E;
   --mode-accent-2: #EC4899;
-  --mode-glow-top: radial-gradient(circle, #F43F5E 0%, transparent 70%);
-  --mode-glow-bottom: radial-gradient(circle, #EC4899 0%, transparent 70%);
+  --mode-glow-top: radial-gradient(circle, rgba(244, 63, 94, 0.34) 0%, rgba(244, 63, 94, 0.14) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(236, 72, 153, 0.24) 0%, rgba(236, 72, 153, 0.09) 38%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #F43F5E, #EC4899);
   --mode-btn-grad: linear-gradient(90deg, #E11D48, #DB2777);
   --mode-btn-text: #FFFFFF;
@@ -161,39 +179,12 @@ body[data-mode="parejas"] {
   --mode-giro-shadow: rgba(236, 72, 153, 0.36);
 }
 
-/* Modo Amigos */
-body[data-mode="amigos"] {
-  --mode-accent: #8B5CF6;
-  --mode-accent-2: #06B6D4;
-  --mode-glow-top: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
-  --mode-glow-bottom: radial-gradient(circle, #06B6D4 0%, transparent 70%);
-  --mode-brand-grad: linear-gradient(135deg, #8B5CF6, #22D3EE);
-  --mode-btn-grad: linear-gradient(90deg, #7C3AED, #0E7490);
-  --mode-btn-text: #FFFFFF;
-  --mode-btn-shadow: rgba(139, 92, 246, 0.28);
-  --mode-progress-grad: linear-gradient(90deg, #8B5CF6, #22D3EE);
-  --mode-tab-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.20));
-  --mode-tab-border: rgba(167, 139, 250, 0.42);
-  --mode-pill-bg: #7C3AED;
-  --mode-pill-text: #FFFFFF;
-  --mode-pill-border: #A78BFA;
-  --mode-pill-shadow: rgba(139, 92, 246, 0.28);
-  --mode-badge-bg: rgba(139, 92, 246, 0.16);
-  --mode-badge-text: #C4B5FD;
-  --mode-badge-border: rgba(139, 92, 246, 0.34);
-  --mode-giro-badge-bg: rgba(6, 182, 212, 0.20);
-  --mode-giro-badge-text: #A5F3FC;
-  --mode-giro-badge-border: rgba(34, 211, 238, 0.50);
-  --mode-giro-border: rgba(6, 182, 212, 0.55);
-  --mode-giro-shadow: rgba(139, 92, 246, 0.36);
-}
-
-/* Modo Recién Conociéndose */
+/* Modo Citas (clave interna "conociendo") */
 body[data-mode="conociendo"] {
   --mode-accent: #F59E0B;
   --mode-accent-2: #FB7185;
-  --mode-glow-top: radial-gradient(circle, #F59E0B 0%, transparent 70%);
-  --mode-glow-bottom: radial-gradient(circle, #FB7185 0%, transparent 70%);
+  --mode-glow-top: radial-gradient(circle, rgba(245, 158, 11, 0.30) 0%, rgba(245, 158, 11, 0.12) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(251, 113, 133, 0.24) 0%, rgba(251, 113, 133, 0.09) 38%, transparent 70%);
   --mode-brand-grad: linear-gradient(135deg, #FBBF24, #FB7185);
   --mode-btn-grad: linear-gradient(90deg, #FBBF24, #FB7185);
   --mode-btn-text: #09090F;

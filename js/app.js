@@ -11,10 +11,10 @@
 import { createTimerController } from './timer.js';
 import { createPreviaController } from './previa.js';
 import { createPlayersController, INITIAL_SHIELDS } from './players.js';
-import { createStoryController } from './story.js';
 import { createDeckController } from './deck.js';
 
 const STORAGE_KEY = 'sin_filtro_v3_state';
+const MODE_PICKED_SESSION_KEY = 'sin_filtro_mode_picked';
 const CARDS_URL = './data/cartas.json';
 const PUBLIC_APP_URL = 'https://jugar-sin-filtro.vercel.app';
 const DEFAULT_PRENDA = 'hace una prenda elegida por la mesa';
@@ -65,7 +65,7 @@ export const MODES = {
   },
   conociendo: {
     id: 'conociendo',
-    name: 'Recién Conociéndose',
+    name: 'Citas',
     emoji: '✨',
     accentHex: '#F59E0B',
     accentHex2: '#FB7185',
@@ -78,6 +78,12 @@ export const MODES = {
 };
 
 const VALID_MODES = Object.keys(MODES);
+const MODE_ALIASES = {
+  parejas: 'parejas',
+  amigos: 'amigos',
+  conociendo: 'conociendo',
+  citas: 'conociendo'
+};
 const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
 const VALID_INTENSITIES = new Set(['suave', 'picante', 'prenda']);
 
@@ -166,10 +172,11 @@ function sanitizeCard(rawCard, { isCustom = false, strictTimer = false, fallback
   const rawId = Object.hasOwn(rawCard, 'id') ? sanitizeText(rawCard.id, 32) : '';
   const validRawId = SAFE_ID_RE.test(rawId) ? rawId : '';
   const id = validRawId || fallbackId || '';
-  const mode =
+  const rawMode =
     Object.hasOwn(rawCard, 'mode') && typeof rawCard.mode === 'string'
       ? rawCard.mode.trim().toLowerCase()
       : '';
+  const mode = Object.hasOwn(MODE_ALIASES, rawMode) ? MODE_ALIASES[rawMode] : '';
   const rawLevel = Object.hasOwn(rawCard, 'level') ? rawCard.level : null;
   const level =
     typeof rawLevel === 'string' || typeof rawLevel === 'number'
@@ -491,15 +498,36 @@ const WakeLockManager = (() => {
   };
 })();
 
-/* ---------- Selectores de datos ---------- */
+/* ---------- Selectores de datos (con índice O(1) por ID) ---------- */
+let cardIndex = new Map();
+let indexedBaseRef = null;
+let indexedCustomRef = null;
+let indexedCustomLen = -1;
+
 const getAllCards = () => [...state.baseCards, ...state.customCards];
 const getCardsByMode = (mode) => getAllCards().filter((card) => card.mode === mode);
-const getCardById = (id) => getAllCards().find((card) => card.id === id) || null;
+const getCardById = (id) => {
+  if (!id) return null;
+  if (
+    indexedBaseRef !== state.baseCards ||
+    indexedCustomRef !== state.customCards ||
+    indexedCustomLen !== state.customCards.length
+  ) {
+    cardIndex = new Map();
+    for (const card of state.baseCards) cardIndex.set(card.id, card);
+    for (const card of state.customCards) cardIndex.set(card.id, card);
+    indexedBaseRef = state.baseCards;
+    indexedCustomRef = state.customCards;
+    indexedCustomLen = state.customCards.length;
+  }
+  return cardIndex.get(id) || null;
+};
 const getCurrentCard = () => getCardById(state.currentCardId);
 
 /* ---------- Helpers UI compartidos ---------- */
 const toastEl = document.getElementById('toast');
 let toastTimeout = null;
+const openModalIds = new Set();
 
 function showToast(message) {
   toastEl.textContent = String(message || '');
@@ -511,14 +539,14 @@ function showToast(message) {
 }
 
 function syncModalScrollLock() {
-  const hasOpenModal = document.querySelector('.modal-backdrop:not(.hidden)') !== null;
-  document.documentElement.classList.toggle('is-modal-open', hasOpenModal);
+  document.documentElement.classList.toggle('is-modal-open', openModalIds.size > 0);
 }
 
 function openModal(id) {
   const modal = document.getElementById(id);
   if (modal) {
     modal.classList.remove('hidden');
+    openModalIds.add(id);
     syncModalScrollLock();
   }
 }
@@ -527,14 +555,17 @@ function closeModal(id) {
   const modal = document.getElementById(id);
   if (modal) {
     modal.classList.add('hidden');
+    openModalIds.delete(id);
     syncModalScrollLock();
   }
 }
 
 function closeAllModals() {
-  document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((modal) => {
-    modal.classList.add('hidden');
+  openModalIds.forEach((id) => {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('hidden');
   });
+  openModalIds.clear();
   syncModalScrollLock();
 }
 
@@ -544,6 +575,35 @@ let previa = null;
 let players = null;
 let timer = null;
 let story = null;
+let storyLoadPromise = null;
+
+async function openStoryPreview() {
+  if (!story) {
+    if (!storyLoadPromise) {
+      storyLoadPromise = import('./story.js').then(({ createStoryController }) => {
+        const ctrl = createStoryController({
+          state,
+          modes: MODES,
+          getCurrentCard,
+          openModal,
+          showToast
+        });
+        ctrl.bindEvents({ bindOpenBtn: false });
+        story = ctrl;
+        return ctrl;
+      });
+    }
+    try {
+      await storyLoadPromise;
+    } catch (err) {
+      storyLoadPromise = null;
+      console.warn('No se pudo cargar ./js/story.js:', err);
+      showToast('No se pudo cargar el generador de historias');
+      return;
+    }
+  }
+  story.openPreview();
+}
 
 function renderSettingsUI() {
   const wakeBtn = document.getElementById('toggle-wakelock');
@@ -583,6 +643,16 @@ function renderChrome() {
 
   document.getElementById('header-subtitle').textContent = `${getAllCards().length} cartas`;
 
+  const activeCfg = MODES[state.mode];
+  const activeModeLabelEl = document.getElementById('active-mode-label');
+  const activeModeCountEl = document.getElementById('active-mode-count');
+  if (activeModeLabelEl) {
+    activeModeLabelEl.textContent = `${activeCfg.emoji} ${activeCfg.name}`;
+  }
+  if (activeModeCountEl) {
+    activeModeCountEl.textContent = `${getCardsByMode(state.mode).length} cartas`;
+  }
+
   VALID_MODES.forEach((modeKey) => {
     const countEl = document.getElementById(`mode-count-${modeKey}`);
     const btnEl = document.getElementById(`mode-btn-${modeKey}`);
@@ -592,11 +662,11 @@ function renderChrome() {
 
   const giroCount = getCardsByMode(state.mode).filter((c) => c.level === 'giro').length;
   const pillLabels = {
-    progressive: 'Progresivo (Todo)',
+    progressive: 'Progresivo',
     '1': 'Nivel 1',
     '2': 'Nivel 2',
     '3': 'Nivel 3',
-    giro: `Giros / Dinámicas (${giroCount})`
+    giro: `Giros (${giroCount})`
   };
 
   document.querySelectorAll('.filter-pill').forEach((pill) => {
@@ -642,14 +712,6 @@ previa = createPreviaController({
     players.renderCardBadge();
     players.renderModal();
   },
-  showToast
-});
-
-story = createStoryController({
-  state,
-  modes: MODES,
-  getCurrentCard,
-  openModal,
   showToast
 });
 
@@ -842,7 +904,8 @@ async function handleImportJsonSubmit(event) {
 }
 
 async function shareAppLink() {
-  const modeUrl = `${PUBLIC_APP_URL}/?modo=${encodeURIComponent(state.mode)}`;
+  const modeSlug = state.mode === 'conociendo' ? 'citas' : state.mode;
+  const modeUrl = `${PUBLIC_APP_URL}/?modo=${encodeURIComponent(modeSlug)}`;
   const modeName = MODES[state.mode] ? MODES[state.mode].name : 'Sin Filtro';
   const shareText = `Jugá Sin Filtro (${modeName}) gratis y sin registro 🔥`;
 
@@ -1002,7 +1065,7 @@ async function loadCardsDataset() {
 /* ---------- PWA: beforeinstallprompt + Service Worker + Actualizaciones ---------- */
 function initPWA() {
   const installBanner = document.getElementById('pwa-install-banner');
-  const installHeaderBtn = document.getElementById('btn-install-header');
+  const installMenuBtn = document.getElementById('menu-action-install');
   const installBannerBtn = document.getElementById('btn-pwa-install');
   const installDismissBtn = document.getElementById('btn-pwa-install-dismiss');
 
@@ -1016,6 +1079,7 @@ function initPWA() {
 
   const triggerInstallPrompt = async () => {
     if (!deferredPrompt) return;
+    closeModal('modal-menu');
     deferredPrompt.prompt();
     try {
       const choice = await deferredPrompt.userChoice;
@@ -1025,25 +1089,25 @@ function initPWA() {
     } finally {
       deferredPrompt = null;
       installBanner.classList.add('hidden');
-      installHeaderBtn.classList.add('hidden');
+      if (installMenuBtn) installMenuBtn.classList.add('hidden');
     }
   };
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
-    installHeaderBtn.classList.remove('hidden');
+    if (installMenuBtn) installMenuBtn.classList.remove('hidden');
     installBanner.classList.remove('hidden');
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
     installBanner.classList.add('hidden');
-    installHeaderBtn.classList.add('hidden');
+    if (installMenuBtn) installMenuBtn.classList.add('hidden');
     showToast('Sin Filtro instalada en tu dispositivo ✨');
   });
 
-  installHeaderBtn.addEventListener('click', triggerInstallPrompt);
+  if (installMenuBtn) installMenuBtn.addEventListener('click', triggerInstallPrompt);
   installBannerBtn.addEventListener('click', triggerInstallPrompt);
   installDismissBtn.addEventListener('click', () => {
     installBanner.classList.add('hidden');
@@ -1100,11 +1164,59 @@ function initPWA() {
   });
 }
 
+/* ---------- Selector de Modo 1-Tap (Entrada y Cambio Rápido) ---------- */
+let isInitialModePick = false;
+
+function markModePickedInSession() {
+  try {
+    window.sessionStorage.setItem(MODE_PICKED_SESSION_KEY, '1');
+  } catch {
+    // sessionStorage deshabilitado en modo privado estricto
+  }
+}
+
+function wasModePickedInSession() {
+  try {
+    return window.sessionStorage.getItem(MODE_PICKED_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function openModePicker({ initial = false } = {}) {
+  isInitialModePick = initial;
+  const closeBtn = document.getElementById('btn-close-mode-picker');
+  if (closeBtn) {
+    closeBtn.classList.toggle('hidden', initial);
+  }
+  openModal('modal-mode-picker');
+}
+
 /* ---------- Enlace de eventos globales ---------- */
 function bindGlobalEvents() {
-  // Selector de los 3 modos
+  // Pill única de modo activo -> abre el selector de 3 modos
+  const activeModeBtn = document.getElementById('btn-active-mode');
+  if (activeModeBtn) {
+    activeModeBtn.addEventListener('click', () => openModePicker({ initial: false }));
+  }
+
+  // Selector de los 3 modos dentro del picker 1-tap
   document.querySelectorAll('[data-mode-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => deck.switchMode(btn.dataset.modeBtn));
+    btn.addEventListener('click', () => {
+      const targetMode = btn.dataset.modeBtn;
+      markModePickedInSession();
+      isInitialModePick = false;
+      closeModal('modal-mode-picker');
+      if (state.baseCards.length === 0) {
+        state.mode = targetMode;
+        Storage.save();
+        document.body.dataset.mode = state.mode;
+      } else if (targetMode !== state.mode || !state.currentCardId) {
+        deck.switchMode(targetMode);
+      } else {
+        renderChrome();
+      }
+    });
   });
 
   // Filtros en pills
@@ -1112,10 +1224,11 @@ function bindGlobalEvents() {
     pill.addEventListener('click', () => deck.setFilter(pill.dataset.filter));
   });
 
-  // Favoritas y Menú en header
+  // Favoritas, Historia 9:16 (lazy-load) y Menú en header
   document.getElementById('btn-fav-filter').addEventListener('click', () => {
     deck.toggleFavoritesFilter();
   });
+  document.getElementById('btn-story').addEventListener('click', openStoryPreview);
   document.getElementById('btn-open-menu').addEventListener('click', () => {
     renderSettingsUI();
     openModal('modal-menu');
@@ -1213,6 +1326,7 @@ function bindGlobalEvents() {
   document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (event) => {
       if (event.target === backdrop) {
+        if (backdrop.id === 'modal-mode-picker' && isInitialModePick) return;
         closeModal(backdrop.id);
       }
     });
@@ -1220,31 +1334,48 @@ function bindGlobalEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (isInitialModePick) return;
       closeAllModals();
+      return;
+    }
+
+    // Atajos discretos de teclado en PC cuando no hay modales ni campos enfocados
+    if (openModalIds.size > 0) return;
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(activeTag)) return;
+
+    if (event.key === 'ArrowRight') {
+      deck.handleNext();
+    } else if (event.key === 'ArrowLeft') {
+      deck.handlePass();
+    } else if ((event.key === 'z' || event.key === 'Z') && !event.ctrlKey && !event.metaKey) {
+      deck.handleUndo();
     }
   });
 }
 
-/* ---------- Deep-link de Shortcuts PWA (?modo=parejas|amigos|conociendo) ---------- */
+/* ---------- Deep-link de Shortcuts PWA (?modo=parejas|amigos|citas|conociendo) ---------- */
 function applyModeFromQuery() {
   const params = new URLSearchParams(window.location.search);
-  const requestedMode = params.get('modo');
-  if (requestedMode && Object.hasOwn(MODES, requestedMode)) {
-    state.mode = requestedMode;
+  const rawMode = (params.get('modo') || '').trim().toLowerCase();
+  if (rawMode && Object.hasOwn(MODE_ALIASES, rawMode)) {
+    state.mode = MODE_ALIASES[rawMode];
     Storage.save();
+    markModePickedInSession();
+    return true;
   }
+  return false;
 }
 
 /* ---------- Bootstrap ---------- */
 function init() {
   Storage.load();
-  applyModeFromQuery();
+  const hasExplicitQueryMode = applyModeFromQuery();
   document.body.dataset.mode = state.mode;
 
   timer.bindEvents();
   players.bindEvents();
   previa.bindEvents();
-  story.bindEvents();
   deck.bindEvents();
   WakeLockManager.bindEvents();
   bindGlobalEvents();
@@ -1253,6 +1384,11 @@ function init() {
   WakeLockManager.sync();
   initPWA();
   loadCardsDataset();
+
+  // Al entrar a la raíz por primera vez en la sesión, mostrar selector 1-tap
+  if (!hasExplicitQueryMode && !wasModePickedInSession()) {
+    openModePicker({ initial: true });
+  }
 }
 
 if (document.readyState === 'loading') {

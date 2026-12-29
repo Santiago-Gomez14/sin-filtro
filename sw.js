@@ -5,10 +5,9 @@
    - Rutas 100% relativas (./) para dominio raíz y subruta GitHub Pages.
    ========================================================================== */
 
-const CACHE_VERSION = 'sin-filtro-v3.3.0';
+const CACHE_VERSION = 'sin-filtro-v3.5.1';
 
 const APP_SHELL_ASSETS = [
-  './',
   './index.html',
   './manifest.json',
   './data/cartas.json',
@@ -23,23 +22,24 @@ const APP_SHELL_ASSETS = [
   './js/timer.js',
   './js/story.js',
   './assets/icons/icon.svg',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/icons/maskable-512.png',
-  './assets/icons/apple-touch-icon.png',
   './assets/fonts/inter-latin.woff2',
-  './assets/fonts/inter-latin-ext.woff2',
-  './assets/fonts/plus-jakarta-sans-latin.woff2',
-  './assets/fonts/plus-jakarta-sans-latin-ext.woff2'
+  './assets/fonts/plus-jakarta-sans-latin.woff2'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) =>
-      Promise.all(
-        APP_SHELL_ASSETS.map((asset) => cache.add(new Request(asset, { cache: 'reload' })))
-      )
-    )
+    caches.keys().then((existingKeys) => {
+      const isUpgrade =
+        existingKeys.some((key) => key !== CACHE_VERSION) ||
+        Boolean(self.registration && self.registration.active);
+      const cacheMode = isUpgrade ? 'reload' : 'default';
+
+      return caches.open(CACHE_VERSION).then((cache) =>
+        Promise.all(
+          APP_SHELL_ASSETS.map((asset) => cache.add(new Request(asset, { cache: cacheMode })))
+        )
+      );
+    })
   );
 });
 

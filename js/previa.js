@@ -122,6 +122,7 @@ export function createPreviaController({
   };
 
   let bannerTimeout = null;
+  let bannerAnim = null;
 
   function getPenaltyAction() {
     if (state.previa.intensity === 'suave') return 'toma 1 trago';
@@ -228,8 +229,21 @@ export function createPreviaController({
     }
 
     els.banner.classList.remove('hidden', 'animate-penalty');
-    void els.banner.offsetWidth;
-    els.banner.classList.add('animate-penalty');
+    if (bannerAnim) {
+      bannerAnim.cancel();
+      bannerAnim = null;
+    }
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof els.banner.animate === 'function') {
+      bannerAnim = els.banner.animate(
+        [
+          { opacity: 0, transform: 'translate(-50%, -14px) scale(0.94)' },
+          { opacity: 1, transform: 'translate(-50%, 0) scale(1)' }
+        ],
+        { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
 
     window.clearTimeout(bannerTimeout);
     bannerTimeout = window.setTimeout(hideBanner, 5200);

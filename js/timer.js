@@ -13,7 +13,7 @@ export function createTimerController({ onComplete, vibrate }) {
     progressBar: document.getElementById('timer-progress-bar')
   };
 
-  let intervalId = null;
+  let rafId = null;
   let totalSeconds = 0;
   let remainingSeconds = 0;
   let running = false;
@@ -110,9 +110,9 @@ export function createTimerController({ onComplete, vibrate }) {
   }
 
   function stop() {
-    if (intervalId !== null) {
-      window.clearInterval(intervalId);
-      intervalId = null;
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
     }
     running = false;
   }
@@ -135,7 +135,7 @@ export function createTimerController({ onComplete, vibrate }) {
     els.display.textContent = `${numericSeconds}s`;
     els.toggleBtn.textContent = `Iniciar timer (${numericSeconds}s)`;
     els.resetBtn.classList.add('hidden');
-    els.progressBar.style.width = '100%';
+    els.progressBar.style.transform = 'scaleX(1)';
   }
 
   function toggle() {
@@ -153,6 +153,8 @@ export function createTimerController({ onComplete, vibrate }) {
     if (remainingSeconds <= 0) {
       remainingSeconds = totalSeconds;
       lastWholeSecond = totalSeconds;
+      els.display.textContent = `${totalSeconds}s`;
+      els.progressBar.style.transform = 'scaleX(1)';
     }
 
     running = true;
@@ -162,33 +164,42 @@ export function createTimerController({ onComplete, vibrate }) {
     const startTime = performance.now();
     const initialRemaining = remainingSeconds;
 
-    intervalId = window.setInterval(() => {
-      const elapsed = (performance.now() - startTime) / 1000;
+    const tick = (now) => {
+      if (!running) return;
+      const elapsed = Math.max(0, (now - startTime) / 1000);
       remainingSeconds = Math.max(0, initialRemaining - elapsed);
 
-      const ceilSec = Math.ceil(remainingSeconds);
-      els.display.textContent = `${ceilSec}s`;
-      els.progressBar.style.width = `${(remainingSeconds / totalSeconds) * 100}%`;
+      const ratio = totalSeconds > 0 ? Math.max(0, Math.min(1, remainingSeconds / totalSeconds)) : 0;
+      els.progressBar.style.transform = `scaleX(${ratio})`;
 
-      if (ceilSec < lastWholeSecond && ceilSec > 0 && ceilSec <= 3) {
-        playTick();
-        triggerHaptic(25);
+      const ceilSec = Math.ceil(remainingSeconds);
+      if (ceilSec !== lastWholeSecond) {
+        els.display.textContent = `${ceilSec}s`;
+        if (ceilSec < lastWholeSecond && ceilSec > 0 && ceilSec <= 3) {
+          playTick();
+          triggerHaptic(25);
+        }
+        lastWholeSecond = ceilSec;
       }
-      lastWholeSecond = ceilSec;
 
       if (remainingSeconds <= 0) {
         stop();
         els.display.textContent = '¡Tiempo!';
         els.toggleBtn.textContent = 'Reiniciar';
-        els.progressBar.style.width = '0%';
+        els.progressBar.style.transform = 'scaleX(0)';
         playFinishBeep();
         triggerHaptic([120, 60, 120]);
 
         if (typeof onComplete === 'function') {
           onComplete();
         }
+        return;
       }
-    }, 50);
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
   }
 
   function reset() {

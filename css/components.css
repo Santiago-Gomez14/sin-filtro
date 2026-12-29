@@ -79,6 +79,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
+  min-width: 2.375rem;
+  min-height: 2.375rem;
   padding: 0.5rem;
   border-radius: var(--radius-md);
   background: var(--color-surface-2);
@@ -89,11 +91,10 @@
   transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.icon-btn:not(.icon-btn--install):not(.icon-btn--fav-active):not(.icon-btn--previa-on):hover {
+.icon-btn:not(.icon-btn--fav-active):not(.icon-btn--previa-on):hover {
   background: var(--color-surface-3);
 }
 
-.icon-btn--install:hover,
 .icon-btn--fav-active:hover,
 .icon-btn--previa-on:hover {
   filter: brightness(1.12);
@@ -105,16 +106,6 @@
 
 .icon-btn--pill {
   padding: 0.5rem 0.625rem;
-}
-
-.icon-btn--install {
-  padding: 0.45rem 0.6rem;
-  background: var(--mode-badge-bg);
-  border-color: var(--mode-badge-border);
-  color: var(--mode-badge-text);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.6875rem;
 }
 
 .icon-btn--fav-active {
@@ -151,24 +142,30 @@
   letter-spacing: 0.06em;
 }
 
-/* ---------- Banners PWA (Instalación y Nueva Versión) ---------- */
+/* ---------- Banners PWA Flotantes (position: fixed -> CLS = 0) ---------- */
 .pwa-banner {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(5.25rem + var(--safe-bottom));
+  z-index: 45;
+  width: calc(100% - 2rem);
+  max-width: 26rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.625rem;
-  padding: 0.55rem 0.75rem;
+  padding: 0.625rem 0.85rem;
   border-radius: var(--radius-lg);
-  background: rgba(26, 26, 40, 0.90);
+  background: rgba(20, 20, 32, 0.96);
   border: 1px solid var(--mode-badge-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-modal);
   font-size: 0.75rem;
 }
 
 .pwa-banner--update {
-  border-color: rgba(52, 211, 153, 0.45);
-  background: rgba(6, 78, 59, 0.38);
+  border-color: rgba(52, 211, 153, 0.52);
+  background: rgba(6, 60, 46, 0.96);
 }
 
 .pwa-banner__text {
@@ -206,7 +203,12 @@
 }
 
 .pwa-banner__dismiss {
-  padding: 0.25rem 0.4rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
   color: var(--color-zinc-400);
   font-size: 0.75rem;
   border-radius: var(--radius-sm);
@@ -216,73 +218,163 @@
   color: var(--color-white);
 }
 
-/* ---------- Selector de 3 Modos ---------- */
-.mode-switcher {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.375rem;
-  padding: 0.25rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-1);
-  border: 1px solid var(--border-default);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.mode-btn {
-  padding: 0.5rem 0.25rem;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
+/* ---------- Pill Única de Modo Activo + Selector 1-Tap ---------- */
+.active-mode-bar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  color: var(--color-zinc-400);
-  transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
-.mode-btn:hover {
-  color: var(--color-zinc-200);
-}
-
-.mode-btn.is-active {
+.active-mode-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.875rem;
+  border-radius: var(--radius-lg);
   background: var(--mode-tab-bg);
-  border-color: var(--mode-tab-border);
+  border: 1px solid var(--mode-tab-border);
+  color: var(--color-white);
+  transition: filter var(--transition-fast), transform var(--transition-fast), background var(--transition-base), border-color var(--transition-base);
+}
+
+.active-mode-pill:hover {
+  filter: brightness(1.08);
+}
+
+.active-mode-pill:active {
+  transform: scale(0.99);
+}
+
+.active-mode-pill__main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.active-mode-pill__label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.875rem;
   color: var(--color-white);
 }
 
-.mode-btn__label {
-  font-family: var(--font-display);
-  font-weight: 700;
+.active-mode-pill__count {
   font-size: 0.75rem;
-  line-height: 1.25;
-}
-
-.mode-btn__count {
-  font-size: 0.625rem;
-  opacity: 0.75;
-  margin-top: 0.125rem;
   font-weight: 500;
+  color: var(--color-zinc-300);
 }
 
-/* ---------- Barra de Filtros en Pills ---------- */
-.filter-bar {
+.active-mode-pill__action {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-zinc-200);
+  flex-shrink: 0;
+}
+
+.mode-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mode-card {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.375rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  touch-action: pan-x pan-y;
-  padding: 0.125rem 0.25rem;
-  margin: 0 -0.25rem;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-night);
+  border: 1px solid var(--border-strong);
+  text-align: left;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.mode-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mode-card:active {
+  transform: scale(0.98);
+}
+
+.mode-card--amigos.is-active,
+.mode-card--amigos:hover {
+  border-color: rgba(167, 139, 250, 0.58);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(6, 182, 212, 0.14));
+}
+
+.mode-card--parejas.is-active,
+.mode-card--parejas:hover {
+  border-color: rgba(244, 63, 94, 0.58);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(236, 72, 153, 0.14));
+}
+
+.mode-card--conociendo.is-active,
+.mode-card--conociendo:hover {
+  border-color: rgba(251, 191, 36, 0.58);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.14));
+}
+
+.mode-card__emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.mode-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.mode-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: var(--color-white);
+}
+
+.mode-card__desc {
+  font-size: 0.75rem;
+  color: var(--color-zinc-400);
+  line-height: 1.35;
+}
+
+.mode-card__count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-zinc-300);
+  flex-shrink: 0;
+}
+
+/* ---------- Barra de Filtros en Pills (100% visible sin recortes) ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.125rem 0;
 }
 
 .filter-pill {
-  flex-shrink: 0;
-  padding: 0.375rem 0.75rem;
+  flex: 1 1 auto;
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.45rem 0.6rem;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
   border: 1px solid var(--border-default);
   background: var(--color-surface-1);
   color: var(--color-zinc-400);
@@ -319,10 +411,12 @@
 
 .progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   border-radius: var(--radius-full);
   background: var(--mode-progress-grad);
-  transition: width 0.5s ease, background var(--transition-base);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-spring), background var(--transition-base);
 }
 
 .progress-label {
@@ -344,45 +438,42 @@
   margin: 0.125rem 0;
 }
 
+.card-stack-wrap {
+  position: relative;
+  width: 100%;
+}
+
 .card-stack-layer {
   position: absolute;
-  height: 365px;
+  inset: 0;
   border-radius: var(--radius-card);
   pointer-events: none;
+  z-index: 0;
 }
 
 .stage.is-empty .card-stack-layer {
   display: none;
 }
 
-@media (min-width: 640px) {
-  .card-stack-layer {
-    height: 405px;
-  }
-}
-
 .card-stack-layer--back {
-  width: 88%;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  transform: translateY(1rem) scale(0.94);
+  transform: translateY(1rem) scale(0.92);
 }
 
 .card-stack-layer--mid {
-  width: 94%;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  transform: translateY(0.5rem) scale(0.97);
+  transform: translateY(0.5rem) scale(0.96);
 }
 
 .card {
   position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 365px;
   border-radius: var(--radius-card);
-  background: linear-gradient(180deg, rgba(26, 26, 40, 0.96), rgba(18, 18, 28, 0.96));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(180deg, rgba(26, 26, 40, 0.98), rgba(18, 18, 28, 0.98));
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-card);
   padding: 1.25rem;
@@ -393,8 +484,11 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  will-change: transform, opacity;
   transition: box-shadow 0.3s ease;
+}
+
+.card.is-dragging {
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -687,7 +781,8 @@
   width: 100%;
   border-radius: var(--radius-full);
   background: linear-gradient(90deg, var(--color-amber-400), var(--color-rose-500));
-  transition: width 100ms linear;
+  transform-origin: left center;
+  transform: scaleX(1);
 }
 
 /* ---------- Pastilla Previa en Tarjeta ---------- */
@@ -722,10 +817,12 @@
 
 /* ---------- Estado Vacío / Carga / Error ---------- */
 .state-card {
+  position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 365px;
   border-radius: var(--radius-card);
-  background: rgba(18, 18, 28, 0.92);
+  background: rgba(18, 18, 28, 0.96);
   border: 1px solid var(--border-default);
   padding: 1.75rem;
   display: flex;
@@ -734,6 +831,25 @@
   justify-content: center;
   text-align: center;
   gap: 1rem;
+}
+
+.noscript-card {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(18, 18, 28, 0.96);
+  border: 1px solid var(--border-strong);
+  text-align: center;
+  color: var(--color-zinc-300);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.noscript-card h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
 }
 
 @media (min-width: 640px) {
@@ -809,7 +925,13 @@
 .controls-row {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.3125rem;
+}
+
+@media (min-width: 410px) {
+  .controls-row {
+    gap: 0.375rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -844,7 +966,7 @@
 }
 
 .ctrl-btn--square {
-  width: 2.5rem;
+  width: 2.375rem;
   flex-shrink: 0;
 }
 
@@ -866,31 +988,45 @@
 }
 
 .ctrl-btn--pass {
-  flex: 1;
-  padding: 0 0.625rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 0.45rem;
   color: var(--color-zinc-200);
   font-weight: 600;
   font-size: 0.75rem;
-  gap: 0.25rem;
+  gap: 0.2rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 640px) {
   .ctrl-btn--pass {
+    padding: 0 0.625rem;
     font-size: 0.875rem;
+    gap: 0.25rem;
   }
 }
 
 .ctrl-btn--next {
-  flex: 1.35;
-  padding: 0 0.875rem;
+  flex: 1.35 1 auto;
+  min-width: 0;
+  padding: 0 0.65rem;
   border: none;
   background: var(--mode-btn-grad);
   box-shadow: 0 10px 24px -6px var(--mode-btn-shadow);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--mode-btn-text);
-  gap: 0.25rem;
+  gap: 0.2rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .ctrl-btn--next {
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    gap: 0.25rem;
+  }
 }
 
 .ctrl-btn--next:hover {
