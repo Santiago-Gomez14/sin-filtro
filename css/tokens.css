@@ -206,3 +206,84 @@ body[data-mode="conociendo"] {
   --mode-giro-border: rgba(245, 158, 11, 0.55);
   --mode-giro-shadow: rgba(251, 113, 133, 0.36);
 }
+
+/* Pack Temático: 3 AM / Deep (Índigo + Celeste nocturno — WCAG AA verificado) */
+body[data-mode="deep-3am"] {
+  --mode-accent: #6366F1;
+  --mode-accent-2: #38BDF8;
+  --mode-glow-top: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0.14) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(56, 189, 248, 0.09) 38%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #6366F1, #38BDF8);
+  --mode-btn-grad: linear-gradient(90deg, #4F46E5, #0369A1);
+  --mode-btn-text: #FFFFFF;
+  --mode-btn-shadow: rgba(99, 102, 241, 0.30);
+  --mode-progress-grad: linear-gradient(90deg, #6366F1, #38BDF8);
+  --mode-tab-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.18));
+  --mode-tab-border: rgba(129, 140, 248, 0.45);
+  --mode-pill-bg: #4F46E5;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #818CF8;
+  --mode-pill-shadow: rgba(99, 102, 241, 0.30);
+  --mode-badge-bg: rgba(99, 102, 241, 0.18);
+  --mode-badge-text: #C7D2FE;
+  --mode-badge-border: rgba(129, 140, 248, 0.38);
+  --mode-giro-badge-bg: rgba(56, 189, 248, 0.20);
+  --mode-giro-badge-text: #BAE6FD;
+  --mode-giro-badge-border: rgba(56, 189, 248, 0.50);
+  --mode-giro-border: rgba(56, 189, 248, 0.55);
+  --mode-giro-shadow: rgba(99, 102, 241, 0.36);
+}
+
+/* Pack Temático: Sobremesa (Esmeralda + Ámbar cálido — WCAG AA verificado) */
+body[data-mode="sobremesa"] {
+  --mode-accent: #10B981;
+  --mode-accent-2: #F59E0B;
+  --mode-glow-top: radial-gradient(circle, rgba(16, 185, 129, 0.30) 0%, rgba(16, 185, 129, 0.12) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.08) 38%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #10B981, #F59E0B);
+  --mode-btn-grad: linear-gradient(90deg, #047857, #B45309);
+  --mode-btn-text: #FFFFFF;
+  --mode-btn-shadow: rgba(16, 185, 129, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #10B981, #FBBF24);
+  --mode-tab-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.18));
+  --mode-tab-border: rgba(52, 211, 153, 0.44);
+  --mode-pill-bg: #047857;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #34D399;
+  --mode-pill-shadow: rgba(16, 185, 129, 0.28);
+  --mode-badge-bg: rgba(16, 185, 129, 0.18);
+  --mode-badge-text: #A7F3D0;
+  --mode-badge-border: rgba(52, 211, 153, 0.38);
+  --mode-giro-badge-bg: rgba(245, 158, 11, 0.20);
+  --mode-giro-badge-text: #FDE68A;
+  --mode-giro-badge-border: rgba(251, 191, 36, 0.50);
+  --mode-giro-border: rgba(16, 185, 129, 0.55);
+  --mode-giro-shadow: rgba(16, 185, 129, 0.34);
+}
+
+/* Pack Temático: Viaje en ruta (Naranja ruta + Turquesa — WCAG AA verificado) */
+body[data-mode="viaje-ruta"] {
+  --mode-accent: #F97316;
+  --mode-accent-2: #14B8A6;
+  --mode-glow-top: radial-gradient(circle, rgba(249, 115, 22, 0.30) 0%, rgba(249, 115, 22, 0.12) 36%, transparent 70%);
+  --mode-glow-bottom: radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(20, 184, 166, 0.09) 38%, transparent 70%);
+  --mode-brand-grad: linear-gradient(135deg, #F97316, #14B8A6);
+  --mode-btn-grad: linear-gradient(90deg, #C2410C, #0F766E);
+  --mode-btn-text: #FFFFFF;
+  --mode-btn-shadow: rgba(249, 115, 22, 0.28);
+  --mode-progress-grad: linear-gradient(90deg, #F97316, #2DD4BF);
+  --mode-tab-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(20, 184, 166, 0.18));
+  --mode-tab-border: rgba(251, 146, 60, 0.44);
+  --mode-pill-bg: #C2410C;
+  --mode-pill-text: #FFFFFF;
+  --mode-pill-border: #FB923C;
+  --mode-pill-shadow: rgba(249, 115, 22, 0.28);
+  --mode-badge-bg: rgba(249, 115, 22, 0.18);
+  --mode-badge-text: #FED7AA;
+  --mode-badge-border: rgba(251, 146, 60, 0.38);
+  --mode-giro-badge-bg: rgba(20, 184, 166, 0.20);
+  --mode-giro-badge-text: #99F6E4;
+  --mode-giro-badge-border: rgba(45, 212, 191, 0.50);
+  --mode-giro-border: rgba(249, 115, 22, 0.55);
+  --mode-giro-shadow: rgba(20, 184, 166, 0.34);
+}

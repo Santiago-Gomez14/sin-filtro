@@ -5,7 +5,7 @@
    - Rutas 100% relativas (./) para dominio raíz y subruta GitHub Pages.
    ========================================================================== */
 
-const CACHE_VERSION = 'sin-filtro-v3.7.0';
+const CACHE_VERSION = 'sin-filtro-v3.8.0';
 
 const APP_SHELL_ASSETS = [
   './index.html',
@@ -16,6 +16,7 @@ const APP_SHELL_ASSETS = [
   './css/components.css',
   './js/analytics.js',
   './js/app.js',
+  './js/packs.js',
   './js/deck.js',
   './js/players.js',
   './js/previa.js',

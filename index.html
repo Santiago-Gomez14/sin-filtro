@@ -48,6 +48,7 @@
   <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./data/cartas.json" as="fetch" crossorigin="anonymous" />
   <link rel="modulepreload" href="./js/app.js" />
+  <link rel="modulepreload" href="./js/packs.js" />
   <link rel="modulepreload" href="./js/deck.js" />
   <link rel="modulepreload" href="./js/players.js" />
   <link rel="modulepreload" href="./js/previa.js" />
@@ -206,23 +207,24 @@
         <div class="card-stack-layer card-stack-layer--back" aria-hidden="true"></div>
         <div class="card-stack-layer card-stack-layer--mid" aria-hidden="true"></div>
 
-        <!-- Estado de Carga inicial -->
+        <!-- Estado de Carga inicial / Pack -->
         <div id="loading-state" class="state-card" role="status" aria-live="polite">
           <div class="state-card__emoji" aria-hidden="true">🃏</div>
-          <h2 class="state-card__title">Mezclando las cartas…</h2>
+          <h2 id="loading-title" class="state-card__title">Mezclando las cartas…</h2>
           <div class="skeleton-line skeleton-line--lg"></div>
           <div class="skeleton-line skeleton-line--md"></div>
         </div>
 
-        <!-- Estado de Error resiliente si falla data/cartas.json -->
+        <!-- Estado de Error resiliente si falla data/cartas.json o un pack sin caché offline -->
         <div id="error-state" class="state-card hidden" role="alert">
           <div class="state-card__emoji" aria-hidden="true">⚠️</div>
           <div>
             <h2 class="state-card__title">No pudimos cargar el mazo</h2>
-            <p id="error-desc" class="state-card__desc">Revisá tu conexión o intentá de nuevo para cargar las 300 cartas desde data/cartas.json.</p>
+            <p id="error-desc" class="state-card__desc">Revisá tu conexión o intentá de nuevo para cargar las cartas.</p>
           </div>
           <div class="state-card__actions">
             <button id="btn-retry-load" type="button" class="btn btn--primary btn--span2">Reintentar</button>
+            <button id="btn-back-to-base" type="button" class="btn btn--secondary btn--span2 hidden">Volver a los 300 base</button>
           </div>
         </div>
 
@@ -391,6 +393,7 @@
         </button>
       </div>
 
+      <p class="mode-picker-section-title">Modos clásicos · 100 cartas</p>
       <div class="mode-picker-list">
         <button id="mode-btn-amigos" type="button" class="mode-card mode-card--amigos" data-mode-btn="amigos">
           <span class="mode-card__emoji" aria-hidden="true">⚡</span>
@@ -419,6 +422,9 @@
           <span id="mode-count-conociendo" class="mode-card__count">100 cartas</span>
         </button>
       </div>
+
+      <p class="mode-picker-section-title mode-picker-section-title--packs">Packs temáticos · 50 cartas</p>
+      <div id="mode-picker-packs" class="mode-picker-list"></div>
     </div>
   </div>
 
@@ -751,7 +757,7 @@
       </div>
 
       <p class="import-rules">
-        Archivo <strong>.json</strong> (máx. 500 KB, hasta 200 cartas). Campos admitidos: <code>mode</code> (parejas, amigos, citas/conociendo), <code>level</code> (1, 2, 3, giro), <code>text</code> (máx. 280), <code>tag</code> (máx. 40) y <code>timer</code> (0–120s).
+        Archivo <strong>.json</strong> (máx. 500 KB, hasta 200 cartas). Campos admitidos: <code>mode</code> (parejas, amigos, citas, deep-3am, sobremesa, viaje-ruta), <code>level</code> (1, 2, 3, giro), <code>text</code> (máx. 280), <code>tag</code> (máx. 40) y <code>timer</code> (0–120s).
       </p>
 
       <form id="import-json-form" class="form-stack">

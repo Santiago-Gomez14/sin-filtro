@@ -274,10 +274,26 @@
   flex-shrink: 0;
 }
 
+.mode-picker-section-title {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-zinc-400);
+  margin: 0.125rem 0 0.45rem;
+}
+
+.mode-picker-section-title--packs {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-default);
+}
+
 .mode-picker-list {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.55rem;
 }
 
 .mode-card {
@@ -285,7 +301,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.875rem 1rem;
+  padding: 0.8rem 0.95rem;
   border-radius: var(--radius-lg);
   background: var(--color-night);
   border: 1px solid var(--border-strong);
@@ -319,6 +335,24 @@
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.14));
 }
 
+.mode-card--deep-3am.is-active,
+.mode-card--deep-3am:hover {
+  border-color: rgba(129, 140, 248, 0.62);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(56, 189, 248, 0.14));
+}
+
+.mode-card--sobremesa.is-active,
+.mode-card--sobremesa:hover {
+  border-color: rgba(52, 211, 153, 0.62);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.14));
+}
+
+.mode-card--viaje-ruta.is-active,
+.mode-card--viaje-ruta:hover {
+  border-color: rgba(251, 146, 60, 0.62);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(20, 184, 166, 0.14));
+}
+
 .mode-card__emoji {
   font-size: 1.35rem;
   line-height: 1;
@@ -333,11 +367,30 @@
   min-width: 0;
 }
 
+.mode-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .mode-card__title {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.9375rem;
   color: var(--color-white);
+}
+
+.mode-card__badge {
+  font-family: var(--font-display);
+  font-size: 0.5625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-zinc-200);
 }
 
 .mode-card__desc {

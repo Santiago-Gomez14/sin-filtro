@@ -374,8 +374,9 @@ export function createStoryController({
     ctx.textBaseline = 'middle';
     ctx.fillText(topPillText, CANVAS_WIDTH / 2, topPillY + topPillH / 2 + 1);
 
-    // 4. Subtítulo Modo + estado Previa / Sin alcohol
-    let modeMetaLabel = `${modeEmoji} MODO ${modeName.toUpperCase()}`;
+    // 4. Subtítulo Modo/Pack + estado Previa / Sin alcohol
+    const deckKindLabel = cfg.isPack ? 'PACK' : 'MODO';
+    let modeMetaLabel = `${modeEmoji} ${deckKindLabel} ${modeName.toUpperCase()}`;
     if (summary.previaEnabled) {
       const previaTag =
         summary.previaIntensity === 'prenda'

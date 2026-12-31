@@ -1,0 +1,508 @@
+{
+  "app": "Sin Filtro",
+  "pack": "viaje-ruta",
+  "version": "1.0",
+  "total_cards": 50,
+  "cards": [
+    {
+      "id": "VR-101",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "En un viaje en auto, ¿qué rol asumís siempre: conductor, copiloto con mapa, DJ oficial, cebador de mate o el que se duerme al km 10?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-102",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es tu parada obligatoria de estación de servicio en la ruta y qué comprás sí o sí apenas bajás?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-103",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "Al armar la valija, ¿sos del equipo minimalista con una mochila o llevás ropa 'por si nieva en enero'?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-104",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el alojamiento más bizarro, incómodo o inolvidable (camping, hostel, cabaña o hotel) donde pasaste la noche?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-105",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué comida regional o plato raro probaste viajando que te voló la cabeza y cuál jamás repetirías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-106",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es el souvenir más absurdo o inútil que trajiste de un viaje y todavía anda dando vueltas por tu casa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-107",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué paisaje de Argentina o del mundo te dejó literalmente mudo/a la primera vez que lo viste en vivo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-108",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Sos de llegar al aeropuerto o terminal tres horas antes por las dudas, o corrés por el pasillo escuchando el último llamado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-109",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué canción o disco hace que todos arriba del auto suban el volumen al máximo apenas salen a la ruta?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-110",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué es lo más insólito que te olvidaste en tu casa justo cuando ya estabas a 200 kilómetros de distancia?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-111",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "Si te regalan un pasaje en tren panorámico de 48 horas por cualquier país, ¿qué recorrido elegirías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-112",
+      "mode": "viaje-ruta",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué olor o sonido específico te transporta automáticamente a modo vacaciones?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-201",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "En la convivencia de vacaciones, ¿qué hábito de un compañero de cuarto o carpa te saca de quicio al tercer día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-202",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Alguna vez te quedaste varado/a en ruta, perdiste un vuelo o un micro? Contá cómo resolviste el caos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-203",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue el destino famoso que te pareció más sobrevalorado y qué rincón poco conocido te sorprendió mil veces más?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-204",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué choque cultural o costumbre de otra provincia o país te desconcertó al principio y después te encantó?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-205",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "En vacaciones, ¿preferís exprimir cada hora con excursiones desde las 7 AM o vivir sin reloj ni itinerario?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-206",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue el mayor malentendido por idioma, acento o GPS que te llevó a un lugar nada que ver?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-207",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Te animás a viajar completamente solo/a dos semanas a un lugar nuevo, o para vos un viaje solo tiene sentido compartido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-208",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál es la regla de oro para dividir gastos en un viaje grupal sin que termine en pelea?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-209",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué anécdota de viaje te hizo decir 'menos mal que esto no lo vio mi vieja'?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-210",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Preferís gastar el presupuesto en un alojamiento increíble y comer sencillo, o dormir en lo básico y patinarlo en gastronomía y aventuras?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-211",
+      "mode": "viaje-ruta",
+      "level": "2",
+      "tag": null,
+      "text": "¿Con qué persona conocida o de tu entorno jamás aceptarías hacer un viaje de 15 días en motorhome y por qué?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-301",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el viaje que literalmente te cambió la forma de ver tu propia rutina cuando volviste a casa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-302",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "Si pudieras elegir una ciudad o pueblo del mundo para vivir un año entero sin responsabilidades fijas, ¿cuál sería y qué harías cada mañana?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-303",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué descubriste o valoraste más de tu propio país recién cuando lo miraste desde lejos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-304",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es la expedición o travesía más exigente que soñás hacer al menos una vez antes de los 60?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-305",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué te frena más a la hora de largar todo e irte lejos un tiempo: la plata, los afectos o la incertidumbre?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-306",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez conociste a alguien en un viaje que marcó esos días para siempre y nunca más volviste a ver?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-307",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "Cuando viajás, ¿sentís que te acercás a tu versión más auténtica o simplemente te escapás un rato de la rutina?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-308",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "Si tuvieras que volver a un solo lugar que ya pisaste por última vez en tu vida, ¿cuál elegirías sin dudar?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-309",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el momento más sereno o de mayor libertad que sentiste lejos de tu casa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-310",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "¿Creés que viajar en pareja o con amigos es la prueba definitiva para saber si un vínculo resiste todo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-311",
+      "mode": "viaje-ruta",
+      "level": "3",
+      "tag": null,
+      "text": "Si te dieran una camioneta equipada y 6 meses libres desde hoy, ¿qué ruta exacta dibujarías en el mapa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "VR-G01",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "GEOGRAFÍA RELÁMPAGO",
+      "text": "Digan ciudades o países por turno: cada nuevo destino debe empezar con la última letra del anterior. Sin repetir y en menos de 4 segundos.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien repite o se queda en blanco cede la playlist por 2 temas"
+    },
+    {
+      "id": "VR-G02",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "PATENTE CREATIVA",
+      "text": "Usen las 3 letras de la próxima patente visible (o inventen 3 al azar) y tienen 15 segundos para armar el acrónimo más gracioso.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "El peor acrónimo ceba la próxima ronda de mate o reparte snacks"
+    },
+    {
+      "id": "VR-G03",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "ADIVINÁ EL DESTINO",
+      "text": "Pensá un lugar famoso del mundo y tirá 3 pistas (sin nombrar el país). Si el resto no adivina en 20 segundos, ganás la ronda.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si nadie adivina, elegís el próximo tema musical del viaje"
+    },
+    {
+      "id": "VR-G04",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "VALIJA DE EMERGENCIA",
+      "text": "En 10 segundos nombrá los únicos 3 objetos que te llevarías a una travesía de invierno en la Patagonia sin valija grande.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te olvidás abrigo o calzado adecuado, elegís quién responde la próxima"
+    },
+    {
+      "id": "VR-G05",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "DJ POR UN TEMA",
+      "text": "El que tiene el turno (sin distraer a quien maneja) pide una canción icónica de ruta para poner ahora. El resto la puntúa del 1 al 10.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si saca menos de 7 de promedio, cede el turno de DJ al siguiente"
+    },
+    {
+      "id": "VR-G06",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "HISTORIA DE CARTEL",
+      "text": "Usen el nombre del próximo pueblo o calle en un cartel (o uno real de Argentina) e inventen en 20 segundos la leyenda de cómo se fundó.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien se quede mudo antes de los 20s responde una carta de Nivel 3"
+    },
+    {
+      "id": "VR-G07",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "DILEMA DE RUTA",
+      "text": "Rápido en 10 segundos: ¿ruta panorámica +3hs o autopista directa? ¿Carpa bajo estrellas o cabaña? ¿Ventanilla o pasillo?",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien no llegue a contestar las tres a tiempo elige la próxima parada"
+    },
+    {
+      "id": "VR-G08",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "TOP 3 DE PARADOR",
+      "text": "Nombrá en 10 segundos tu combo imbatible de 3 cosas para picar, mate o snacks arriba del auto/micro en un viaje de 8 horas.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "El resto vota el combo más tentador; el ganador queda exento de la próxima"
+    },
+    {
+      "id": "VR-G09",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "TRIBUNAL DE COPILOTO",
+      "text": "Votación rápida entre todos: ¿quién del grupo sería el mejor copiloto en una tormenta sin GPS y quién nos haría perder en 5 minutos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El señalado como peor copiloto cuenta su peor desorientación"
+    },
+    {
+      "id": "VR-G10",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "TURISTA PERDIDO",
+      "text": "Describí cómo llegar desde tu casa a tu lugar favorito de la ciudad sin nombrar calles ni usar GPS. Tenés 20 segundos.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si nadie entiende las indicaciones, responde la siguiente carta"
+    },
+    {
+      "id": "VR-G11",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "RELATOR DE RUTA",
+      "text": "Relatá los últimos 30 minutos de este viaje durante 15 segundos como si fueras un relator de fútbol o un documental de naturaleza.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te tentás antes de terminar, cedés la elección del próximo tema"
+    },
+    {
+      "id": "VR-G12",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "PRESUPUESTO CERO",
+      "text": "Tienen 15 segundos para idear cómo pasarían un fin de semana increíble a 100 km de casa gastando lo mínimo posible.",
+      "timer": 15,
+      "requiresTwoPlayers": true,
+      "previaRule": "El resto vota el mejor plan; quien pierde cede la elección del próximo tema"
+    },
+    {
+      "id": "VR-G13",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "OBJETO IMPOSIBLE",
+      "text": "Elegí un objeto totalmente absurdo para un viaje (una lámpara de pie, una tostadora) y tenés 15 segundos para justificar por qué es indispensable.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si el resto no compra tu argumento, cebás la próxima ronda o repartís snacks"
+    },
+    {
+      "id": "VR-G14",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "SUPERVIVENCIA DE CAMPING",
+      "text": "Se largó diluvio en el camping y la carpa se inundó a medianoche. En 15 segundos, ¿cuál es tu plan B de emergencia?",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "La mesa vota si sobrevivís o te quedás en el auto"
+    },
+    {
+      "id": "VR-G15",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "ADUANA EXPRÉS",
+      "text": "Imaginá que llegás a la frontera y tenés 15 segundos para explicar con cara seria por qué llevás 12 kilos de dulce de leche en la valija.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te tentás o no convencés al resto, respondés la próxima carta"
+    },
+    {
+      "id": "VR-G16",
+      "mode": "viaje-ruta",
+      "level": "giro",
+      "tag": "PREMIO AL PASAJERO",
+      "text": "Entre todos inventen un premio absurdo para cada persona del viaje según cómo se viene portando hoy (ej: 'Mejor copiloto', 'Rey del sueño').",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El premiado más gracioso elige el tema musical del próximo tramo"
+    }
+  ]
+}

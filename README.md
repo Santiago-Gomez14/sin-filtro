@@ -4,18 +4,29 @@
 
 **Sin Filtro** es una Progressive Web App (PWA) mobile-first, **100% offline-first** y construida en **Vanilla HTML5, CSS3 modular y JavaScript ES Modules nativos** (cero frameworks y cero CDNs externos).
 
-Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modos (100 cartas por modo) con estética nocturna, glows ambientales dinámicos y diseño adaptado a pantallas con notch (`env(safe-area-inset-*)`).
+Incluye **450 cartas únicas en español rioplatense** (**300 cartas base** en 3 modos clásicos + **150 cartas en 3 packs temáticos** cargados bajo demanda), con estética nocturna, glows ambientales dinámicos y diseño adaptado a pantallas con notch (`env(safe-area-inset-*)`).
 
 ---
 
-## Los 3 modos (300 cartas totales)
+## Catálogo de mazos (450 cartas totales)
+
+### Modos clásicos (300 cartas base · 100% precacheadas offline)
 
 | Modo | Nivel 1 | Nivel 2 | Nivel 3 | Giros / Dinámicas | Total |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⚡ **Amigos** | 22 | 21 | 22 | 35 | **100** |
 | 🔥 **Parejas** | 22 | 21 | 22 | 35 | **100** |
 | ✨ **Citas** *(Recién conociéndose)* | 22 | 21 | 22 | 35 | **100** |
-| **Total** | **66** | **63** | **66** | **105** | **300** |
+| **Subtotal base** | **66** | **63** | **66** | **105** | **300** |
+
+### Packs temáticos escalables (150 cartas · lazy-load con caché automática offline)
+
+| Pack | Nivel 1 | Nivel 2 | Nivel 3 | Giros / Dinámicas | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 🌙 **3 AM / Deep** *(Madrugada y charlas profundas)* | 12 | 11 | 11 | 16 | **50** |
+| 🍷 **Sobremesa** *(100% ATP, familia y mesa larga)* | 12 | 11 | 11 | 16 | **50** |
+| 🚗 **Viaje en ruta** *(Sin distraer al volante)* | 12 | 11 | 11 | 16 | **50** |
+| **Subtotal packs** | **36** | **33** | **33** | **48** | **150** |
 
 ---
 
@@ -27,8 +38,10 @@ Incluye **300 cartas balanceadas en español rioplatense** organizadas en 3 modo
 - **Temporizador con Web Audio API y vibración háptica**: cuenta regresiva precisa con barra de progreso, sonido sintetizado con desbloqueo seguro en iOS/Android y pulsos hápticos (`navigator.vibrate`) configurables desde Ajustes.
 - **Screen Wake Lock**: mantiene la pantalla encendida mientras jugás (`Wake Lock API`) con reactivación automática en `visibilitychange` y toggle opcional en Ajustes.
 - **Botón "Subir la temperatura" (`⚡`)**: salta directo a una carta aleatoria no vista de Nivel 3 o Giro del modo activo respetando el historial para **Deshacer**.
-- **Exportador de Historias 9:16**: renderiza la carta actual en `<canvas>` `1080×1920 px` con la paleta del modo activo, etiqueta de nivel y regla de Previa, listo para **Web Share API** o descarga en PNG.
-- **Importación y exportación segura de mazos `.json`**: permite sumar mazos personalizados (hasta 200 cartas, máx. 500 KB) sin sobrescribir las 300 cartas base, además de copiar/descargar el mazo completo.
+- **Resumen compartible de la noche (9:16)** y **Exportador de Historias 9:16**: renderiza cualquier carta o el resumen real de tu partida (cartas jugadas, giros, escudos usados, jugadores y favorita destacada) en `<canvas>` `1080×1920 px` IG-Safe, cargado de forma diferida (`story.js`) y listo para **Web Share API** o descarga PNG.
+- **Guía rápida y soporte iOS Safari**: modal **"❓ Cómo jugar"** y aviso contextual de instalación para iPhone/iPad dentro de Opciones (`☰`), sin pantallas invasivas al entrar.
+- **Arquitectura escalable de Packs Temáticos (`js/packs.js`)**: packs en `data/packs/*.json` elegibles desde el inicio, cargados bajo demanda (0 KB en primera carga) y cacheados automáticamente offline por el Service Worker tras la primera apertura, con allowlist estática anti-Path Traversal.
+- **Importación y exportación segura de mazos `.json`**: permite sumar mazos personalizados (hasta 200 cartas, máx. 500 KB) sin sobrescribir las 300 cartas base, además de copiar/descargar el mazo cargado.
 
 ---
 
@@ -61,19 +74,24 @@ sin-filtro/
 ├── sw.js                    # Service Worker versionado (Cache-First liviano, same-origin)
 ├── vercel.json              # Cabeceras HTTP de seguridad, no-cache en /sw.js y caché de fuentes
 ├── data/
-│   └── cartas.json          # 300 cartas balanceadas (100 por modo)
+│   ├── cartas.json          # 300 cartas base intactas (100 por modo clásico)
+│   └── packs/               # Packs temáticos lazy-loaded (50 cartas c/u)
+│       ├── deep-3am.json    # 🌙 3 AM / Deep (50 cartas)
+│       ├── sobremesa.json   # 🍷 Sobremesa 100% ATP (50 cartas)
+│       └── viaje-ruta.json  # 🚗 Viaje en ruta (50 cartas)
 ├── css/
-│   ├── tokens.css           # @font-face locales con fallback métrico, paletas por modo y safe-areas
+│   ├── tokens.css           # @font-face locales con fallback métrico, 6 paletas WCAG AA y safe-areas
 │   ├── base.css             # Reset, layout 100dvh, glows radiales puros y keyframes
-│   └── components.css       # Tarjetas, stack dinámico, pills, controles, timer y modales
+│   └── components.css       # Tarjetas, stack dinámico, pills, controles, timer, guía y modales
 ├── js/
 │   ├── analytics.js         # Cola externa de Vercel Web Analytics (sin inline scripts)
-│   ├── app.js               # Entry point, estado global, Wake Lock, importador JSON, lazy story y SW
-│   ├── deck.js              # Cola progresiva, shuffle, swipe rAF, undo, favoritas y Heat Jump
+│   ├── app.js               # Entry point, estado global, Wake Lock, loader de packs lazy y SW
+│   ├── packs.js             # Registro escalable de modos/packs y allowlist estática anti-Path Traversal
+│   ├── deck.js              # Cola progresiva, shuffle, swipe rAF, undo, stats, favoritas y Heat Jump
 │   ├── players.js           # Gestor de jugadores, sorteos sin repetición, duelos y Escudos Paso
 │   ├── previa.js            # Reglas adaptadas de Previa / Sin alcohol y banners de penalidad
 │   ├── timer.js             # Temporizador rAF con barra GPU, háptica y Web Audio API
-│   └── story.js             # Generador lazy de Historias 9:16 (1080×1920) IG-Safe con URL oficial
+│   └── story.js             # Generador lazy de Historias 9:16 y Resumen de la Noche (1080×1920 IG-Safe)
 ├── assets/
 │   ├── og-cover.jpg         # Portada Open Graph / Twitter Card (1200×630, ~81 KB JPEG)
 │   ├── fonts/               # Fuentes variables .woff2 locales (Inter y Plus Jakarta Sans)

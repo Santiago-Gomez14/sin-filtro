@@ -1,0 +1,508 @@
+{
+  "app": "Sin Filtro",
+  "pack": "sobremesa",
+  "version": "1.0",
+  "total_cards": 50,
+  "cards": [
+    {
+      "id": "SB-101",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál era el olor de cocina que apenas entrabas a tu casa de chico/a te hacía saber que iba a ser un gran día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-102",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué juego de vereda, plaza o recreo de tu infancia creés que los chicos de hoy se están perdiendo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-103",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue tu primer sueldo o la primera plata que ganaste por tu cuenta y en qué te la gastaste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-104",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué aparato o costumbre vieja (teléfono fijo, videoclub, casete, guía telefónica) extrañás aunque sea un poquito?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-105",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué mascota de tu vida tuvo la personalidad más insólita y alguna anécdota que todavía cuentan?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-106",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué plato de la mesa argentina defendés como patrimonio nacional y cuál te parece sobrevalorado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-107",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué materia del colegio detestabas en su momento y hoy, de grande, te hubiera gustado aprender bien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-108",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el peor desastre culinario que cometiste intentando cocinar algo que parecía súper fácil?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-109",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué vecino o personaje de tu barrio de la infancia parecía salido directamente de una película?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-110",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál fue el regalo de cumpleaños o Navidad más inolvidable (para bien o por lo insólito) que recibiste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-111",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué frase o dicho repetía siempre un abuelo, tío o docente tuyo que todavía citás de memoria?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-112",
+      "mode": "sobremesa",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué dibujito animado, programa de TV o historieta te marcó tanto que todavía te sabés la intro?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-201",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué travesura grande hiciste en tu infancia o adolescencia que en tu casa nunca se enteraron (o se enteraron años después)?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-202",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué docente, entrenador o referente fuera de tu familia dejó una huella enorme en quién sos hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-203",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue la mudanza, cambio de escuela o cambio de ciudad que más te costó y qué te enseñó?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-204",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué habilidad práctica de oficio (carpintería, costura, mecánica, huerta, panadería) te encantaría dominar de verdad?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-205",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué evento deportivo, recital o noticia histórica recordás con exactitud dónde estabas cuando pasó?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-206",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿En qué trabajo o pasantía aprendiste más sobre cómo tratar a la gente que en cualquier aula?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-207",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué invento de los últimos 20 años te mejoró la vida diaria y cuál sentís que nos complicó al pedo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-208",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué tradición de tu casa en fechas especiales (fiestas, domingos, vacaciones) querés mantener viva sí o sí?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-209",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuál fue el mayor susto o percance doméstico que vivieron en familia y hoy recuerdan entre risas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-210",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué creías de chico/a sobre cómo funcionaba el mundo adulto que al crecer descubriste que era puro mito?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-211",
+      "mode": "sobremesa",
+      "level": "2",
+      "tag": null,
+      "text": "Si tuvieras que abrir hoy un emprendimiento o local de barrio con alguien de esta mesa, ¿de qué sería y qué rol tendría cada uno?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-301",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué esfuerzo silencioso hicieron tus padres o abuelos que recién pudiste dimensionar cuando creciste?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-302",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué mandato familiar o costumbre de crianza elegiste cortar conscientemente para hacer las cosas distinto?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-303",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el gesto de generosidad más grande que presenciaste en una persona común y corriente?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-304",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué aspecto de la generación anterior a la tuya admirás y cuál te alegra que haya evolucionado?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-305",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue la crisis económica, laboral o personal que más los unió como casa o grupo cercano?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-306",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué historia de tus orígenes o de tus antepasados te gustaría investigar antes de que se pierda?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-307",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué agradecimiento en voz alta le debés todavía a alguien que te dio una mano clave en tu camino?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-308",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el mayor acto de valentía cotidiana que viste en alguien de tu familia?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-309",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué costumbre comunitaria de antes (puertas abiertas, sobremesas largas, charlas en la vereda) debería volver hoy?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-310",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "Si pudieras dejarle un cuaderno con 3 aprendizajes prácticos a la próxima generación de tu familia, ¿cuáles escribirías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-311",
+      "mode": "sobremesa",
+      "level": "3",
+      "tag": null,
+      "text": "¿En qué momento reciente te sentiste genuinamente orgulloso/a de alguien que está sentado hoy en esta mesa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "SB-G01",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "DEBATE DE ASADO",
+      "text": "Duelo de sobremesa en 20 segundos: ¿asado jugoso o bien cocido? ¿Empanada con pasas de uva: sí o crimen federal?",
+      "timer": 20,
+      "requiresTwoPlayers": true,
+      "previaRule": "La mesa vota el ganador; quien pierde sirve el café o levanta los platos"
+    },
+    {
+      "id": "SB-G02",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "TRADUCTOR GENERACIONAL",
+      "text": "Explicá en 15 segundos una palabra de moda actual (o una expresión antigua) sin decirla; la mesa tiene que adivinarla.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si nadie adivina, cumple un reto elegido por la mesa"
+    },
+    {
+      "id": "SB-G03",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "RECETA EN 15S",
+      "text": "Explicá paso a paso cómo se hace tu plato estrella en 15 segundos exactos. Si omitís un ingrediente clave, perdés.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien se olvide un ingrediente clave prepara el próximo postre o mate"
+    },
+    {
+      "id": "SB-G04",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "HISTORIA ENCADENADA",
+      "text": "Inventen una anécdota disparatada en ronda: cada persona suma exactamente una frase empezando con 'y entonces...'.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien se trabe más de 4 segundos cumple un reto de la mesa"
+    },
+    {
+      "id": "SB-G05",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "TOP 3 ARGENTINO",
+      "text": "En 10 segundos nombrá tu Top 3 definitivo de facturas de panadería o gustos de helado. La mesa te aprueba o te abuchea.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si la mesa abuchea tu elección, elegís quién lee la próxima carta"
+    },
+    {
+      "id": "SB-G06",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "DESAFÍO DE REFRANES",
+      "text": "Decí la primera mitad de un refrán popular y señalá a alguien: tiene 5 segundos para completarlo bien.",
+      "timer": 5,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si no lo completa a tiempo, inventa uno nuevo en el acto"
+    },
+    {
+      "id": "SB-G07",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "TITULAR DE DIARIO",
+      "text": "Inventá un titular de tapa de diario exagerado para resumir cómo estuvo esta semana para vos.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "La mesa elige el mejor titular; el ganador pasa turno en la siguiente"
+    },
+    {
+      "id": "SB-G08",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "SUBASTA DE MESA",
+      "text": "Tienen 100 puntos imaginarios para repartir entre: cocinar increíble, dormir 8hs siempre, aprender cualquier idioma o nunca llegar tarde.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien reparta mal la suma de 100 cumple una prenda ATP"
+    },
+    {
+      "id": "SB-G09",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "ADIVINÁ EL AÑO",
+      "text": "El que lee nombra una película, mundial o tema musical clásico. Todos arriesgan el año exacto; el más lejano responde la próxima carta.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El que quede más lejos del año real hace un cumplido a su derecha"
+    },
+    {
+      "id": "SB-G10",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "EL ABOGADO DEL DIABLO",
+      "text": "Tenés 20 segundos para defender con total seriedad que la pizza fría del desayuno es superior a la recién horneada.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te reís defendiendo tu postura, la mesa te asigna un reto"
+    },
+    {
+      "id": "SB-G11",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "MEMORIA DE ARCHIVO",
+      "text": "A la cuenta de 3, señalen quién de la mesa recuerda mejor fechas, cumpleaños y anécdotas viejas; el elegido responde 2 preguntas rápidas de prueba.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si acierta ambas, elige quién lee la próxima carta"
+    },
+    {
+      "id": "SB-G12",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "MÍMICA DE OFICIO",
+      "text": "Sin hablar ni hacer sonidos, actuá un oficio cotidiano durante 15 segundos hasta que la mesa adivine cuál es.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si nadie adivina a tiempo, hacés una segunda ronda con un animal"
+    },
+    {
+      "id": "SB-G13",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "HOMENAJE EXPRÉS",
+      "text": "Elegí a alguien de la mesa y contá en 15 segundos una anécdota linda o graciosa que viviste con esa persona.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Todos aplauden y el homenajeado elige el filtro de la próxima ronda"
+    },
+    {
+      "id": "SB-G14",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "DILEMA DE SOBREMESA",
+      "text": "¿Milanesa de carne o de pollo? ¿Mate amargo o dulce? ¿Verano 38°C o invierno 2°C? Responden todos a la cuenta de 3.",
+      "timer": 10,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien quede en minoría en al menos dos respuestas cuenta una anécdota"
+    },
+    {
+      "id": "SB-G15",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "OBJETO DE INFANCIA",
+      "text": "Describí tu juguete o pertenencia favorita de los 8 años sin decir su nombre; la mesa tiene 3 intentos para adivinarlo.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien adivine primero elige quién responde la próxima carta"
+    },
+    {
+      "id": "SB-G16",
+      "mode": "sobremesa",
+      "level": "giro",
+      "tag": "EL JUEZ DE LA MESA",
+      "text": "Decidí por decreto un nuevo hábito obligatorio para la próxima juntada en esta casa (ej: postre casero, juego de mesa, cero celulares).",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "La mesa vota por mayoría si queda aprobado como ley oficial"
+    }
+  ]
+}

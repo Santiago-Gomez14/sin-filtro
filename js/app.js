@@ -12,6 +12,16 @@ import { createTimerController } from './timer.js';
 import { createPreviaController } from './previa.js';
 import { createPlayersController, INITIAL_SHIELDS } from './players.js';
 import { createDeckController } from './deck.js';
+import {
+  ALL_DECKS,
+  EXTRA_PACKS,
+  VALID_DECK_IDS,
+  DECK_ALIASES,
+  isPackId,
+  getPackFileUrl,
+  getDeckSlug,
+  getTotalCatalogCount
+} from './packs.js';
 
 const STORAGE_KEY = 'sin_filtro_v3_state';
 const MODE_PICKED_SESSION_KEY = 'sin_filtro_mode_picked';
@@ -38,54 +48,20 @@ const LIMITS = {
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
 
-export const MODES = {
-  parejas: {
-    id: 'parejas',
-    name: 'Parejas',
-    emoji: '🔥',
-    accentHex: '#F43F5E',
-    accentHex2: '#EC4899',
-    levelLabels: {
-      '1': 'Nivel 1 · Coqueteo',
-      '2': 'Nivel 2 · Deseos',
-      '3': 'Nivel 3 · Sin filtro'
-    }
-  },
-  amigos: {
-    id: 'amigos',
-    name: 'Amigos',
-    emoji: '⚡',
-    accentHex: '#8B5CF6',
-    accentHex2: '#06B6D4',
-    levelLabels: {
-      '1': 'Nivel 1 · Rompehielo',
-      '2': 'Nivel 2 · Confesiones',
-      '3': 'Nivel 3 · Sin caretas'
-    }
-  },
-  conociendo: {
-    id: 'conociendo',
-    name: 'Citas',
-    emoji: '✨',
-    accentHex: '#F59E0B',
-    accentHex2: '#FB7185',
-    levelLabels: {
-      '1': 'Nivel 1 · Chispa inicial',
-      '2': 'Nivel 2 · Conexión',
-      '3': 'Nivel 3 · Coqueteo'
-    }
-  }
-};
+export const MODES = ALL_DECKS;
 
-const VALID_MODES = Object.keys(MODES);
-const MODE_ALIASES = {
-  parejas: 'parejas',
-  amigos: 'amigos',
-  conociendo: 'conociendo',
-  citas: 'conociendo'
-};
+const VALID_MODES = VALID_DECK_IDS;
+const MODE_ALIASES = DECK_ALIASES;
 const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
 const VALID_INTENSITIES = new Set(['suave', 'picante', 'prenda']);
+
+function createEmptySeenMap() {
+  const map = Object.create(null);
+  VALID_MODES.forEach((modeKey) => {
+    map[modeKey] = [];
+  });
+  return map;
+}
 
 function createEmptyStatsMap() {
   const map = Object.create(null);
@@ -98,9 +74,11 @@ function createEmptyStatsMap() {
 /** Estado global de la aplicación */
 const state = {
   baseCards: [],
+  packCardsById: Object.create(null),
+  loadedPacks: new Set(),
   mode: 'amigos',
   filter: 'progressive',
-  seenByMode: { parejas: [], amigos: [], conociendo: [] },
+  seenByMode: createEmptySeenMap(),
   statsByMode: createEmptyStatsMap(),
   favorites: [],
   customCards: [],
@@ -179,7 +157,7 @@ function sanitizeCard(rawCard, { isCustom = false, strictTimer = false, fallback
   }
 
   const rawId = Object.hasOwn(rawCard, 'id') ? sanitizeText(rawCard.id, 32) : '';
-  const validRawId = SAFE_ID_RE.test(rawId) ? rawId : '';
+  const validRawId = SAFE_ID_RE.test(rawId) && !FORBIDDEN_KEYS.has(rawId) ? rawId : '';
   const id = validRawId || fallbackId || '';
   const rawMode =
     Object.hasOwn(rawCard, 'mode') && typeof rawCard.mode === 'string'
@@ -281,7 +259,7 @@ function sanitizeStatCounter(value) {
 function resetUserStateToDefaults() {
   state.mode = 'amigos';
   state.filter = 'progressive';
-  state.seenByMode = { parejas: [], amigos: [], conociendo: [] };
+  state.seenByMode = createEmptySeenMap();
   state.statsByMode = createEmptyStatsMap();
   state.favorites = [];
   state.customCards = [];
@@ -418,6 +396,13 @@ const Storage = {
         }
       });
 
+      const plainSeen = {};
+      VALID_MODES.forEach((modeKey) => {
+        plainSeen[modeKey] = Array.isArray(state.seenByMode[modeKey])
+          ? state.seenByMode[modeKey]
+          : [];
+      });
+
       const plainStats = {};
       VALID_MODES.forEach((modeKey) => {
         const entry = state.statsByMode && state.statsByMode[modeKey];
@@ -429,7 +414,7 @@ const Storage = {
       });
 
       const payload = JSON.stringify({
-        seenByMode: state.seenByMode,
+        seenByMode: plainSeen,
         statsByMode: plainStats,
         favorites: state.favorites,
         customCards: state.customCards,
@@ -543,26 +528,36 @@ const WakeLockManager = (() => {
   };
 })();
 
-/* ---------- Selectores de datos (con índice O(1) por ID) ---------- */
+/* ---------- Selectores de datos (con índice O(1) por ID y packs lazy) ---------- */
 let cardIndex = new Map();
-let indexedBaseRef = null;
-let indexedCustomRef = null;
+let cardIndexVersion = 0;
+let indexedVersion = -1;
 let indexedCustomLen = -1;
 
-const getAllCards = () => [...state.baseCards, ...state.customCards];
+function invalidateCardIndex() {
+  cardIndexVersion += 1;
+}
+
+const getAllCards = () => {
+  const packCards = [];
+  for (const pack of EXTRA_PACKS) {
+    if (Object.hasOwn(state.packCardsById, pack.id) && Array.isArray(state.packCardsById[pack.id])) {
+      packCards.push(...state.packCardsById[pack.id]);
+    }
+  }
+  return [...state.baseCards, ...packCards, ...state.customCards];
+};
+
 const getCardsByMode = (mode) => getAllCards().filter((card) => card.mode === mode);
+
 const getCardById = (id) => {
   if (!id) return null;
-  if (
-    indexedBaseRef !== state.baseCards ||
-    indexedCustomRef !== state.customCards ||
-    indexedCustomLen !== state.customCards.length
-  ) {
+  if (indexedVersion !== cardIndexVersion || indexedCustomLen !== state.customCards.length) {
     cardIndex = new Map();
-    for (const card of state.baseCards) cardIndex.set(card.id, card);
-    for (const card of state.customCards) cardIndex.set(card.id, card);
-    indexedBaseRef = state.baseCards;
-    indexedCustomRef = state.customCards;
+    for (const card of getAllCards()) {
+      cardIndex.set(card.id, card);
+    }
+    indexedVersion = cardIndexVersion;
     indexedCustomLen = state.customCards.length;
   }
   return cardIndex.get(id) || null;
@@ -651,6 +646,10 @@ async function ensureStoryController() {
 }
 
 async function openStoryPreview() {
+  if (!isActiveDeckReady()) {
+    showToast('Cargá el pack primero para compartir esta carta');
+    return;
+  }
   const ctrl = await ensureStoryController();
   if (ctrl) ctrl.openPreview();
 }
@@ -696,6 +695,10 @@ function buildNightSummary() {
 }
 
 async function openNightSummary() {
+  if (!isActiveDeckReady()) {
+    showToast('Cargá el pack primero para armar tu resumen 🏆');
+    return;
+  }
   const summary = buildNightSummary();
   if (summary.played <= 0) {
     showToast('Jugá al menos 1 carta en este modo para armar tu resumen 🏆');
@@ -738,25 +741,41 @@ function renderHeaderBadges() {
   favIcon.setAttribute('fill', isFavFilter ? 'currentColor' : 'none');
 }
 
+function getDisplayCountForDeck(modeKey) {
+  const cfg = MODES[modeKey];
+  if (!cfg) return 0;
+  const isDeckLoaded = isPackId(modeKey)
+    ? state.loadedPacks.has(modeKey)
+    : state.baseCards.length > 0;
+  if (isDeckLoaded) {
+    return getCardsByMode(modeKey).length;
+  }
+  const customCount = state.customCards.filter((card) => card.mode === modeKey).length;
+  return cfg.expectedCount + customCount;
+}
+
 function renderChrome() {
   document.body.dataset.mode = state.mode;
 
-  document.getElementById('header-subtitle').textContent = `${getAllCards().length} cartas`;
+  const catalogTotal = getTotalCatalogCount() + state.customCards.length;
+  document.getElementById('header-subtitle').textContent = `${catalogTotal} cartas`;
 
-  const activeCfg = MODES[state.mode];
+  const activeCfg = MODES[state.mode] || MODES.amigos;
   const activeModeLabelEl = document.getElementById('active-mode-label');
   const activeModeCountEl = document.getElementById('active-mode-count');
+  const activeCardsCount = getDisplayCountForDeck(state.mode);
   if (activeModeLabelEl) {
     activeModeLabelEl.textContent = `${activeCfg.emoji} ${activeCfg.name}`;
   }
   if (activeModeCountEl) {
-    activeModeCountEl.textContent = `${getCardsByMode(state.mode).length} cartas`;
+    activeModeCountEl.textContent = `${activeCardsCount} cartas`;
   }
 
   VALID_MODES.forEach((modeKey) => {
     const countEl = document.getElementById(`mode-count-${modeKey}`);
     const btnEl = document.getElementById(`mode-btn-${modeKey}`);
-    if (countEl) countEl.textContent = `${getCardsByMode(modeKey).length} cartas`;
+    const displayCount = getDisplayCountForDeck(modeKey);
+    if (countEl) countEl.textContent = `${displayCount} cartas`;
     if (btnEl) btnEl.classList.toggle('is-active', modeKey === state.mode);
   });
 
@@ -957,8 +976,9 @@ async function handleImportJsonSubmit(event) {
       continue;
     }
 
-    // Evitar colisiones con IDs de las 300 cartas base o personalizadas previas
-    if (existingIds.has(clean.id)) {
+    // Evitar colisiones con IDs oficiales (incluidos packs lazy no cargados) o personalizadas previas
+    const isCustomNamespace = /^(U|IMP)-/i.test(clean.id);
+    if (!isCustomNamespace || existingIds.has(clean.id)) {
       let suffix = 1;
       let uniqueId = `IMP-${batchStamp}-${i + 1}`;
       while (existingIds.has(uniqueId)) {
@@ -981,9 +1001,11 @@ async function handleImportJsonSubmit(event) {
   }
 
   state.customCards.push(...imported);
+  invalidateCardIndex();
   const saved = Storage.save();
   if (!saved) {
     state.customCards.splice(state.customCards.length - imported.length, imported.length);
+    invalidateCardIndex();
     setImportFeedback('No hubo espacio suficiente en localStorage para guardar el mazo.', 'error');
     return;
   }
@@ -1004,7 +1026,7 @@ async function handleImportJsonSubmit(event) {
 }
 
 async function shareAppLink() {
-  const modeSlug = state.mode === 'conociendo' ? 'citas' : state.mode;
+  const modeSlug = getDeckSlug(state.mode);
   const modeUrl = `${PUBLIC_APP_URL}/?modo=${encodeURIComponent(modeSlug)}`;
   const modeName = MODES[state.mode] ? MODES[state.mode].name : 'Sin Filtro';
   const shareText = `Jugá Sin Filtro (${modeName}) gratis y sin registro 🔥`;
@@ -1012,7 +1034,7 @@ async function shareAppLink() {
   if (typeof navigator.share === 'function') {
     try {
       await navigator.share({
-        title: 'Sin Filtro — 300 Cartas',
+        title: 'Sin Filtro — Cartas Conversacionales',
         text: shareText,
         url: modeUrl
       });
@@ -1042,9 +1064,11 @@ async function shareAppLink() {
 
 /* ---------- Borrado total de datos locales ---------- */
 function wipeAllUserData() {
+  activeDeckLoadSeq += 1;
   timer.stop();
   Storage.clearAll();
   resetUserStateToDefaults();
+  invalidateCardIndex();
   players.resetRuntime();
   WakeLockManager.sync();
 
@@ -1052,7 +1076,14 @@ function wipeAllUserData() {
   players.renderModal();
   players.renderCardBadge();
   renderChrome();
-  deck.loadNextCard(true);
+
+  if (state.baseCards.length === 0) {
+    loadCardsDataset();
+  } else {
+    document.getElementById('error-state').classList.add('hidden');
+    document.getElementById('loading-state').classList.add('hidden');
+    deck.loadNextCard(true);
+  }
 
   showToast('Todos tus datos locales fueron borrados 🗑️');
 }
@@ -1119,12 +1150,116 @@ function openResetModal() {
   openModal('modal-reset');
 }
 
-/* ---------- Carga resiliente y validada de ./data/cartas.json ---------- */
-async function loadCardsDataset() {
+/* ---------- Carga resiliente de ./data/cartas.json y Packs Lazy (anti-Path Traversal) ---------- */
+let activeDeckLoadSeq = 0;
+
+async function fetchPackCards(packId) {
+  const packUrl = getPackFileUrl(packId);
+  if (!packUrl) {
+    throw new Error('Pack no autorizado');
+  }
+  const response = await fetch(packUrl, { cache: 'default', credentials: 'same-origin' });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const rawText = await response.text();
+  const payload = safeJsonParse(rawText, 512 * 1024);
+  if (!payload || typeof payload !== 'object' || !Array.isArray(payload.cards)) {
+    throw new Error('Formato de pack inválido');
+  }
+  const validCards = sanitizeCardList(payload.cards, { isCustom: false, maxItems: 200 }).filter(
+    (card) => card.mode === packId
+  );
+  if (validCards.length === 0) {
+    throw new Error('El pack no contiene cartas válidas');
+  }
+  return validCards;
+}
+
+async function activateDeck(targetMode, { isInitialBootstrap = false } = {}) {
+  if (!Object.hasOwn(MODES, targetMode)) return;
+
+  const seq = ++activeDeckLoadSeq;
   const loadingEl = document.getElementById('loading-state');
+  const loadingTitleEl = document.getElementById('loading-title');
   const errorEl = document.getElementById('error-state');
   const errorDescEl = document.getElementById('error-desc');
+  const backToBaseBtn = document.getElementById('btn-back-to-base');
 
+  if (!isInitialBootstrap) {
+    deck.resetRuntimeForModeSwitch();
+    state.mode = targetMode;
+    Storage.save();
+  }
+
+  document.body.dataset.mode = state.mode;
+
+  // Modo clásico: ya vive en state.baseCards (100% offline desde la carga inicial)
+  if (!isPackId(targetMode)) {
+    loadingEl.classList.add('hidden');
+    errorEl.classList.add('hidden');
+    if (backToBaseBtn) backToBaseBtn.classList.add('hidden');
+    renderChrome();
+    deck.loadNextCard(true);
+    return;
+  }
+
+  // Pack ya cargado en memoria: cambio instantáneo
+  if (state.loadedPacks.has(targetMode)) {
+    loadingEl.classList.add('hidden');
+    errorEl.classList.add('hidden');
+    if (backToBaseBtn) backToBaseBtn.classList.add('hidden');
+    renderChrome();
+    deck.loadNextCard(true);
+    return;
+  }
+
+  // Pack temático lazy-load (cacheado automáticamente por sw.js en la 1ª apertura)
+  const cfg = MODES[targetMode];
+  if (loadingTitleEl) {
+    loadingTitleEl.textContent = `Cargando pack ${cfg.name}…`;
+  }
+  loadingEl.classList.remove('hidden');
+  errorEl.classList.add('hidden');
+  document.getElementById('active-card').classList.add('hidden');
+  document.getElementById('empty-state').classList.add('hidden');
+  renderChrome();
+
+  try {
+    const packCards = await fetchPackCards(targetMode);
+    if (seq !== activeDeckLoadSeq) return; // Descartar respuesta obsoleta por cambio rápido
+
+    state.packCardsById[targetMode] = packCards;
+    state.loadedPacks.add(targetMode);
+    invalidateCardIndex();
+
+    loadingEl.classList.add('hidden');
+    errorEl.classList.add('hidden');
+    if (backToBaseBtn) backToBaseBtn.classList.add('hidden');
+
+    renderChrome();
+    deck.loadNextCard(true);
+  } catch (err) {
+    if (seq !== activeDeckLoadSeq) return;
+    console.warn(`Error cargando pack ${targetMode}:`, err);
+    loadingEl.classList.add('hidden');
+    errorDescEl.textContent =
+      `El pack ${cfg.name} necesita conexión la primera vez para guardarse en tu dispositivo. Reintentá o volvé a los 300 clásicos.`;
+    if (backToBaseBtn) backToBaseBtn.classList.remove('hidden');
+    errorEl.classList.remove('hidden');
+  }
+}
+
+async function loadCardsDataset() {
+  const seq = ++activeDeckLoadSeq;
+  const loadingEl = document.getElementById('loading-state');
+  const loadingTitleEl = document.getElementById('loading-title');
+  const errorEl = document.getElementById('error-state');
+  const errorDescEl = document.getElementById('error-desc');
+  const backToBaseBtn = document.getElementById('btn-back-to-base');
+
+  if (loadingTitleEl) loadingTitleEl.textContent = 'Mezclando las cartas…';
+  if (backToBaseBtn) backToBaseBtn.classList.add('hidden');
   loadingEl.classList.remove('hidden');
   errorEl.classList.add('hidden');
   document.getElementById('active-card').classList.add('hidden');
@@ -1148,11 +1283,12 @@ async function loadCardsDataset() {
     }
 
     state.baseCards = validCards;
-    loadingEl.classList.add('hidden');
+    invalidateCardIndex();
 
-    renderChrome();
-    deck.loadNextCard(true);
+    if (seq !== activeDeckLoadSeq) return;
+    await activateDeck(state.mode, { isInitialBootstrap: true });
   } catch (err) {
+    if (seq !== activeDeckLoadSeq) return;
     console.warn('Error cargando ./data/cartas.json:', err);
     loadingEl.classList.add('hidden');
     errorDescEl.textContent =
@@ -1316,18 +1452,89 @@ function openModePicker({ initial = false } = {}) {
   openModal('modal-mode-picker');
 }
 
+/* ---------- Render escalable de Packs Temáticos en Picker y Select ---------- */
+function renderPacksCatalogUI() {
+  const packsContainer = document.getElementById('mode-picker-packs');
+  if (packsContainer) {
+    packsContainer.replaceChildren();
+    EXTRA_PACKS.forEach((pack) => {
+      const btn = document.createElement('button');
+      btn.id = `mode-btn-${pack.id}`;
+      btn.type = 'button';
+      btn.className = `mode-card mode-card--${pack.id}`;
+      btn.dataset.modeBtn = pack.id;
+
+      const emoji = document.createElement('span');
+      emoji.className = 'mode-card__emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = pack.emoji;
+
+      const body = document.createElement('span');
+      body.className = 'mode-card__body';
+
+      const titleRow = document.createElement('span');
+      titleRow.className = 'mode-card__title-row';
+
+      const title = document.createElement('span');
+      title.className = 'mode-card__title';
+      title.textContent = pack.name;
+
+      const badge = document.createElement('span');
+      badge.className = 'mode-card__badge';
+      badge.textContent = 'PACK';
+
+      titleRow.append(title, badge);
+
+      const desc = document.createElement('span');
+      desc.className = 'mode-card__desc';
+      desc.textContent = pack.shortDesc;
+
+      body.append(titleRow, desc);
+
+      const count = document.createElement('span');
+      count.id = `mode-count-${pack.id}`;
+      count.className = 'mode-card__count';
+      count.textContent = `${pack.expectedCount} cartas`;
+
+      btn.append(emoji, body, count);
+      packsContainer.appendChild(btn);
+    });
+  }
+
+  const customModeSelect = document.getElementById('custom-mode');
+  if (customModeSelect && !customModeSelect.querySelector('optgroup[data-packs-group]')) {
+    const group = document.createElement('optgroup');
+    group.label = 'Packs temáticos';
+    group.dataset.packsGroup = '1';
+    EXTRA_PACKS.forEach((pack) => {
+      const opt = document.createElement('option');
+      opt.value = pack.id;
+      opt.textContent = `${pack.name} (Pack)`;
+      group.appendChild(opt);
+    });
+    customModeSelect.appendChild(group);
+  }
+}
+
+function isActiveDeckReady() {
+  if (state.baseCards.length === 0) return false;
+  if (isPackId(state.mode) && !state.loadedPacks.has(state.mode)) return false;
+  return true;
+}
+
 /* ---------- Enlace de eventos globales ---------- */
 function bindGlobalEvents() {
-  // Pill única de modo activo -> abre el selector de 3 modos
+  // Pill única de modo activo -> abre el selector de modos y packs
   const activeModeBtn = document.getElementById('btn-active-mode');
   if (activeModeBtn) {
     activeModeBtn.addEventListener('click', () => openModePicker({ initial: false }));
   }
 
-  // Selector de los 3 modos dentro del picker 1-tap
+  // Selector de modos clásicos y packs temáticos dentro del picker 1-tap
   document.querySelectorAll('[data-mode-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetMode = btn.dataset.modeBtn;
+      if (!Object.hasOwn(MODES, targetMode)) return;
       markModePickedInSession();
       isInitialModePick = false;
       closeModal('modal-mode-picker');
@@ -1335,21 +1542,30 @@ function bindGlobalEvents() {
         state.mode = targetMode;
         Storage.save();
         document.body.dataset.mode = state.mode;
-      } else if (targetMode !== state.mode || !state.currentCardId) {
-        deck.switchMode(targetMode);
+        renderChrome();
+      } else if (
+        targetMode !== state.mode ||
+        !state.currentCardId ||
+        (isPackId(targetMode) && !state.loadedPacks.has(targetMode))
+      ) {
+        activateDeck(targetMode);
       } else {
         renderChrome();
       }
     });
   });
 
-  // Filtros en pills
+  // Filtros en pills (solo si el mazo/pack activo ya está cargado)
   document.querySelectorAll('.filter-pill').forEach((pill) => {
-    pill.addEventListener('click', () => deck.setFilter(pill.dataset.filter));
+    pill.addEventListener('click', () => {
+      if (!isActiveDeckReady()) return;
+      deck.setFilter(pill.dataset.filter);
+    });
   });
 
   // Favoritas, Historia 9:16 (lazy-load) y Menú en header
   document.getElementById('btn-fav-filter').addEventListener('click', () => {
+    if (!isActiveDeckReady()) return;
     deck.toggleFavoritesFilter();
   });
   document.getElementById('btn-story').addEventListener('click', openStoryPreview);
@@ -1412,6 +1628,10 @@ function bindGlobalEvents() {
   });
   document.getElementById('menu-action-shuffle').addEventListener('click', () => {
     closeModal('modal-menu');
+    if (!isActiveDeckReady()) {
+      showToast('Cargá el pack primero para mezclar sus cartas');
+      return;
+    }
     deck.handleShuffle();
   });
   document.getElementById('menu-action-reset-shields').addEventListener('click', () => {
@@ -1420,6 +1640,10 @@ function bindGlobalEvents() {
   });
   document.getElementById('menu-action-reset').addEventListener('click', () => {
     closeModal('modal-menu');
+    if (!isActiveDeckReady()) {
+      showToast('Cargá el pack primero para reiniciarlo');
+      return;
+    }
     openResetModal();
   });
   const shareMenuBtn = document.getElementById('menu-action-share-app');
@@ -1457,8 +1681,21 @@ function bindGlobalEvents() {
     wipeAllUserData();
   });
 
-  // Botón reintentar carga del mazo
-  document.getElementById('btn-retry-load').addEventListener('click', loadCardsDataset);
+  // Botón reintentar carga del mazo o pack + volver a los 300 base
+  document.getElementById('btn-retry-load').addEventListener('click', () => {
+    if (state.baseCards.length === 0) {
+      loadCardsDataset();
+    } else {
+      activateDeck(state.mode);
+    }
+  });
+
+  const backToBaseBtn = document.getElementById('btn-back-to-base');
+  if (backToBaseBtn) {
+    backToBaseBtn.addEventListener('click', () => {
+      activateDeck('amigos');
+    });
+  }
 
   // Botones de cierre de modales + clic en backdrop + tecla Escape
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -1481,8 +1718,8 @@ function bindGlobalEvents() {
       return;
     }
 
-    // Atajos discretos de teclado en PC cuando no hay modales ni campos enfocados
-    if (openModalIds.size > 0) return;
+    // Atajos discretos de teclado en PC cuando no hay modales ni campos enfocados y el mazo está listo
+    if (openModalIds.size > 0 || !isActiveDeckReady()) return;
     const activeTag = document.activeElement ? document.activeElement.tagName : '';
     if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(activeTag)) return;
 
@@ -1515,6 +1752,7 @@ function init() {
   const hasExplicitQueryMode = applyModeFromQuery();
   document.body.dataset.mode = state.mode;
 
+  renderPacksCatalogUI();
   timer.bindEvents();
   players.bindEvents();
   previa.bindEvents();

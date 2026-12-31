@@ -47,6 +47,8 @@ export function createDeckController({
 }) {
   const els = {
     stage: document.querySelector('.stage'),
+    loadingState: document.getElementById('loading-state'),
+    errorState: document.getElementById('error-state'),
     card: document.getElementById('active-card'),
     emptyState: document.getElementById('empty-state'),
     emptyEmoji: document.getElementById('empty-emoji'),
@@ -345,7 +347,7 @@ export function createDeckController({
   }
 
   function handleNext() {
-    if (!state.currentCardId || isTransitioning) return;
+    if (!state.currentCardId || isTransitioning || isDeckBlockedByLoadState()) return;
     triggerHaptic(15);
     pushHistory();
     markCurrentSeen();
@@ -353,7 +355,7 @@ export function createDeckController({
   }
 
   function handlePass() {
-    if (!state.currentCardId || isTransitioning) return;
+    if (!state.currentCardId || isTransitioning || isDeckBlockedByLoadState()) return;
     triggerHaptic(15);
 
     let consumedShieldPlayer = null;
@@ -394,8 +396,14 @@ export function createDeckController({
    * "Subir la temperatura": salta a una carta aleatoria no vista de Nivel 3 o Giro
    * del modo actual, preservando el historial para que Deshacer funcione sin problemas.
    */
+  function isDeckBlockedByLoadState() {
+    const isLoading = Boolean(els.loadingState && !els.loadingState.classList.contains('hidden'));
+    const hasError = Boolean(els.errorState && !els.errorState.classList.contains('hidden'));
+    return isLoading || hasError;
+  }
+
   function handleHeatJump() {
-    if (isTransitioning) return;
+    if (isTransitioning || isDeckBlockedByLoadState()) return;
 
     const seenSet = new Set(state.seenByMode[state.mode] || []);
     const candidates = getCardsByMode(state.mode).filter(
@@ -442,7 +450,7 @@ export function createDeckController({
   }
 
   function handleUndo() {
-    if (state.history.length === 0 || isTransitioning) return;
+    if (state.history.length === 0 || isTransitioning || isDeckBlockedByLoadState()) return;
     clearPendingSwipe();
     timer.stop();
 
@@ -507,7 +515,7 @@ export function createDeckController({
   }
 
   function toggleFavorite() {
-    if (!state.currentCardId) return;
+    if (!state.currentCardId || isDeckBlockedByLoadState()) return;
     const idx = state.favorites.indexOf(state.currentCardId);
     if (idx === -1) {
       state.favorites.push(state.currentCardId);
@@ -533,6 +541,19 @@ export function createDeckController({
     saveState();
     onChromeUpdate();
     loadNextCard(true);
+  }
+
+  function resetRuntimeForModeSwitch() {
+    clearPendingSwipe();
+    timer.stop();
+    state.filter = 'progressive';
+    state.history = [];
+    state.queue = [];
+    state.currentCardId = null;
+    state.activePlayers = [];
+    players.renderCardBadge();
+    updateFavUI();
+    updateUndoBtn();
   }
 
   function setFilter(filter) {
@@ -630,7 +651,11 @@ export function createDeckController({
     event.target.reset();
     closeModal('modal-add');
 
-    if (state.mode === mode && (state.filter === 'progressive' || state.filter === level)) {
+    if (
+      state.mode === mode &&
+      !isDeckBlockedByLoadState() &&
+      (state.filter === 'progressive' || state.filter === level)
+    ) {
       state.queue.unshift(newCard.id);
       if (!state.currentCardId) {
         loadNextCard(false);
@@ -651,18 +676,21 @@ export function createDeckController({
    */
   function enqueueImportedCards(importedCards) {
     let addedToActiveQueue = 0;
-    for (let i = importedCards.length - 1; i >= 0; i -= 1) {
-      const card = importedCards[i];
-      if (
-        card.mode === state.mode &&
-        (state.filter === 'progressive' || state.filter === card.level)
-      ) {
-        state.queue.unshift(card.id);
-        addedToActiveQueue += 1;
+    const isBlocked = isDeckBlockedByLoadState();
+    if (!isBlocked) {
+      for (let i = importedCards.length - 1; i >= 0; i -= 1) {
+        const card = importedCards[i];
+        if (
+          card.mode === state.mode &&
+          (state.filter === 'progressive' || state.filter === card.level)
+        ) {
+          state.queue.unshift(card.id);
+          addedToActiveQueue += 1;
+        }
       }
-    }
-    if (addedToActiveQueue > 0 && !state.currentCardId) {
-      loadNextCard(false);
+      if (addedToActiveQueue > 0 && !state.currentCardId) {
+        loadNextCard(false);
+      }
     }
     onChromeUpdate();
     updateProgress();
@@ -855,6 +883,7 @@ export function createDeckController({
   return {
     bindEvents,
     switchMode,
+    resetRuntimeForModeSwitch,
     setFilter,
     toggleFavoritesFilter,
     loadNextCard,

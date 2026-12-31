@@ -1,0 +1,508 @@
+{
+  "app": "Sin Filtro",
+  "pack": "deep-3am",
+  "version": "1.0",
+  "total_cards": 50,
+  "cards": [
+    {
+      "id": "D3-101",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿En qué etapa de tu vida sentiste que el tiempo pasó más lento y en cuál sentiste que voló?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-102",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué idea que defendías a muerte a los 18 años hoy te genera ternura o risa cuando la recordás?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-103",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "Para vos, ¿el concepto de 'hogar' es un lugar físico, una rutina o ciertas personas?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-104",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Cuál es la conversación más larga que tuviste con un desconocido y que todavía recordás?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-105",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "Si pudieras volver a vivir un día completamente común de tu pasado solo para observarlo, ¿cuál elegirías?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-106",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Sentís que sos la misma persona en distintos idiomas, trabajos o contextos, o cambiás de versión?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-107",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué libro, película o canción te encontró en el momento exacto y te destrabó algo interno?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-108",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Creés que las personas cambian de verdad en su esencia o solo aprenden a disimular mejor?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-109",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué pequeña certeza te ordena la cabeza cuando sentís que todo a tu alrededor está en caos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-110",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "Si pudieras pasar 24 horas viendo el mundo desde la mente de cualquier otra persona viva, ¿a quién elegirías y qué querrías entender?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-111",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿En qué momento del año sentís que tu mente se pone más nostálgica o reflexiva?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-112",
+      "mode": "deep-3am",
+      "level": "1",
+      "tag": null,
+      "text": "¿Qué pregunta sobre el universo, la mente o el futuro te gustaría que la ciencia resuelva antes de que te mueras?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-201",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué meta perseguiste durante años hasta darte cuenta de que en realidad era el sueño de otra persona?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-202",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿En qué área de tu vida sentís todavía el síndrome del impostor, aunque desde afuera parezca que la tenés clarísima?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-203",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué decisión que en su momento te pareció un fracaso hoy agradecés que haya salido exactamente así?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-204",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Te pesa más haber intentado algo y fallar, o haberte quedado mirando desde afuera por miedo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-205",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué emoción te cuesta más habilitar en voz alta: la tristeza, el enojo, el miedo o la alegría desmedida?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-206",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuándo fue la última vez que cambiaste de opinión sobre un tema pesado solo porque escuchaste bien a alguien?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-207",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cuánto de tu día se te va respondiendo a lo urgente en lugar de construir lo que realmente te importa?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-208",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué parte de tu personalidad tuviste que endurecer para protegerte y hoy te cuesta volver a ablandar?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-209",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "Si el dinero y el prestigio social desaparecieran mañana, ¿qué seguirías haciendo igual por puro sentido?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-210",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Qué vínculo en tu vida sentís que merece más presencia tuya antes de que pase demasiado tiempo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-211",
+      "mode": "deep-3am",
+      "level": "2",
+      "tag": null,
+      "text": "¿Cómo distinguís cuándo estás siendo prudente y cuándo simplemente te estás poniendo excusas por vértigo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-301",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué capítulo de tu historia sentís que todavía no terminaste de perdonarte a vos mismo/a?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-302",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál es ese miedo silencioso sobre tu futuro que casi nunca decís en voz alta para no hacerlo real?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-303",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "Si hoy te enteraras de que solo te queda un año lúcido, ¿qué tres cosas dejarías de hacer mañana mismo?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-304",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué verdad sobre vos mismo/a te dolió aceptar, pero te dio una paz enorme apenas dejaste de pelearla?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-305",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Alguna vez sentiste una soledad profunda estando rodeado/a de gente que te quiere? ¿Qué creés que faltaba?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-306",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué conversación pendiente con alguien vivo o que ya no está te gustaría poder tener durante diez minutos?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-307",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Sentís que estás viviendo la vida que elegiste o la que se fue armando por inercia?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-308",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Cuál fue el momento exacto en que sentiste que dejaste atrás tu infancia o tu ingenuidad para siempre?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-309",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué creés que las personas que más te conocen nunca entendieron del todo sobre cómo funciona tu cabeza?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-310",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "Cuando te imaginás a los 75 años mirando hacia atrás, ¿de qué te daría más pena no haber tenido coraje?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-311",
+      "mode": "deep-3am",
+      "level": "3",
+      "tag": null,
+      "text": "¿Qué es lo más valioso que alguien hizo por vos sin saber jamás cuánto te salvó ese día?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": null
+    },
+    {
+      "id": "D3-G01",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "CARTA AL PASADO",
+      "text": "Tenés 20 segundos para decirle una sola frase honesta a tu versión de hace 7 años, sin clichés.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si te pasás del tiempo, toma 1 trago"
+    },
+    {
+      "id": "D3-G02",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "DILEMA EXISTENCIAL",
+      "text": "¿Preferirías conocer la fecha exacta en que termina tu vida o no saberla nunca pero olvidar siempre los últimos 5 años?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "La minoría en la mesa toma 1 trago"
+    },
+    {
+      "id": "D3-G03",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "PALABRA ANCLA",
+      "text": "Cada persona de la mesa dice en una sola palabra qué necesita soltar este año y en otra qué quiere invitar.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien use más de dos palabras toma 1 trago"
+    },
+    {
+      "id": "D3-G04",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "MONÓLOGO 30S",
+      "text": "Durante 30 segundos defendé algo que te apasiona profundamente como si el resto nunca hubiera oído hablar de eso.",
+      "timer": 30,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se queda en silencio antes de los 30s, toma 1 trago"
+    },
+    {
+      "id": "D3-G05",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "DILEMA ÉTICO",
+      "text": "Si pudieras borrar un recuerdo doloroso tuyo pero junto con él se perdiera todo lo que aprendiste de eso, ¿apretás el botón?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien dude más de 10 segundos toma 1 trago"
+    },
+    {
+      "id": "D3-G06",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "CÁPSULA DE TIEMPO",
+      "text": "Escribí en tu bloc de notas una predicción sobre dónde vas a estar en 3 años y leé en voz alta solo una pista.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "El resto vota si se cumple; quien no arriesgue toma 1 trago"
+    },
+    {
+      "id": "D3-G07",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "ESPEJO DE MESA",
+      "text": "Elegí a alguien de la mesa y decile una virtud real que le admirás y que probablemente nunca le dijiste en serio.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Brindan juntos por lo dicho"
+    },
+    {
+      "id": "D3-G08",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "LA BALANZA",
+      "text": "¿Preferís una vida tranquila, larga y anónima o una intensa y brillante que marque a miles aunque dure la mitad?",
+      "timer": null,
+      "requiresTwoPlayers": true,
+      "previaRule": "Debaten en 20s; la mesa vota y el perdedor toma 1 trago"
+    },
+    {
+      "id": "D3-G09",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "PAUSA DE 15S",
+      "text": "Quédense 15 segundos en silencio absoluto con los ojos cerrados. Al sonar el reloj, cada uno dice el primer pensamiento que apareció.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "El primero en reírse o hablar antes de tiempo toma 1 trago"
+    },
+    {
+      "id": "D3-G10",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "EL PRECIO REAL",
+      "text": "Te ofrecen 10 años extra de salud impecable, pero tenés que mudarte a una ciudad donde no conocés a nadie y empezar de cero. ¿Aceptás?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien cambie de respuesta al justificarse toma 1 trago"
+    },
+    {
+      "id": "D3-G11",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "MUSEO PERSONAL",
+      "text": "Si armaras una vitrina con los 3 recuerdos más decisivos de tu historia para alguien que nunca te conoció, ¿cuáles pondrías? Tenés 20 segundos.",
+      "timer": 20,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si se queda sin palabras antes de terminar, toma 1 trago"
+    },
+    {
+      "id": "D3-G12",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "PREGUNTA SIN RESPUESTA",
+      "text": "Formulate en voz alta una duda grande sobre la vida que todavía no resolviste. Cada persona de la mesa te da una perspectiva distinta.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien dé la mejor respuesta reparte 1 trago"
+    },
+    {
+      "id": "D3-G13",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "CAMBIO DE ÉPOCA",
+      "text": "Podés pasar una sola semana observando cualquier época de la historia sin poder alterar nada. ¿A dónde vas y por qué?",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien elija la época menos votada toma 1 trago"
+    },
+    {
+      "id": "D3-G14",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "MESA DE LEGADO",
+      "text": "En 15 segundos nombrá 3 valores concretos que te gustaría que digan de vos cuando ya no estés en la habitación.",
+      "timer": 15,
+      "requiresTwoPlayers": false,
+      "previaRule": "Si repite un sinónimo o se queda corto, toma 1 trago"
+    },
+    {
+      "id": "D3-G15",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "BIFURCACIÓN",
+      "text": "Mencioná una casualidad mínima (un colectivo perdido, un mail, un cambio de turno) que alteró todo el rumbo de tu vida.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Todos eligen la historia más increíble; el ganador reparte 1 trago"
+    },
+    {
+      "id": "D3-G16",
+      "mode": "deep-3am",
+      "level": "giro",
+      "tag": "TESTIGO SILENCIOSO",
+      "text": "Elegí un objeto físico que tengas hace más de 5 años y contá qué etapa de tu vida representa y por qué nunca lo tiraste.",
+      "timer": null,
+      "requiresTwoPlayers": false,
+      "previaRule": "Quien no logre recordar uno toma 1 trago"
+    }
+  ]
+}
