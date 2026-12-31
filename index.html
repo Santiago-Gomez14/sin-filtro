@@ -222,7 +222,7 @@
             <p id="error-desc" class="state-card__desc">Revisá tu conexión o intentá de nuevo para cargar las 300 cartas desde data/cartas.json.</p>
           </div>
           <div class="state-card__actions">
-            <button id="btn-retry-load" type="button" class="btn btn--primary">Reintentar</button>
+            <button id="btn-retry-load" type="button" class="btn btn--primary btn--span2">Reintentar</button>
           </div>
         </div>
 
@@ -308,9 +308,10 @@
           <p id="empty-desc" class="state-card__desc"></p>
         </div>
         <div class="state-card__actions">
+          <button id="empty-summary-btn" type="button" class="btn btn--accent btn--span2 hidden">🏆 Resumen de la noche (9:16)</button>
           <button id="empty-primary-btn" type="button" class="btn btn--primary">Reiniciar modo</button>
           <button id="empty-add-btn" type="button" class="btn btn--secondary">+ Agregar carta</button>
-          <button id="empty-share-btn" type="button" class="btn btn--ghost">🔗 Compartir juego</button>
+          <button id="empty-share-btn" type="button" class="btn btn--ghost btn--span2">🔗 Compartir juego</button>
         </div>
       </div>
 
@@ -512,7 +513,8 @@
 
       <!-- Acciones Rápidas -->
       <div class="menu-actions-grid">
-        <button id="menu-action-guide" type="button" class="menu-action-tile menu-action-tile--span2">❓ Cómo jugar (guía rápida)</button>
+        <button id="menu-action-summary" type="button" class="menu-action-tile menu-action-tile--accent">🏆 Resumen de la noche</button>
+        <button id="menu-action-guide" type="button" class="menu-action-tile">❓ Cómo jugar</button>
         <button id="menu-action-add" type="button" class="menu-action-tile">➕ Agregar carta propia</button>
         <button id="menu-action-import" type="button" class="menu-action-tile">📥 Importar mazo .json</button>
         <button id="menu-action-json" type="button" class="menu-action-tile">📦 Exportar / Copiar JSON</button>
@@ -599,7 +601,7 @@
       <div class="modal-header">
         <div>
           <h2 id="modal-story-title" class="modal-title">Historia 9:16 lista</h2>
-          <p class="modal-subtitle">1080×1920px · Ideal para IG o WhatsApp</p>
+          <p id="modal-story-subtitle" class="modal-subtitle">1080×1920px · Ideal para IG o WhatsApp</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-story" aria-label="Cerrar">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">

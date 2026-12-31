@@ -52,6 +52,7 @@ export function createDeckController({
     emptyEmoji: document.getElementById('empty-emoji'),
     emptyTitle: document.getElementById('empty-title'),
     emptyDesc: document.getElementById('empty-desc'),
+    emptySummaryBtn: document.getElementById('empty-summary-btn'),
     emptyPrimaryBtn: document.getElementById('empty-primary-btn'),
     emptyAddBtn: document.getElementById('empty-add-btn'),
     badge: document.getElementById('card-badge'),
@@ -84,6 +85,19 @@ export function createDeckController({
   let isTransitioning = false;
   let swipeTimeoutId = null;
   let cardEnterAnim = null;
+
+  function ensureModeStats(modeId) {
+    if (!Object.hasOwn(modes, modeId)) {
+      return { passed: 0, shieldsUsed: 0, heatJumps: 0 };
+    }
+    if (!state.statsByMode || typeof state.statsByMode !== 'object') {
+      state.statsByMode = Object.create(null);
+    }
+    if (!Object.hasOwn(state.statsByMode, modeId) || !state.statsByMode[modeId]) {
+      state.statsByMode[modeId] = { passed: 0, shieldsUsed: 0, heatJumps: 0 };
+    }
+    return state.statsByMode[modeId];
+  }
 
   function clearPendingSwipe() {
     if (swipeTimeoutId !== null) {
@@ -281,8 +295,17 @@ export function createDeckController({
         els.emptyEmoji.textContent = '✨';
         els.emptyTitle.textContent = '¡Completaron este mazo!';
         els.emptyDesc.textContent =
-          'Ya pasaron por todas las cartas de este filtro. Podés reiniciar o sumar cartas propias.';
+          'Ya pasaron por todas las cartas de este filtro. Compartí el resumen de la noche o reiniciá el mazo.';
         els.emptyPrimaryBtn.textContent = 'Reiniciar modo';
+      }
+
+      if (els.emptySummaryBtn) {
+        const modeCardIds = new Set(getCardsByMode(state.mode).map((c) => c.id));
+        const validPlayedInMode = (state.seenByMode[state.mode] || []).filter((id) =>
+          modeCardIds.has(id)
+        ).length;
+        const hideSummaryBtn = state.filter === 'favorites' || validPlayedInMode === 0;
+        els.emptySummaryBtn.classList.toggle('hidden', hideSummaryBtn);
       }
 
       updateProgress();
@@ -315,7 +338,9 @@ export function createDeckController({
     state.history.push({
       cardId: state.currentCardId,
       activePlayers: [...state.activePlayers],
-      consumedShieldPlayer: extra.consumedShieldPlayer || null
+      consumedShieldPlayer: extra.consumedShieldPlayer || null,
+      wasPass: Boolean(extra.wasPass),
+      wasHeatJump: Boolean(extra.wasHeatJump)
     });
   }
 
@@ -333,6 +358,9 @@ export function createDeckController({
 
     let consumedShieldPlayer = null;
     const isSinAlcohol = state.previa.enabled && state.previa.intensity === 'prenda';
+    const trackStats = state.filter !== 'favorites';
+    const stats = trackStats ? ensureModeStats(state.mode) : null;
+    if (stats) stats.passed += 1;
 
     if (isSinAlcohol) {
       showToast('Carta salteada libremente, sin presión ✨');
@@ -341,6 +369,7 @@ export function createDeckController({
       const shieldResult = players.consumeShield(primaryPlayer);
       if (shieldResult.used) {
         consumedShieldPlayer = primaryPlayer;
+        if (stats) stats.shieldsUsed += 1;
         const leftMsg =
           shieldResult.remaining === 1
             ? 'le queda 1 escudo'
@@ -355,8 +384,9 @@ export function createDeckController({
       showToast('Carta salteada, sin explicaciones ⏭️');
     }
 
-    pushHistory({ consumedShieldPlayer });
+    pushHistory({ consumedShieldPlayer, wasPass: trackStats });
     markCurrentSeen();
+    if (stats) saveState();
     loadNextCard(false);
   }
 
@@ -385,10 +415,17 @@ export function createDeckController({
     triggerHaptic(15);
     timer.stop();
 
+    const trackHeatStat = state.filter !== 'favorites' && Boolean(state.currentCardId);
+    if (trackHeatStat) {
+      const stats = ensureModeStats(state.mode);
+      stats.heatJumps += 1;
+    }
+
     if (state.currentCardId) {
-      pushHistory();
+      pushHistory({ wasHeatJump: trackHeatStat });
       markCurrentSeen();
     }
+    if (trackHeatStat) saveState();
 
     state.queue = state.queue.filter((id) => id !== picked.id);
     state.currentCardId = picked.id;
@@ -415,15 +452,34 @@ export function createDeckController({
       state.queue.unshift(currentCard.id);
     }
 
+    const stats = ensureModeStats(state.mode);
+    let statsChanged = false;
+    if (previous.wasPass && stats.passed > 0) {
+      stats.passed -= 1;
+      statsChanged = true;
+    }
+    if (previous.wasPass && previous.consumedShieldPlayer && stats.shieldsUsed > 0) {
+      stats.shieldsUsed -= 1;
+      statsChanged = true;
+    }
+    if (previous.wasHeatJump && stats.heatJumps > 0) {
+      stats.heatJumps -= 1;
+      statsChanged = true;
+    }
+
     if (state.filter !== 'favorites') {
       state.seenByMode[state.mode] = (state.seenByMode[state.mode] || []).filter(
         (id) => id !== previous.cardId
       );
-      saveState();
+      statsChanged = true;
     }
 
     if (previous.consumedShieldPlayer) {
       players.refundShield(previous.consumedShieldPlayer);
+    }
+
+    if (statsChanged) {
+      saveState();
     }
 
     state.currentCardId = previous.cardId;
@@ -496,6 +552,9 @@ export function createDeckController({
   function resetCurrentModeDeck() {
     clearPendingSwipe();
     state.seenByMode[state.mode] = [];
+    if (Object.hasOwn(modes, state.mode) && state.statsByMode && typeof state.statsByMode === 'object') {
+      state.statsByMode[state.mode] = { passed: 0, shieldsUsed: 0, heatJumps: 0 };
+    }
     state.history = [];
     if (state.mode === 'amigos' && state.players.length > 0) {
       players.resetAllShields({ silent: true });

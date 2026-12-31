@@ -886,17 +886,15 @@
 }
 
 .state-card__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
   width: 100%;
   margin-top: 0.25rem;
 }
 
-@media (min-width: 640px) {
-  .state-card__actions {
-    flex-direction: row;
-  }
+.btn--span2 {
+  grid-column: 1 / -1;
 }
 
 .skeleton-line {
@@ -1153,6 +1151,16 @@
 .btn--primary {
   background: var(--color-white);
   color: var(--color-night);
+}
+
+.btn--accent {
+  background: var(--mode-btn-grad);
+  color: var(--mode-btn-text);
+  box-shadow: 0 10px 24px -6px var(--mode-btn-shadow);
+}
+
+.btn--accent:hover {
+  filter: brightness(1.08);
 }
 
 .btn--secondary {
@@ -1550,6 +1558,17 @@
 
 .menu-action-tile--span2 {
   grid-column: 1 / -1;
+}
+
+.menu-action-tile--accent {
+  background: var(--mode-badge-bg);
+  border-color: var(--mode-badge-border);
+  color: var(--color-white);
+}
+
+.menu-action-tile--accent:hover {
+  background: var(--mode-badge-bg);
+  filter: brightness(1.14);
 }
 
 .menu-action-tile--danger {

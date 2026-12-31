@@ -87,12 +87,21 @@ const MODE_ALIASES = {
 const VALID_LEVELS = new Set(['1', '2', '3', 'giro']);
 const VALID_INTENSITIES = new Set(['suave', 'picante', 'prenda']);
 
+function createEmptyStatsMap() {
+  const map = Object.create(null);
+  VALID_MODES.forEach((modeKey) => {
+    map[modeKey] = { passed: 0, shieldsUsed: 0, heatJumps: 0 };
+  });
+  return map;
+}
+
 /** Estado global de la aplicación */
 const state = {
   baseCards: [],
   mode: 'amigos',
   filter: 'progressive',
   seenByMode: { parejas: [], amigos: [], conociendo: [] },
+  statsByMode: createEmptyStatsMap(),
   favorites: [],
   customCards: [],
   players: [],
@@ -264,10 +273,16 @@ function sanitizeShieldsMap(rawMap, validPlayers) {
   return map;
 }
 
+function sanitizeStatCounter(value) {
+  if (typeof value !== 'number') return 0;
+  return Number.isInteger(value) && value >= 0 && value <= 10000 ? value : 0;
+}
+
 function resetUserStateToDefaults() {
   state.mode = 'amigos';
   state.filter = 'progressive';
   state.seenByMode = { parejas: [], amigos: [], conociendo: [] };
+  state.statsByMode = createEmptyStatsMap();
   state.favorites = [];
   state.customCards = [];
   state.players = [];
@@ -311,6 +326,25 @@ const Storage = {
               maxItems: 600,
               uniqueCI: true
             });
+          }
+        });
+      }
+
+      if (Object.hasOwn(parsed, 'statsByMode') && parsed.statsByMode && typeof parsed.statsByMode === 'object') {
+        VALID_MODES.forEach((modeKey) => {
+          if (Object.hasOwn(parsed.statsByMode, modeKey)) {
+            const rawStats = parsed.statsByMode[modeKey];
+            if (rawStats && typeof rawStats === 'object') {
+              state.statsByMode[modeKey] = {
+                passed: Object.hasOwn(rawStats, 'passed') ? sanitizeStatCounter(rawStats.passed) : 0,
+                shieldsUsed: Object.hasOwn(rawStats, 'shieldsUsed')
+                  ? sanitizeStatCounter(rawStats.shieldsUsed)
+                  : 0,
+                heatJumps: Object.hasOwn(rawStats, 'heatJumps')
+                  ? sanitizeStatCounter(rawStats.heatJumps)
+                  : 0
+              };
+            }
           }
         });
       }
@@ -384,8 +418,19 @@ const Storage = {
         }
       });
 
+      const plainStats = {};
+      VALID_MODES.forEach((modeKey) => {
+        const entry = state.statsByMode && state.statsByMode[modeKey];
+        plainStats[modeKey] = {
+          passed: entry ? sanitizeStatCounter(entry.passed) : 0,
+          shieldsUsed: entry ? sanitizeStatCounter(entry.shieldsUsed) : 0,
+          heatJumps: entry ? sanitizeStatCounter(entry.heatJumps) : 0
+        };
+      });
+
       const payload = JSON.stringify({
         seenByMode: state.seenByMode,
+        statsByMode: plainStats,
         favorites: state.favorites,
         customCards: state.customCards,
         players: state.players,
@@ -577,7 +622,7 @@ let timer = null;
 let story = null;
 let storyLoadPromise = null;
 
-async function openStoryPreview() {
+async function ensureStoryController() {
   if (!story) {
     if (!storyLoadPromise) {
       storyLoadPromise = import('./story.js').then(({ createStoryController }) => {
@@ -599,10 +644,65 @@ async function openStoryPreview() {
       storyLoadPromise = null;
       console.warn('No se pudo cargar ./js/story.js:', err);
       showToast('No se pudo cargar el generador de historias');
-      return;
+      return null;
     }
   }
-  story.openPreview();
+  return story;
+}
+
+async function openStoryPreview() {
+  const ctrl = await ensureStoryController();
+  if (ctrl) ctrl.openPreview();
+}
+
+function buildNightSummary() {
+  const modeId = state.mode;
+  const cfg = MODES[modeId] || MODES.amigos;
+  const modeCards = getCardsByMode(modeId);
+  const modeCardIds = new Set(modeCards.map((c) => c.id));
+  const seenIds = (state.seenByMode[modeId] || []).filter((id) => modeCardIds.has(id));
+  const girosPlayed = seenIds.reduce((acc, id) => {
+    const card = getCardById(id);
+    return acc + (card && card.level === 'giro' ? 1 : 0);
+  }, 0);
+
+  const favModeIds = state.favorites.filter((id) => modeCardIds.has(id));
+  const lastFavCard =
+    favModeIds.length > 0 ? getCardById(favModeIds[favModeIds.length - 1]) : null;
+  const modeStats = (state.statsByMode && state.statsByMode[modeId]) || {
+    passed: 0,
+    shieldsUsed: 0,
+    heatJumps: 0
+  };
+
+  return {
+    modeId,
+    modeName: cfg.name,
+    modeEmoji: cfg.emoji,
+    accentHex: cfg.accentHex,
+    accentHex2: cfg.accentHex2,
+    played: seenIds.length,
+    totalInMode: modeCards.length,
+    girosPlayed,
+    favoritesCount: favModeIds.length,
+    passed: sanitizeStatCounter(modeStats.passed),
+    shieldsUsed: sanitizeStatCounter(modeStats.shieldsUsed),
+    heatJumps: sanitizeStatCounter(modeStats.heatJumps),
+    playersCount: state.players.length,
+    previaEnabled: Boolean(state.previa.enabled),
+    previaIntensity: state.previa.intensity,
+    highlightText: lastFavCard ? lastFavCard.text : null
+  };
+}
+
+async function openNightSummary() {
+  const summary = buildNightSummary();
+  if (summary.played <= 0) {
+    showToast('Jugá al menos 1 carta en este modo para armar tu resumen 🏆');
+    return;
+  }
+  const ctrl = await ensureStoryController();
+  if (ctrl) ctrl.openSummaryPreview(summary);
 }
 
 function renderSettingsUI() {
@@ -1280,6 +1380,17 @@ function bindGlobalEvents() {
   });
 
   // Acciones dentro del modal Menú
+  const summaryMenuBtn = document.getElementById('menu-action-summary');
+  if (summaryMenuBtn) {
+    summaryMenuBtn.addEventListener('click', () => {
+      closeModal('modal-menu');
+      openNightSummary();
+    });
+  }
+  const summaryEmptyBtn = document.getElementById('empty-summary-btn');
+  if (summaryEmptyBtn) {
+    summaryEmptyBtn.addEventListener('click', openNightSummary);
+  }
   const guideMenuBtn = document.getElementById('menu-action-guide');
   if (guideMenuBtn) {
     guideMenuBtn.addEventListener('click', () => {
