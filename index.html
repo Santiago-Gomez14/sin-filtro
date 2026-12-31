@@ -512,6 +512,7 @@
 
       <!-- Acciones Rápidas -->
       <div class="menu-actions-grid">
+        <button id="menu-action-guide" type="button" class="menu-action-tile menu-action-tile--span2">❓ Cómo jugar (guía rápida)</button>
         <button id="menu-action-add" type="button" class="menu-action-tile">➕ Agregar carta propia</button>
         <button id="menu-action-import" type="button" class="menu-action-tile">📥 Importar mazo .json</button>
         <button id="menu-action-json" type="button" class="menu-action-tile">📦 Exportar / Copiar JSON</button>
@@ -522,6 +523,9 @@
 
       <!-- Privacidad y limpieza total de datos locales -->
       <div class="menu-danger-zone">
+        <p id="menu-ios-install-tip" class="ios-install-tip hidden" role="note">
+          <span aria-hidden="true">📲 </span><strong>En iPhone/iPad:</strong> tocá <strong>Compartir</strong> en Safari y elegí <strong>"Agregar a inicio"</strong> para jugar 100% offline.
+        </p>
         <button id="menu-action-install" type="button" class="btn btn--primary btn--full menu-share-btn hidden">
           📲 Instalar app (100% offline)
         </button>
@@ -532,6 +536,58 @@
           🗑️ Borrar todos mis datos
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: MINI GUÍA CÓMO JUGAR                               -->
+  <!-- ========================================================= -->
+  <div id="modal-guide" class="modal-backdrop modal-backdrop--center hidden" role="dialog" aria-modal="true" aria-labelledby="modal-guide-title">
+    <div class="modal-dialog modal-dialog--sm animate-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-guide-title" class="modal-title">¿Cómo se juega Sin Filtro?</h2>
+          <p class="modal-subtitle">4 claves rápidas para arrancar</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-guide" aria-label="Cerrar guía">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <ol class="guide-list">
+        <li class="guide-item">
+          <span class="guide-item__icon" aria-hidden="true">🔥</span>
+          <div class="guide-item__body">
+            <strong>Progresivo y Niveles</strong>
+            <p>Arranca suave en Nivel 1, sube hasta Nivel 3 e intercala Giros sorpresa. Tocá la llama 🔥 para saltar directo a una carta jugada o dinámica.</p>
+          </div>
+        </li>
+        <li class="guide-item">
+          <span class="guide-item__icon" aria-hidden="true">🍻</span>
+          <div class="guide-item__body">
+            <strong>Previa o Sin alcohol</strong>
+            <p>Activá reglas de tragos (Suave o Picante) o elegí <strong>Sin alcohol</strong> con retos editables. En Sin alcohol, el botón Paso siempre es libre.</p>
+          </div>
+        </li>
+        <li class="guide-item">
+          <span class="guide-item__icon" aria-hidden="true">🛡️</span>
+          <div class="guide-item__body">
+            <strong>Jugadores y Escudos Paso</strong>
+            <p>Cargá los nombres de la mesa para sorteos sin repetir y duelos VS. En Amigos + Previa, cada persona tiene 2 Escudos Paso gratis.</p>
+          </div>
+        </li>
+        <li class="guide-item">
+          <span class="guide-item__icon" aria-hidden="true">📲</span>
+          <div class="guide-item__body">
+            <strong>Swipe, teclado e Historias 9:16</strong>
+            <p>Deslizá izquierda (Paso) o derecha (Siguiente) —en PC también ←, → y Z— y compartí cualquier carta en formato Historia 9:16.</p>
+          </div>
+        </li>
+      </ol>
+
+      <button type="button" class="btn btn--primary btn--full" data-close-modal="modal-guide">¡Entendido, a jugar!</button>
     </div>
   </div>
 

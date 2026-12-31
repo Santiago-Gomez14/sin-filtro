@@ -1548,6 +1548,10 @@
   background: var(--color-surface-3);
 }
 
+.menu-action-tile--span2 {
+  grid-column: 1 / -1;
+}
+
 .menu-action-tile--danger {
   background: rgba(244, 63, 94, 0.10);
   border-color: rgba(244, 63, 94, 0.25);
@@ -1569,6 +1573,66 @@
 
 .menu-share-btn {
   padding: 0.7rem 0.875rem;
+}
+
+.ios-install-tip {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--mode-badge-bg);
+  border: 1px solid var(--mode-badge-border);
+  color: var(--color-zinc-200);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.ios-install-tip strong {
+  color: var(--color-white);
+}
+
+/* ---------- Modal Mini Guía Cómo Jugar ---------- */
+.guide-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-night);
+  border: 1px solid var(--border-default);
+}
+
+.guide-item__icon {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.guide-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.guide-item__body strong {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.guide-item__body p {
+  font-size: 0.75rem;
+  line-height: 1.42;
+  color: var(--color-zinc-300);
 }
 
 .menu-wipe-btn {

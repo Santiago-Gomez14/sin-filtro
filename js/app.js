@@ -1062,12 +1062,34 @@ async function loadCardsDataset() {
   }
 }
 
+/* ---------- Detección segura de iOS/iPadOS fuera de modo standalone ---------- */
+function shouldShowIosInstallTip() {
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+  const platform = typeof navigator !== 'undefined' ? navigator.platform || '' : '';
+  const maxTouchPoints = typeof navigator !== 'undefined' ? Number(navigator.maxTouchPoints) || 0 : 0;
+  const isIos = /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1);
+  const hasWindow = typeof window !== 'undefined';
+  const isStandalone =
+    Boolean(hasWindow && window.navigator && window.navigator.standalone) ||
+    Boolean(
+      hasWindow &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(display-mode: standalone)').matches
+    );
+  return isIos && !isStandalone;
+}
+
 /* ---------- PWA: beforeinstallprompt + Service Worker + Actualizaciones ---------- */
 function initPWA() {
   const installBanner = document.getElementById('pwa-install-banner');
   const installMenuBtn = document.getElementById('menu-action-install');
+  const iosInstallTip = document.getElementById('menu-ios-install-tip');
   const installBannerBtn = document.getElementById('btn-pwa-install');
   const installDismissBtn = document.getElementById('btn-pwa-install-dismiss');
+
+  if (iosInstallTip) {
+    iosInstallTip.classList.toggle('hidden', !shouldShowIosInstallTip());
+  }
 
   const updateBanner = document.getElementById('pwa-update-banner');
   const updateBtn = document.getElementById('btn-pwa-update');
@@ -1096,6 +1118,7 @@ function initPWA() {
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
+    if (iosInstallTip) iosInstallTip.classList.add('hidden');
     if (installMenuBtn) installMenuBtn.classList.remove('hidden');
     installBanner.classList.remove('hidden');
   });
@@ -1104,6 +1127,7 @@ function initPWA() {
     deferredPrompt = null;
     installBanner.classList.add('hidden');
     if (installMenuBtn) installMenuBtn.classList.add('hidden');
+    if (iosInstallTip) iosInstallTip.classList.add('hidden');
     showToast('Sin Filtro instalada en tu dispositivo ✨');
   });
 
@@ -1256,6 +1280,13 @@ function bindGlobalEvents() {
   });
 
   // Acciones dentro del modal Menú
+  const guideMenuBtn = document.getElementById('menu-action-guide');
+  if (guideMenuBtn) {
+    guideMenuBtn.addEventListener('click', () => {
+      closeModal('modal-menu');
+      openModal('modal-guide');
+    });
+  }
   document.getElementById('menu-action-add').addEventListener('click', () => {
     closeModal('modal-menu');
     deck.openAddModal();
